@@ -179,7 +179,6 @@
 <span class="material-symbols-outlined text-[13px] text-slate-500">{{ $roleIcon }}</span>
 {{ $report->reporter_role ?: 'Siswa' }}
 </span>
-<small class="report-cell-meta">Ingin dihubungi: {{ $report->wants_contact ? 'Ya (WhatsApp)' : 'Tidak' }}</small>
 </td>
 <td class="py-3 px-3 text-slate-600">
 <p class="bk-report-snippet line-clamp-1 max-w-[320px]" title="{{ $report->story }}">
@@ -188,7 +187,9 @@
 </td>
 <td class="py-3 px-3 text-slate-600 whitespace-nowrap font-medium">
 {{ $report->formatted_time }}
-<small class="report-cell-meta">{{ $report->assigned_counselor ? 'Ditangani '.$report->assigned_counselor : 'Belum ditugaskan' }}</small>
+@if($report->assigned_counselor)
+<small class="report-cell-meta">Ditangani {{ $report->assigned_counselor }}</small>
+@endif
 </td>
 <td class="py-3 px-3 whitespace-nowrap">
 <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold border {{ $urgencyClass }}">

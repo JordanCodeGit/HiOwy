@@ -291,7 +291,6 @@
 </div>
 <button type="button" @click="updateCategory()" :disabled="loading" class="px-3 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold border border-blue-200 transition-colors cursor-pointer shrink-0" title="Simpan koreksi jenis kejadian">Koreksi</button>
 </div>
-<span class="text-[11px] text-slate-500">Ubah jika jenis kejadian yang dipilih pelapor kurang tepat. Kategori selain Masalah Pribadi &amp; Teman Cerita otomatis diteruskan ke Tim Kesiswaan.</span>
 </div>
 <div class="flex flex-col gap-1.5">
 <div class="flex items-center justify-between gap-2">
@@ -328,15 +327,6 @@
 </div>
 <div class="text-[11px] flex items-center justify-between text-slate-500 px-0.5" id="urgencyStatusNote">
 <span>Level terpilih: <strong x-text="urgency" class="text-rose-700 font-semibold" id="urgencyLabelText">{{ $urgencyLabel }}</strong></span>
-</div>
-<div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex flex-col gap-1 text-xs">
-<div class="flex items-center justify-between gap-2">
-<span class="font-semibold text-slate-600">Prediksi NLP Otomatis:</span>
-<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold {{ $report->ml_label === 1 ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-slate-200/70 text-slate-700' }}">
-{{ $report->ml_badge_label }}@if($report->ml_status === 'selesai' && $report->ml_confidence !== null) ({{ round($report->ml_confidence * 100) }}%)@endif
-</span>
-</div>
-<span class="text-[11px] text-slate-500">Urgensi awal diprediksi otomatis dari cerita laporan oleh model Linear SVM dan tetap dapat disesuaikan Guru BK.</span>
 </div>
 <button class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-semibold hover:bg-slate-800 transition-colors shadow-xs text-xs mt-1 cursor-pointer" type="button" @click="updateCase()" :disabled="loading">
 <span x-show="!loading">Perbarui Kasus</span>
@@ -446,11 +436,6 @@
 </div>
 </div>
 </section>
-<div class="flex items-center justify-between pt-1 text-xs text-slate-500">
-<button class="inline-flex items-center gap-1.5 text-slate-500 hover:text-amber-600 transition-colors cursor-pointer" id="markPrankBtn" type="button" @click="openModal('isengModal')">
-<span class="material-symbols-outlined text-[16px]">flag</span>Tandai Laporan Iseng</button>
-<span class="text-[11px] text-slate-400">Kepatuhan Hukum: Tanpa Hapus</span>
-</div>
 </div>
 </div>
 </div>
@@ -492,7 +477,7 @@ Ya, Tandai Iseng
 <div class="source-space-y-1 flex-1">
 <h3 class="text-base font-bold text-slate-900">Arsipkan Laporan Ini?</h3>
 <p class="text-xs text-slate-600 leading-relaxed">
-Laporan akan dipindahkan dari antrean aktif ke arsip kasus. Riwayat dan audit trail tetap tersimpan.
+Laporan akan dipindahkan ke arsip kasus.
 </p>
 <div class="pt-2">
 <label class="text-xs font-semibold text-slate-700 block mb-1" for="archiveReasonSelect">Alasan Pengarsipan</label>
