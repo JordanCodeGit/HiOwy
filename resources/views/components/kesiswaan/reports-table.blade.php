@@ -61,6 +61,7 @@
                     @unless($archive)<td class="p-4"><input type="checkbox" x-model="selected" value="{{ $report['id'] }}" aria-label="Pilih {{ $report['ticket'] }}"></td>@endunless
                     <td class="px-4 py-5 font-bold whitespace-nowrap text-slate-900">#{{ $report['ticket'] }}</td>
                     <td class="px-4 py-5">{{ $report['type_label'] }}</td><td class="px-4 py-5"><span class="rounded bg-slate-100 px-2 py-1.5 ">{{ $report['role'] }}</span>
+                        @unless($archive)<small class="report-cell-meta">Ingin dihubungi: {{ $report['wants_contact'] ? 'Ya' : 'Tidak' }}</small>@endunless
                     </td>
                     @if($archive)
                         <td class="px-4 py-5">{{ $report['reason'] }}</td><td class="px-4 py-5 whitespace-nowrap">{{ $report['received'] }}</td><td class="px-4 py-5 whitespace-nowrap">{{ $report['archived_at'] }}</td>

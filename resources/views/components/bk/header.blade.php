@@ -2,6 +2,7 @@
 @php
     $user = Auth::user();
     $profileName = $user?->name ?? 'Staf Sekolah';
+    $profileEmail = $user?->email ?? '-';
     $userAvatar = $user?->avatar;
     $avatarExists = $userAvatar && file_exists(public_path($userAvatar));
     $profileImage = $avatarExists ? $userAvatar : ($portal === 'walas' ? 'images/walas/ratna.jpg' : 'images/bk/counselor.jpg');
@@ -130,7 +131,7 @@
 <div class="h-5 w-[1px] bg-slate-200">
 </div>
 <div class="relative" id="profileWrapper">
-<button @click="profileOpen = !profileOpen; notificationsOpen = false" :aria-expanded="profileOpen" aria-controls="profileDropdown" aria-label="Menu profil" class="flex items-center gap-2.5 p-1 rounded-xl hover:bg-slate-100/80 transition-colors cursor-pointer focus:outline-none" x-ref="profileTrigger" id="profileMenuBtn" type="button">
+<button @click="profileOpen = !profileOpen; notificationsOpen = false" :aria-expanded="profileOpen" aria-controls="profileDropdown" aria-label="Menu profil" class="flex items-center gap-2.5 p-1 rounded-xl hover:bg-slate-100/80 transition-colors cursor-pointer focus:outline-none" id="profileMenuBtn" type="button">
 <img alt="{{ $profileName }}" class="w-8 h-8 rounded-full object-cover ring-1 ring-slate-200" src="{{ asset($profileImage) }}">
 <div class="hidden sm:flex flex-col text-left">
 <span class="text-xs font-semibold text-slate-900 leading-tight">{{ $profileName }}</span>
@@ -138,13 +139,59 @@
 </div>
 <span class="material-symbols-outlined text-[18px] text-slate-400 transition-transform group-hover:text-slate-600">expand_more</span>
 </button>
-<div @click.outside="profileOpen = false" @keydown.escape="profileOpen = false; $refs.profileTrigger.focus()" x-cloak x-show="profileOpen" x-transition.opacity id="profileDropdown" class="absolute right-0 z-50 mt-2.5 flex w-[350px] flex-col gap-3 rounded-[18px] border border-[#E5ECF6] bg-white p-[18px] shadow-[0_20px_44px_rgba(15,23,42,0.18)]">
-<h2 class="text-xs font-extrabold uppercase tracking-wide text-slate-500">Profil</h2>
-<a href="{{ route($portal.'.profile') }}" class="flex items-center gap-2.5 rounded-xl border border-[#E5ECF6] bg-slate-50 px-3 py-2.5 hover:bg-blue-50">
-<span class="material-symbols-outlined grid size-[34px] shrink-0 place-items-center rounded-[10px] bg-blue-50 text-[18px] text-blue-600">person</span>
-<span class="flex flex-1 flex-col"><strong class="text-[13px] text-slate-900">Pengaturan Profil</strong><span class="text-[11px] text-slate-500">Data diri &amp; info sekolah</span></span>
-<span class="material-symbols-outlined text-[18px] text-slate-500">chevron_right</span>
+<div @click.outside="profileOpen = false" x-cloak x-show="profileOpen" x-transition.opacity class="absolute right-0 mt-2.5 bg-white rounded-2xl shadow-2xl border border-slate-200/80 z-50 overflow-hidden transition-all duration-200 origin-top-right w-[320px]" id="profileDropdown">
+<div class="p-4 border-b border-slate-100 bg-slate-50/70 flex items-center gap-3">
+<img alt="{{ $profileName }}" class="w-12 h-12 rounded-full object-cover ring-2 ring-blue-100 shrink-0" src="{{ asset($profileImage) }}">
+<div class="flex flex-col min-w-0 flex-1">
+<span class="text-xs font-bold text-slate-900 truncate">{{ $profileName }}</span>
+<span class="text-[11px] text-slate-500 truncate">{{ $profileEmail }}</span>
+<div class="mt-1">
+<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200/60">{{ $profileRole }}</span>
+</div>
+</div>
+</div>
+<div class="p-2 source-space-y-1">
+<a class="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors group" href="{{ route($portal.'.profile') }}">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+<div class="flex flex-col">
+<span class="font-semibold text-slate-800 group-hover:text-blue-700 leading-tight">Pengaturan Profil</span>
+<span class="text-[10px] text-slate-400 mt-0.5">Data diri &amp; info sekolah</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[16px] text-slate-400 group-hover:text-slate-600">chevron_right</span>
 </a>
+<a class="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors group" href="{{ route($portal.'.profile') }}">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 group-hover:bg-emerald-50 group-hover:text-emerald-600 transition-colors">
+<span class="material-symbols-outlined text-[18px]">security</span>
+</div>
+<div class="flex flex-col">
+<span class="font-semibold text-slate-800 group-hover:text-emerald-700 leading-tight">Keamanan &amp; Kata Sandi</span>
+<span class="text-[10px] text-slate-400 mt-0.5">Sandi &amp; keamanan akun</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600">
+</span>Aman</span>
+</a>
+@if($portal !== 'walas')
+<a class="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors group" href="{{ route($portal.'.access-log') }}">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors">
+<span class="material-symbols-outlined text-[18px]">history</span>
+</div>
+<div class="flex flex-col">
+<span class="font-semibold text-slate-800 group-hover:text-blue-700 leading-tight">Log Aktivitas Akun</span>
+<span class="text-[10px] text-slate-400 mt-0.5">Sesi masuk terakhir</span>
+</div>
+</div>
+<span class="text-[10px] text-slate-400 font-medium">Aktif</span>
+</a>
+@endif
+</div>
 <div class="lg:hidden border-t border-slate-100 px-3 py-2.5 bg-slate-50/40">
 <form method="POST" action="{{ route('staff.academic-year') }}" class="flex flex-col gap-1.5 m-0 p-0">
 @csrf
@@ -162,14 +209,20 @@
 @if($portal === 'kesiswaan')
 <div class="border-t border-slate-100 p-2"><a href="{{ route('public.learn', ['code' => 'smakita']) }}" class="flex items-center gap-3 rounded-xl px-3 py-3 text-xs font-semibold text-slate-700 hover:bg-blue-50"><span class="material-symbols-outlined text-lg">auto_stories</span>Pelajari · Portal Publik</a></div>
 @endif
-<form method="POST" action="{{ route('logout') }}">
+<div class="border-t border-slate-100 p-2 bg-slate-50/50">
+<form method="POST" action="{{ route('logout') }}" class="m-0 p-0">
 @csrf
-<button type="submit" class="flex w-full cursor-pointer items-center gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-left hover:bg-rose-100">
-<span class="material-symbols-outlined grid size-[34px] shrink-0 place-items-center rounded-[10px] bg-rose-100 text-[18px] text-rose-600">logout</span>
-<strong class="flex-1 text-[13px] text-rose-800">Keluar Akun</strong>
-<span class="material-symbols-outlined text-[18px] text-rose-600">arrow_forward</span>
+<button type="submit" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 hover:text-rose-700 transition-colors cursor-pointer text-left">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[17px]">logout</span>
+</div>
+<span>Keluar Akun</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-rose-400">arrow_forward</span>
 </button>
 </form>
+</div>
 </div>
 </div>
 </div>

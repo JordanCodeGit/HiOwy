@@ -111,12 +111,15 @@
 <span class="font-title-md text-title-md text-on-surface font-semibold row-label-text" x-text="item.label"></span>
 <span x-show="item.permanent" class="material-symbols-outlined text-[15px] text-outline" title="Kategori tetap (Wajib sistem)">lock</span>
 </div>
-<div x-show="!item.visible_to_kesiswaan" class="flex flex-wrap items-center gap-2 mt-1.5">
+<div class="flex flex-wrap items-center gap-2 mt-1.5">
 <template x-if="!item.visible_to_kesiswaan">
 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-semibold border border-slate-200">
 <span class="material-symbols-outlined text-[13px]">lock</span>
 <span>Privasi Khusus BK</span>
 </span>
+</template>
+<template x-if="item.permendikbud_type">
+<span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[11px] font-medium border border-blue-100" x-text="item.permendikbud_type"></span>
 </template>
 </div>
 </td>
@@ -320,6 +323,10 @@
 </div>
 </div>
 
+<div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center gap-2 text-[10px] text-emerald-900">
+<span class="material-symbols-outlined text-emerald-600 text-[18px] shrink-0">verified_user</span>
+<span><strong>Jaminan Kerahasiaan:</strong> Identitas dan cerita pelapor terenkripsi serta dilindungi sesuai kode etik konseling sekolah.</span>
+</div>
 </div>
 </div>
 </div>
