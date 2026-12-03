@@ -1,4 +1,4 @@
-@props(['page', 'portal' => 'bk', 'reportCount' => 14])
+@props(['schoolName', 'page', 'portal' => 'bk', 'reportCount' => 14])
 @php
     $portalLabel = ['bk' => 'BK', 'kesiswaan' => 'Kesiswaan', 'walas' => 'Wali Kelas'][$portal];
     $navigation = $portal === 'walas'
@@ -13,6 +13,10 @@
             <a href="{{ route($portal.'.dashboard') }}" aria-label="HiOwy! — Dashboard {{ $portalLabel }}"><span class="staff-brand"><span class="material-symbols-outlined" aria-hidden="true">shield</span><span>HiOwy!<small>Portal {{ $portal === 'bk' ? 'Guru BK' : $portalLabel }}</small></span></span></a>
             <button type="button" class="lg:hidden text-slate-500" @click="sidebarOpen = false" aria-label="Tutup navigasi"><span class="material-symbols-outlined">close</span></button>
         </div>
+        <a class="staff-drawer-account hidden" href="{{ route($portal.'.profile') }}">
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>
+            <span><strong>{{ Auth::user()?->name }}</strong><small>{{ $schoolName }}</small></span>
+        </a>
         <div class="overflow-y-auto px-3 py-4">
             <div class="px-3 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">{{ $portal === 'walas' ? 'Navigasi Kelas' : 'Navigasi Utama' }}</div>
             <nav class="flex flex-col gap-1" aria-label="Navigasi {{ $portalLabel }}">

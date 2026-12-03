@@ -5,11 +5,11 @@
     $topCategoryPct = $topCatItem['pct'] ?? 0;
 @endphp
 <main class="relative w-full min-h-screen bg-background">
-<div class="flex flex-col w-full px-8 py-8 gap-8">
+<div class="staff-workspace flex flex-col w-full px-8 py-8 gap-8">
 <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
 <div class="flex flex-col gap-1">
 
-<h1 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">Statistik &amp; Analitik Kasus</h1>
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">Statistik &amp; Analitik Kasus <span class="staff-heading-tag hidden">{{ $stats['available_months'][$selectedMonth] ?? 'Semua Bulan' }}</span></h1>
 <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
 Data agregat {{ $schoolConfig['school_name'] ?? 'SMP Telkom Purwokerto' }} tanpa isi cerita maupun identitas. Kelompok berjumlah 1–4 otomatis disamarkan sebagai &ldquo;kurang dari 5&rdquo; demi privasi pelapor.
 </p>
@@ -34,7 +34,8 @@ Data agregat {{ $schoolConfig['school_name'] ?? 'SMP Telkom Purwokerto' }} tanpa
 </div>
 </div>
 
-<div class="staff-metrics metric-featured metric-statistics grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+@include('components.bk.mobile-statistics')
+<div class="ref-desktop-stat staff-metrics metric-featured metric-statistics grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
 <div class="p-5 bg-surface-container-lowest rounded-xl shadow-xs flex flex-col justify-between">
 <div class="flex items-center justify-between">
 <span class="font-label-md text-label-md text-on-surface-variant font-semibold">Total Laporan Masuk</span>
@@ -113,7 +114,7 @@ Data agregat {{ $schoolConfig['school_name'] ?? 'SMP Telkom Purwokerto' }} tanpa
 @endif
 
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-<div class="bk-hover-card bg-surface-container-lowest rounded-xl p-6 shadow-xs flex flex-col justify-between">
+<div class="ref-desktop-stat bk-hover-card bg-surface-container-lowest rounded-xl p-6 shadow-xs flex flex-col justify-between">
 <div class="flex items-center justify-between mb-5">
 <div class="flex flex-col gap-0.5">
 <h2 class="font-title-lg text-title-lg text-on-surface font-bold">Distribusi Jenis Kejadian</h2>
@@ -138,7 +139,7 @@ Data agregat {{ $schoolConfig['school_name'] ?? 'SMP Telkom Purwokerto' }} tanpa
 </div>
 </div>
 
-<div class="bk-hover-card bg-surface-container-lowest rounded-xl p-6 shadow-xs flex flex-col justify-between">
+<div class="ref-desktop-stat bk-hover-card bg-surface-container-lowest rounded-xl p-6 shadow-xs flex flex-col justify-between">
 <div class="flex items-center justify-between mb-5">
 <div class="flex flex-col gap-0.5">
 <h2 class="font-title-lg text-title-lg text-on-surface font-bold">Distribusi Status Tindak Lanjut</h2>

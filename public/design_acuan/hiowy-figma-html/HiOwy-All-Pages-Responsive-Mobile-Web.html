@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HiOwy! — Semua 20 Halaman Responsive Mobile Web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --canvas: #F6F8FC; --white: #FFFFFF; --soft: #F8FAFC; --border: #E5ECF6;
+    --ink: #0F172A; --navy: #0F172A; --body: #334155; --muted: #64748B; --subtle: #94A3B8;
+    --blue: #2563EB; --blue-dark: #1E40AF; --blue-soft: #EFF6FF; --blue-border: #BFDBFE;
+    --rose: #E11D48; --rose-dark: #BE123C; --rose-soft: #FFF1F2; --rose-border: #FECDD3;
+    --amber: #D97706; --amber-dark: #B45309; --amber-soft: #FFFBEB; --amber-border: #FDE68A;
+    --emerald: #059669; --emerald-dark: #047857; --emerald-soft: #ECFDF5; --emerald-border: #A7F3D0;
+    --wa: #16A34A; --purple: #7C3AED; --purple-soft: #F5F3FF; --purple-border: #DDD6FE;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background: #E2E8F0; color: var(--ink); min-height: 100vh;
+  }
+  /* Desktop Responsive Preview Bar (auto-hidden on real mobile devices <= 520px) */
+  .preview-toolbar {
+    position: sticky; top: 0; z-index: 900; background: #0F172A; color: #FFFFFF;
+    padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    border-bottom: 1px solid #1E293B;
+  }
+  .pt-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pt-brand { font-weight: 800; font-size: 13.5px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+  .pt-badge { background: #2563EB; color: #FFF; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
+  .pt-select {
+    background: #1E293B; color: #F8FAFC; border: 1px solid #334155; border-radius: 9px;
+    padding: 7px 10px; font-family: inherit; font-size: 12px; font-weight: 700; max-width: 300px; cursor: pointer;
+  }
+  .pt-widths { display: flex; gap: 4px; background: #1E293B; padding: 3px; border-radius: 9px; }
+  .pt-wbtn {
+    border: 0; background: transparent; color: #94A3B8; font-family: inherit; font-size: 11px; font-weight: 700;
+    padding: 5px 10px; border-radius: 7px; cursor: pointer;
+  }
+  .pt-wbtn.active { background: #2563EB; color: #FFFFFF; }
+  .viewport-shell {
+    margin: 18px auto 36px auto; width: 390px; max-width: 100%; background: var(--canvas);
+    min-height: calc(100vh - 80px); border-radius: 14px; border: 1px solid #CBD5E1;
+    box-shadow: 0 18px 48px rgba(15,23,42,0.18); overflow: hidden; position: relative;
+    transition: width 0.2s ease;
+  }
+  .viewport-shell.w-tablet { width: 768px; }
+  .viewport-shell.w-full { width: 100%; margin: 0; border-radius: 0; border: 0; box-shadow: none; }
+  @media (max-width: 520px) {
+    body { background: var(--canvas); }
+    .preview-toolbar .pt-widths { display: none; }
+    .viewport-shell { width: 100% !important; margin: 0 !important; border-radius: 0 !important; border: 0 !important; box-shadow: none !important; }
+    .browser-bar { display: none !important; }
+  }
+  /* Mobile Browser URL Bar (Preview only on desktop) */
+  .browser-bar {
+    background: #F1F5F9; border-bottom: 1px solid var(--border); padding: 7px 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .url-pill {
+    flex: 1; background: var(--white); border: 1px solid #E2E8F0; border-radius: 14px;
+    padding: 5px 10px; font-size: 11px; font-weight: 600; color: var(--body);
+    display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .tab-box {
+    width: 19px; height: 19px; border-radius: 5px; border: 1.5px solid #94A3B8; background: #FFF;
+    display: flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: 800; color: var(--body);
+  }
+  /* Sticky Mobile Web Navbar (NO bottom native tab bar!) */
+  .web-topbar {
+    position: sticky; top: 0; z-index: 40; background: var(--white); border-bottom: 1px solid var(--border);
+    padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .wt-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 10px; background: var(--soft); border: 1px solid var(--border);
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--ink); flex-shrink: 0;
+  }
+  .icon-btn:hover { background: var(--blue-soft); border-color: var(--blue-border); color: var(--blue-dark); }
+  .brand-txt { font-size: 17.5px; font-weight: 800; letter-spacing: -0.02em; }
+  .tag-blue { background: var(--blue-soft); color: var(--blue-dark); font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 7px; }
+  .wt-right { display: flex; align-items: center; gap: 8px; }
+  .avatar-btn {
+    width: 34px; height: 34px; border-radius: 50%; background: var(--blue-soft); border: 1px solid var(--blue-border);
+    color: var(--blue-dark); font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  /* Page Workspace */
+  .ws { padding: 14px 16px 20px 16px; display: flex; flex-direction: column; gap: 12px; }
+  .context-strip { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .year-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; background: var(--white);
+    border: 1px solid var(--border); border-radius: 16px; font-size: 11px; font-weight: 700;
+  }
+  .mode-seg {
+    display: inline-flex; gap: 3px; padding: 3px; background: var(--white); border: 1px solid var(--border); border-radius: 16px;
+  }
+  .mode-btn {
+    border: 0; background: transparent; padding: 4px 10px; border-radius: 12px; font-family: inherit;
+    font-size: 10.5px; font-weight: 700; color: var(--muted); cursor: pointer;
+  }
+  .mode-btn.active { background: var(--navy); color: var(--white); }
+  .page-h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  .page-sub { margin: 2px 0 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 14px;
+    box-shadow: 0 4px 14px rgba(15,23,42,0.04); display: flex; flex-direction: column; gap: 10px;
+  }
+  .hero-kpi {
+    background: linear-gradient(135deg, #2563EB 0%, #4338CA 100%); color: #FFFFFF; border-radius: 16px;
+    padding: 15px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  @media (min-width: 680px) {
+    .viewport-shell.w-tablet .grid-2-md, .viewport-shell.w-full .grid-2-md { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  }
+  .kpi-box {
+    background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 12px;
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .kpi-box.rose { background: var(--rose-soft); border-color: var(--rose-border); }
+  .kpi-lbl { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+  .kpi-val { font-size: 21px; font-weight: 800; line-height: 1.15; }
+  .kpi-sub { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 8px;
+    font-size: 10px; font-weight: 800; white-space: nowrap;
+  }
+  .pill.blue { background: var(--blue-soft); color: var(--blue-dark); border: 1px solid var(--blue-border); }
+  .pill.rose { background: var(--rose-soft); color: var(--rose-dark); border: 1px solid var(--rose-border); }
+  .pill.amber { background: var(--amber-soft); color: var(--amber-dark); border: 1px solid var(--amber-border); }
+  .pill.emerald { background: var(--emerald-soft); color: var(--emerald-dark); border: 1px solid var(--emerald-border); }
+  .pill.purple { background: var(--purple-soft); color: var(--purple); border: 1px solid var(--purple-border); }
+  .pill.soft { background: var(--soft); color: var(--muted); border: 1px solid var(--border); }
+  .tabs-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+  .tab-btn {
+    border: 1px solid var(--border); background: var(--white); color: var(--body); border-radius: 11px;
+    padding: 8px 11px; font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; flex-shrink: 0;
+  }
+  .tab-btn.active { background: var(--navy); color: #FFF; border-color: var(--navy); }
+  .tab-cnt { background: #F1F5F9; color: var(--body); font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 7px; }
+  .tab-btn.active .tab-cnt { background: #34D399; color: #064E3B; }
+  .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .row-gap { display: flex; align-items: center; gap: 8px; }
+  .btn {
+    border: 1px solid transparent; border-radius: 11px; padding: 10px 14px; font-family: inherit;
+    font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-navy { background: var(--navy); color: #FFF; }
+  .btn-blue { background: var(--blue-soft); color: var(--blue-dark); border-color: var(--blue-border); }
+  .btn-soft { background: var(--soft); color: var(--body); border-color: var(--border); }
+  .btn-white { background: var(--white); color: var(--ink); border-color: var(--border); }
+  .btn-rose { background: var(--rose-soft); color: var(--rose-dark); border-color: var(--rose-border); }
+  .btn-wa { background: var(--wa); color: #FFF; }
+  .btn-sm { padding: 6px 10px; font-size: 10.5px; border-radius: 8px; }
+  .btn-full { width: 100%; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-size: 11px; font-weight: 700; color: var(--ink); }
+  .input, .select, .textarea {
+    width: 100%; font-family: inherit; font-size: 12px; font-weight: 500; color: var(--ink);
+    background: var(--soft); border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; outline: none;
+  }
+  .input:focus, .select:focus, .textarea:focus { border-color: var(--blue); background: var(--white); }
+  .textarea { min-height: 82px; resize: vertical; line-height: 1.5; }
+  .search-wrap { display: flex; gap: 8px; }
+  .search-wrap .input { background: var(--white); }
+  .soft-item {
+    background: var(--soft); border: 1px solid var(--border); border-radius: 12px; padding: 11px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .meta-tile { background: var(--soft); border-radius: 10px; padding: 9px 10px; }
+  .meta-k { font-size: 9px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+  .meta-v { font-size: 11.5px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+  /* Stepper */
+  .stepper-track { display: flex; align-items: center; gap: 6px; }
+  .st-dot {
+    width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; flex-shrink: 0; border: 1.5px solid #CBD5E1; color: var(--subtle); background: #FFF;
+  }
+  .st-dot.done { background: var(--emerald); border-color: var(--emerald); color: #FFF; }
+  .st-dot.active { background: var(--blue); border-color: var(--blue); color: #FFF; }
+  .st-line { flex: 1; height: 3px; border-radius: 2px; background: #E2E8F0; }
+  .st-line.done { background: var(--emerald); }
+  .st-line.active { background: var(--blue); }
+  /* Chat bubbles */
+  .msg { padding: 11px; border-radius: 12px; font-size: 12px; line-height: 1.45; display: flex; flex-direction: column; gap: 4px; }
+  .msg.student { background: var(--soft); border: 1px solid var(--border); color: var(--ink); }
+  .msg.bk { background: var(--blue); color: #FFF; }
+  .msg-head { font-size: 10px; font-weight: 800; opacity: 0.9; }
+  .msg-foot { font-size: 9.5px; font-weight: 700; display: flex; align-items: center; gap: 4px; }
+  /* Progress Bar Chart */
+  .bar-track { width: 100%; height: 8px; background: #F1F5F9; border-radius: 6px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 6px; }
+  /* Auth Hero */
+  .auth-hero {
+    background: linear-gradient(140deg, #0F172A 0%, #1E3A8A 58%, #2563EB 100%);
+    color: #FFF; padding: 22px 18px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .otp-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .otp-box {
+    height: 44px; text-align: center; font-size: 18px; font-weight: 800; color: var(--blue-dark);
+    background: var(--blue-soft); border: 1px solid var(--blue-border); border-radius: 10px; width: 100%;
+  }
+  /* Web Sidebar Drawer & Centered Responsive Modal Overlay */
+  .overlay {
+    position: absolute; inset: 0; background: rgba(15,23,42,0.48); z-index: 120;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .overlay.open { display: flex; }
+  .overlay.drawer-mode { align-items: stretch; justify-content: flex-start; padding: 0; }
+  .web-drawer {
+    width: 286px; max-width: 82%; background: var(--white); height: 100%; padding: 18px 16px;
+    display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto;
+    box-shadow: 12px 0 36px rgba(15,23,42,0.22);
+  }
+  .nav-item {
+    width: 100%; border: 0; background: transparent; padding: 10px 12px; border-radius: 11px;
+    font-family: inherit; font-size: 12.5px; font-weight: 700; color: var(--ink); cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left;
+  }
+  .nav-item:hover { background: var(--soft); }
+  .nav-item.active { background: var(--navy); color: #FFF; }
+  .nav-badge { background: #34D399; color: #064E3B; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 8px; }
+  .web-modal {
+    width: 100%; max-width: 358px; max-height: 86vh; overflow-y: auto; background: var(--white);
+    border: 1px solid var(--border); border-radius: 18px; padding: 18px;
+    box-shadow: 0 20px 44px rgba(15,23,42,0.28); display: flex; flex-direction: column; gap: 12px;
+  }
+  .web-footer {
+    text-align: center; padding: 14px 16px 20px 16px; font-size: 10.5px; font-weight: 600; color: var(--subtle);
+    border-top: 1px solid var(--border); margin-top: 8px; background: var(--white);
+  }
+  .toast {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #FFF;
+    padding: 10px 16px; border-radius: 12px; font-size: 12px; font-weight: 700; z-index: 999;
+    box-shadow: 0 10px 28px rgba(15,23,42,0.3); display: none;
+  }
+  .toast.show { display: block; }
+  .qr-svg-box {
+    width: 136px; height: 136px; margin: 0 auto; background: #FFF; border: 2px solid var(--ink);
+    border-radius: 14px; display: flex; align-items: center; justify-content: center; padding: 10px;
+  }
+  .switch-pill {
+    width: 40px; height: 22px; border-radius: 12px; background: var(--blue); padding: 3px;
+    display: flex; align-items: center; justify-content: flex-end; cursor: pointer; flex-shrink: 0;
+  }
+  .switch-pill.off { background: #CBD5E1; justify-content: flex-start; }
+  .switch-knob { width: 16px; height: 16px; border-radius: 50%; background: #FFF; }
+</style>
+</head>
+<body>
+
+<div class="preview-toolbar">
+  <div class="pt-left">
+    <div class="pt-brand">HiOwy! <span class="pt-badge">Responsive Mobile Web • 20 Pages</span></div>
+    <select id="pageJump" class="pt-select" onchange="goPage(this.value)">
+      <optgroup label="Portal Siswa &amp; Auth (01–04)">
+        <option value="01">01 · Formulir Pengaduan Siswa</option>
+        <option value="02">02 · Auth — Masuk Staf</option>
+        <option value="03">03 · Auth — Lupa Kata Sandi</option>
+        <option value="04">04 · Auth — Pengaturan 2FA</option>
+      </optgroup>
+      <optgroup label="Modul Laporan (05–08)">
+        <option value="05">05 · Page 1 Laporan — Antrean &amp; KPI</option>
+        <option value="06">06 · Page 1 Laporan — Filter &amp; Profil</option>
+        <option value="07">07 · Detail Kasus #RPT-0003 (WA + Catatan BK)</option>
+        <option value="07b">07b · Detail Kasus #RPT-0003 (Anonim)</option>
+        <option value="08">08 · Detail — Modal Teruskan Wali Kelas</option>
+      </optgroup>
+      <optgroup label="Modul Kelola (09–13)">
+        <option value="09">09 · Kelola — Jenis Kejadian (7)</option>
+        <option value="10">10 · Kelola — Lokasi Kejadian (7)</option>
+        <option value="11">11 · Kelola — QR Sekolah &amp; Poster A4</option>
+        <option value="12">12 · Kelola — Modal Undang Staf</option>
+        <option value="13">13 · Kelola — Modal Tambah Kategori</option>
+      </optgroup>
+      <optgroup label="Modul Halaman Pelajari (14–16)">
+        <option value="14">14 · Halaman Pelajari</option>
+        <option value="15">15 · Pelajari — Modal Tambah Pengumuman</option>
+        <option value="16">16 · Pelajari — Modal Pratinjau Siswa</option>
+      </optgroup>
+      <optgroup label="Statistik, Arsip &amp; Log (17–19)">
+        <option value="17">17 · Statistik &amp; Analitik Kasus</option>
+        <option value="18">18 · Arsip Laporan</option>
+        <option value="19">19 · Log Akses &amp; Audit Keamanan</option>
+      </optgroup>
+    </select>
+  </div>
+  <div class="pt-widths">
+    <button class="pt-wbtn active" onclick="setWidth('mobile', this)">390px Mobile</button>
+    <button class="pt-wbtn" onclick="setWidth('tablet', this)">768px Tablet</button>
+    <button class="pt-wbtn" onclick="setWidth('full', this)">100% Web</button>
+  </div>
+</div>
+
+<div id="shell" class="viewport-shell">
+  <div class="browser-bar">
+    <div class="url-pill">
+      <svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="#047857" stroke-width="2"><rect x="2.5" y="6.5" width="9" height="7" rx="1.5"/><path d="M4.5 6.5V4a2.5 2.5 0 0 1 5 0v2.5"/></svg>
+      <span id="urlText">hiowy.smptelkompwt.sch.id/bk/laporan</span>
+    </div>
+    <div class="tab-box">1</div>
+  </div>
+
+  <div id="appRoot"></div>
+
+  <!-- Slide-out Web Sidebar Drawer -->
+  <div id="drawerOverlay" class="overlay drawer-mode" onclick="if(event.target===this) closeDrawer()">
+    <div class="web-drawer">
+      <div style="display:flex;flex-direction:column;gap:15px;">
+        <div class="row-between">
+          <strong style="font-size:20px;font-weight:800;">HiOwy!</strong>
+          <button class="icon-btn" onclick="closeDrawer()" aria-label="Tutup">&times;</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:11px;background:var(--blue-soft);border:1px solid var(--blue-border);border-radius:13px;">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--blue);color:#FFF;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;">BK</div>
+          <div>
+            <div style="font-size:12.5px;font-weight:800;">Koordinator BK</div>
+            <div style="font-size:10.5px;font-weight:700;color:var(--blue-dark);">SMP Telkom Purwokerto</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <div style="font-size:9.5px;font-weight:800;color:var(--muted);padding:0 4px;">NAVIGASI UTAMA</div>
+          <button class="nav-item" data-nav="05" onclick="goPage('05');closeDrawer()"><span>Laporan</span><span class="nav-badge">2</span></button>
+          <button class="nav-item" data-nav="09" onclick="goPage('09');closeDrawer()"><span>Kelola Sekolah</span></button>
+          <button class="nav-item" data-nav="14" onclick="goPage('14');closeDrawer()"><span>Halaman Pelajari</span></button>
+          <button class="nav-item" data-nav="17" onclick="goPage('17');closeDrawer()"><span>Statistik</span></button>
+          <button class="nav-item" data-nav="18" onclick="goPage('18');closeDrawer()"><span>Arsip</span></button>
+          <button class="nav-item" data-nav="19" onclick="goPage('19');closeDrawer()"><span>Log Akses</span></button>
+          <div style="height:1px;background:var(--border);margin:6px 0;"></div>
+          <div style="font-size:9.5px;font-weight:800;color:var(--muted);padding:0 4px;">PORTAL &amp; AUTH</div>
+          <button class="nav-item" data-nav="01" onclick="goPage('01');closeDrawer()"><span>Portal Pengaduan Siswa</span></button>
+          <button class="nav-item" data-nav="02" onclick="goPage('02');closeDrawer()"><span>Halaman Login Staf</span></button>
+          <button class="nav-item" data-nav="04" onclick="goPage('04');closeDrawer()"><span>Pengaturan 2FA</span></button>
+        </div>
+      </div>
+      <button class="btn btn-rose btn-full" onclick="goPage('02');closeDrawer();toast('Berhasil keluar akun konselor')">Keluar Akun</button>
+    </div>
+  </div>
+
+  <!-- Dynamic Centered Web Modal -->
+  <div id="modalOverlay" class="overlay" onclick="if(event.target===this) closeModal()">
+    <div id="modalBody" class="web-modal"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const URLS = {"01": "hiowy.smptelkompwt.sch.id/s/lapor", "02": "hiowy.smptelkompwt.sch.id/bk/login", "03": "hiowy.smptelkompwt.sch.id/bk/forgot", "04": "hiowy.smptelkompwt.sch.id/bk/setup-2fa", "05": "hiowy.smptelkompwt.sch.id/bk/laporan", "06": "hiowy.smptelkompwt.sch.id/bk/laporan?filter=open", "07": "hiowy.smptelkompwt.sch.id/bk/laporan/RPT-0003", "07b": "hiowy.smptelkompwt.sch.id/bk/laporan/RPT-0003?anon=1", "08": "hiowy.smptelkompwt.sch.id/bk/laporan/RPT-0003#walas", "09": "hiowy.smptelkompwt.sch.id/bk/kelola/jenis", "10": "hiowy.smptelkompwt.sch.id/bk/kelola/lokasi", "11": "hiowy.smptelkompwt.sch.id/bk/kelola/qr", "12": "hiowy.smptelkompwt.sch.id/bk/kelola/staf#undang", "13": "hiowy.smptelkompwt.sch.id/bk/kelola/jenis#tambah", "14": "hiowy.smptelkompwt.sch.id/bk/pelajari", "15": "hiowy.smptelkompwt.sch.id/bk/pelajari#tambah", "16": "hiowy.smptelkompwt.sch.id/bk/pelajari#pratinjau", "17": "hiowy.smptelkompwt.sch.id/bk/statistik", "18": "hiowy.smptelkompwt.sch.id/bk/arsip", "19": "hiowy.smptelkompwt.sch.id/bk/log-akses"};
+let state = {
+  page: "05",
+  mode: "asli",
+  siswaTab: "buat",
+  siswaAnon: true,
+  laporanTab: "unread",
+  searchQ: "",
+  urgFilter: "Darurat",
+  chatMsgs: [
+    { who: "student", name: "Pelapor (Siswa • Korban) • 19:10", text: "Saya takut kalau mereka tahu saya melapor.", foot: "Dibaca BK 19:25 WIB ✓✓" },
+    { who: "bk", name: "Koordinator BK • 19:28", text: "Halo Raka, terima kasih sudah berani bercerita. Identitasmu aman bersama Ibu.", foot: "Dibaca Pelapor 19:30 WIB ✓✓" }
+  ]
+};
+
+const QR_SVG = `<svg width="110" height="110" viewBox="0 0 24 24" fill="#0F172A">
+  <path d="M2 2h7v7H2V2zm2 2v3h3V4H4zm11-2h7v7h-7V2zm2 2v3h3V4h-3zM2 15h7v7H2v-7zm2 2v3h3v-3H4zm8-13h2v2h-2V4zm0 4h2v3h-2V8zm-4 4h3v2H8v-2zm5 0h2v2h-2v-2zm3 0h2v2h-2v-2zm3 0h3v2h-3v-2zm-7 3h2v2h-2v-2zm3 0h3v2h-3v-2zm-3 3h2v4h-2v-4zm4 1h2v3h-2v-3zm3-1h2v2h-2v-2zm0 3h2v1h-2v-1z"/>
+</svg>`;
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._t);
+  window._t = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+function setWidth(mode, btn) {
+  const sh = document.getElementById('shell');
+  sh.classList.remove('w-tablet', 'w-full');
+  if (mode === 'tablet') sh.classList.add('w-tablet');
+  if (mode === 'full') sh.classList.add('w-full');
+  document.querySelectorAll('.pt-wbtn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function openDrawer() {
+  document.getElementById('drawerOverlay').classList.add('open');
+  document.querySelectorAll('.nav-item').forEach(b => {
+    const k = b.getAttribute('data-nav');
+    const active = (k === state.page) || (k === '05' && ['05','06','07','07b','08'].includes(state.page)) || (k === '09' && ['09','10','11','12','13'].includes(state.page)) || (k === '14' && ['14','15','16'].includes(state.page));
+    b.classList.toggle('active', active);
+  });
+}
+function closeDrawer() { document.getElementById('drawerOverlay').classList.remove('open'); }
+function openModal(html) { document.getElementById('modalBody').innerHTML = html; document.getElementById('modalOverlay').classList.add('open'); }
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+
+function bkTopbar(isDetail=false) {
+  if (isDetail) {
+    return `<header class="web-topbar">
+      <div class="wt-left">
+        <button class="icon-btn" onclick="goPage('05')" aria-label="Kembali">&#8592;</button>
+        <div>
+          <div style="font-size:15.5px;font-weight:800;line-height:1.15;">#RPT-0003</div>
+          <div style="font-size:10px;font-weight:700;color:var(--blue);">Detail Kasus • Dibaca &amp; Aktif</div>
+        </div>
+      </div>
+      <span class="pill rose">Darurat</span>
+    </header>`;
+  }
+  return `<header class="web-topbar">
+    <div class="wt-left">
+      <button class="icon-btn" onclick="openDrawer()" aria-label="Menu">&#9776;</button>
+      <span class="brand-txt">HiOwy!</span>
+      <span class="tag-blue">Portal BK</span>
+    </div>
+    <div class="wt-right">
+      <button class="icon-btn" style="border-radius:50%;width:34px;height:34px;" onclick="toast('2 laporan baru menunggu telaah konselor')">&#128276;</button>
+      <button class="avatar-btn" onclick="openDrawer()">BK</button>
+    </div>
+  </header>`;
+}
+
+function contextStrip() {
+  return `<div class="context-strip">
+    <span class="year-pill">&#127891; 2024/2025</span>
+    <div class="mode-seg">
+      <button class="mode-btn ${state.mode==='asli'?'active':''}" onclick="state.mode='asli';render();toast('Mode Data Asli aktif')">Data Asli</button>
+      <button class="mode-btn ${state.mode==='latihan'?'active':''}" onclick="state.mode='latihan';render();toast('Mode Latihan aktif')">Latihan</button>
+    </div>
+  </div>`;
+}
+
+function kelolaTabs(active) {
+  return `<div class="tabs-row">
+    <button class="tab-btn ${active==='09'?'active':''}" onclick="goPage('09')">Jenis <span class="tab-cnt">7</span></button>
+    <button class="tab-btn ${active==='10'?'active':''}" onclick="goPage('10')">Lokasi <span class="tab-cnt">7</span></button>
+    <button class="tab-btn ${active==='11'?'active':''}" onclick="goPage('11')">QR Sekolah</button>
+    <button class="tab-btn ${active==='12'?'active':''}" onclick="goPage('12')">Undang Staf <span class="tab-cnt">3</span></button>
+  </div>`;
+}
+
+function footerHtml(txt="© 2026 SMP Telkom Purwokerto • Portal BK HiOwy!") {
+  return `<footer class="web-footer">${txt}</footer>`;
+}
+
+/* MODAL TEMPLATES */
+function modalFilterHtml() {
+  return `<div class="row-between"><strong style="font-size:16px;">Filter Lanjutan Antrean</strong><button class="icon-btn" style="width:30px;height:30px;" onclick="closeModal()">&times;</button></div>
+    <div class="field"><label>Jenis Kejadian</label><select class="select"><option>Semua Jenis</option><option>Ejekan &amp; Intimidasi Verbal</option><option>Sentuhan Tidak Pantas</option></select></div>
+    <div class="field"><label>Peran Pelapor</label><select class="select"><option>Semua Peran</option><option>Siswa (Korban)</option><option>Teman / Saksi</option></select></div>
+    <div class="field"><label>Tingkat Urgensi</label><select class="select"><option selected>Darurat</option><option>Penting</option><option>Semua</option></select></div>
+    <div class="field"><label>Ingin Dihubungi</label><select class="select"><option>Semua</option><option>Ya (WhatsApp)</option><option>Anonim</option></select></div>
+    <div class="field"><label>Rentang Waktu</label><select class="select"><option selected>7 Hari Terakhir</option><option>30 Hari Terakhir</option><option>Semua</option></select></div>
+    <div class="grid-2"><button class="btn btn-soft" onclick="closeModal();toast('Filter direset')">Reset Filter</button><button class="btn btn-navy" onclick="closeModal();toast('Filter antrean diterapkan')">Terapkan Filter</button></div>`;
+}
+
+function modalWalasHtml() {
+  return `<div class="row-between"><div><strong style="font-size:16px;">Teruskan ke Wali Kelas</strong><div style="font-size:11px;color:var(--muted);">Koordinasi tindak lanjut kasus #RPT-0003</div></div><button class="icon-btn" style="width:30px;height:30px;" onclick="closeModal()">&times;</button></div>
+    <div style="background:var(--blue-soft);border:1px solid var(--blue-border);border-radius:12px;padding:11px;font-size:11.5px;font-weight:700;color:var(--blue-dark);">&#128737; Identitas pelapor &amp; catatan rahasia BK tetap disembunyikan secara otomatis.</div>
+    <div class="field"><label>Pilih Wali Kelas Tujuan</label><select class="select"><option>Ratna Dewi, S.Pd. — Wali Kelas 8B</option><option>Budi Santoso, S.Pd. — Wali Kelas 7A</option></select></div>
+    <div class="field"><label>Ringkasan Konteks untuk Wali Kelas</label><textarea class="textarea">Mohon pemantauan kondisi kelas 8B saat jam istirahat di area koridor lantai 2 tanpa menyebut nama siswa pelapor.</textarea></div>
+    <button class="btn btn-navy btn-full" onclick="closeModal();toast('Ringkasan berhasil diteruskan ke Ratna Dewi, S.Pd.')">Kirim Ringkasan ke Wali Kelas</button>
+    <button class="btn btn-soft btn-full" onclick="closeModal()">Batal</button>`;
+}
+
+function modalUndangStafHtml() {
+  return `<div class="row-between"><div><strong style="font-size:16px;">Undang Staf Unit Sekolah</strong><div style="font-size:11px;color:var(--muted);">Kirim undangan akses portal via email resmi guru.</div></div><button class="icon-btn" style="width:30px;height:30px;" onclick="closeModal()">&times;</button></div>
+    <div class="field"><label>Nama Lengkap Staf (Opsional)</label><input class="input" placeholder="Nama lengkap beserta gelar" /></div>
+    <div class="field"><label>Alamat Email Staf *</label><input class="input" placeholder="nama.guru@sekolah.sch.id" /></div>
+    <div class="field"><label>Peran &amp; Hak Akses *</label>
+      <div class="soft-item" style="cursor:pointer;"><div class="row-between"><strong style="font-size:12px;">Tim Kesiswaan</strong><span class="pill soft">Eskalasi Kasus</span></div><div style="font-size:10.5px;color:var(--muted);">Akses statistik, tindak lanjut umum &amp; monitoring laporan sekolah.</div></div>
+      <div class="soft-item" style="background:var(--blue-soft);border-color:var(--blue);cursor:pointer;"><div class="row-between"><strong style="font-size:12px;color:var(--blue-dark);">Wali Kelas</strong><span class="pill blue">Siswa Binaan</span></div><div style="font-size:10.5px;color:var(--body);">Akses khusus laporan ringkasan siswa kelas binaannya saja.</div></div>
+    </div>
+    <div class="field"><label>Pilih Kelas Binaan *</label><select class="select"><option>Kelas 7A</option><option>Kelas 8B</option><option>Kelas 9C</option></select></div>
+    <div style="font-size:10px;color:var(--muted);font-weight:600;">Tautan aktivasi berlaku 7 hari. Staf akan membuat kata sandi mandiri setelah verifikasi email.</div>
+    <div class="grid-2"><button class="btn btn-soft" onclick="closeModal()">Batal</button><button class="btn btn-navy" onclick="closeModal();toast('Undangan staf berhasil dikirim!')">Kirim Undangan</button></div>`;
+}
+
+function modalTambahKatHtml() {
+  return `<div class="row-between"><strong style="font-size:15.5px;">Tambah / Ubah Jenis Kejadian</strong><button class="icon-btn" style="width:30px;height:30px;" onclick="closeModal()">&times;</button></div>
+    <div class="field"><label>Nama Jenis Kejadian *</label><input class="input" placeholder="Contoh: Perundungan Siber / Grup Kelas" /></div>
+    <div class="row-between" style="padding:11px;background:var(--blue-soft);border:1px solid var(--blue-border);border-radius:12px;">
+      <div><div style="font-size:12px;font-weight:800;">Visibilitas Tim Kesiswaan</div><div style="font-size:10.5px;font-weight:700;color:var(--blue-dark);">Terlihat oleh Tim Kesiswaan</div></div>
+      <div class="switch-pill" onclick="this.classList.toggle('off')"><div class="switch-knob"></div></div>
+    </div>
+    <div class="grid-2"><button class="btn btn-soft" onclick="closeModal()">Batal</button><button class="btn btn-navy" onclick="closeModal();toast('Kategori baru tersimpan')">Simpan Kategori</button></div>`;
+}
+
+function modalTambahEduHtml() {
+  return `<div class="row-between"><div class="row-gap"><strong style="font-size:15.5px;">Form Materi &amp; Edukasi</strong><span class="pill blue">Draft Baru</span></div><button class="icon-btn" style="width:30px;height:30px;" onclick="closeModal()">&times;</button></div>
+    <div class="field"><label>Judul Pengumuman * (0 / 160)</label><input class="input" placeholder="Misal: Pekan Konseling Ramah Remaja..." /></div>
+    <div class="field"><label>Target Penerima Materi</label><div class="grid-3"><button class="btn btn-blue btn-sm">Siswa</button><button class="btn btn-soft btn-sm">Orang Tua</button><button class="btn btn-soft btn-sm">Umum</button></div></div>
+    <div class="field"><label>Isi Pengumuman / Pesan Edukasi *</label><textarea class="textarea" placeholder="Ketik uraian informasi, anjuran perlindungan, atau tautan pelaporan resmi BK..."></textarea></div>
+    <div class="row-between" style="padding:11px;background:var(--emerald-soft);border:1px solid var(--emerald-border);border-radius:12px;">
+      <div><div style="font-size:12px;font-weight:800;">Tampilkan di Portal Siswa</div><div style="font-size:10px;font-weight:700;color:var(--emerald-dark);">Aktif / Tampil setelah disimpan</div></div>
+      <div class="switch-pill" style="background:var(--emerald);" onclick="this.classList.toggle('off')"><div class="switch-knob"></div></div>
+    </div>
+    <div class="grid-2"><button class="btn btn-soft" onclick="closeModal()">Batal</button><button class="btn btn-navy" onclick="closeModal();toast('Pengumuman berhasil disimpan!')">Simpan</button></div>`;
+}
+
+function modalPratinjauHtml() {
+  return `<div class="row-between"><div class="row-gap"><span class="pill blue">SISWA &amp; REMAJA</span><span style="font-size:11px;font-weight:700;color:var(--muted);">BK-EDU-001</span></div><button class="icon-btn" style="width:30px;height:30px;" onclick="closeModal()">&times;</button></div>
+    <h3 style="margin:0;font-size:16.5px;font-weight:800;line-height:1.35;">Pekan Konseling Ramah Remaja &amp; Layanan Ruang Aman BK</h3>
+    <div style="font-size:11px;font-weight:700;color:var(--blue);">Koordinator BK SMP Telkom Purwokerto • 20 Nov 2026</div>
+    <div class="soft-item" style="font-size:12px;line-height:1.6;">Halo teman-teman SMP Telkom Purwokerto! Ruang BK selalu terbuka untuk mendengarkan ceritamu tanpa menghakimi. Kamu bisa memindai QR Code resmi sekolah untuk mengirim aduan secara anonim kapan saja.</div>
+    <div style="padding:10px;background:var(--blue-soft);border:1px solid var(--blue-border);border-radius:10px;font-size:11px;font-weight:700;color:var(--blue-dark);">Pratinjau sesuai format yang dibaca siswa di portal.</div>
+    <button class="btn btn-navy btn-full" onclick="closeModal()">Tutup Pratinjau</button>`;
+}
+
+/* PAGE RENDERERS */
+function render() {
+  const p = state.page;
+  document.getElementById('pageJump').value = p;
+  document.getElementById('urlText').textContent = URLS[p] || "hiowy.smptelkompwt.sch.id/bk";
+  const root = document.getElementById('appRoot');
+  closeModal();
+
+  if (p === '01') {
+    root.innerHTML = `<header class="web-topbar">
+      <div><div class="brand-txt">HiOwy!</div><div style="font-size:10px;font-weight:700;color:var(--muted);">SMP Telkom Purwokerto</div></div>
+      <div class="row-gap"><span class="pill emerald">Terenkripsi</span><button class="btn btn-rose btn-sm" onclick="toast('Keluar cepat ke halaman aman')">Keluar Cepat</button></div>
+    </header>
+    <main class="ws">
+      <div class="grid-2" style="background:var(--white);padding:4px;border:1px solid var(--border);border-radius:13px;">
+        <button class="btn ${state.siswaTab==='buat'?'btn-navy':'btn-white'}" style="border:0;padding:9px;" onclick="state.siswaTab='buat';render()">Buat Aduan Baru</button>
+        <button class="btn ${state.siswaTab==='lacak'?'btn-navy':'btn-white'}" style="border:0;padding:9px;" onclick="state.siswaTab='lacak';render()">Lacak Laporan Saya</button>
+      </div>
+      <div class="auth-hero" style="border-radius:16px;">
+        <span class="pill" style="background:rgba(255,255,255,0.16);color:#DBEAFE;width:fit-content;">Ruang Dialog Bebas Rasa Takut</span>
+        <h1 style="margin:0;font-size:18.5px;font-weight:800;">Kirim Aduan atau Ceritamu</h1>
+        <p style="margin:0;font-size:11.5px;color:#CBD5E1;line-height:1.5;">Ceritakan apa yang kamu alami atau saksikan. Formulir dipantau langsung oleh Guru BK secara tertutup.</p>
+      </div>
+      ${state.siswaTab==='buat' ? `
+      <div class="card">
+        <div class="field"><label>Apa yang terjadi? *</label><select class="select"><option>Ejekan atau hinaan</option><option>Sentuhan atau perilaku tidak pantas</option><option>Dikucilkan atau dijauhi</option><option>Perundungan siber / medsos</option></select></div>
+        <div class="field"><label>Di mana kejadiannya? *</label><select class="select"><option>Ruang kelas</option><option>Koridor &amp; area tangga</option><option>Kantin sekolah</option><option>Daring (Chat &amp; Medsos)</option></select></div>
+        <div class="field"><label>Kebutuhan Respons Bantuan</label><div class="grid-3">
+          <div class="soft-item" style="background:var(--rose-soft);border-color:var(--rose-border);text-align:center;"><strong style="font-size:11px;color:var(--rose-dark);">Darurat</strong><span style="font-size:9.5px;color:var(--muted);">Bahaya fisik</span></div>
+          <div class="soft-item" style="text-align:center;"><strong style="font-size:11px;">Penting</strong><span style="font-size:9.5px;color:var(--muted);">Tekanan berat</span></div>
+          <div class="soft-item" style="text-align:center;"><strong style="font-size:11px;">Konseling</strong><span style="font-size:9.5px;color:var(--muted);">Bercerita</span></div>
+        </div></div>
+        <div class="field"><label>Kamu melapor sebagai siapa?</label><select class="select"><option>Korban (mengalami langsung)</option><option>Teman / Saksi kejadian</option></select></div>
+        <div class="field"><label>Kapan kejadiannya?</label><select class="select"><option>Hari ini saat istirahat</option><option>Kemarin di sekolah</option><option>Beberapa hari terakhir</option></select></div>
+        <div class="field"><label>Ceritakan Apa yang Terjadi * (0 / 2.000 karakter)</label><textarea class="textarea" placeholder="Tuliskan apa yang kamu rasakan atau saksikan..."></textarea></div>
+        <div class="row-gap" style="padding:11px;background:var(--blue-soft);border:1px solid var(--blue-border);border-radius:12px;">
+          <div style="width:34px;height:34px;border-radius:9px;background:#FFF;display:flex;align-items:center;justify-content:center;color:var(--blue);font-weight:800;">&#8679;</div>
+          <div><div style="font-size:11.5px;font-weight:800;color:var(--blue-dark);">Unggah Foto Bukti / Screenshot Chat</div><div style="font-size:10px;color:var(--muted);">Opsional • JPG, PNG, PDF (Maks. 5MB)</div></div>
+        </div>
+        <div class="row-between" style="padding:11px;background:var(--soft);border:1px solid var(--border);border-radius:12px;">
+          <div><div style="font-size:11.5px;font-weight:800;">Tetap Anonim (Kirim Sebagai Anonim)</div><div style="font-size:10px;color:var(--muted);">Tanpa nama dan identitas pelapor</div></div>
+          <div class="switch-pill ${state.siswaAnon?'':'off'}" onclick="state.siswaAnon=!state.siswaAnon;render()"><div class="switch-knob"></div></div>
+        </div>
+        <button class="btn btn-navy btn-full" onclick="toast('Aduan terkirim aman! Kode tiket: #RPT-0005')">Kirimkan Aduan Sekarang</button>
+      </div>` : `
+      <div class="card">
+        <strong style="font-size:14px;">Lacak Laporan dengan Kode Tiket</strong>
+        <div class="field"><label>Kode Tiket Unik</label><input class="input" value="RPT-0003-AMAN" /></div>
+        <button class="btn btn-navy btn-full" onclick="toast('Status #RPT-0003: Dibaca & Aktif oleh Koordinator BK')">Periksa Status &amp; Balasan BK</button>
+      </div>`}
+    </main>${footerHtml("© 2026 SMP Telkom Purwokerto • Portal Pengaduan Siswa HiOwy!")}`;
+  }
+  else if (p === '02') {
+    root.innerHTML = `<div class="auth-hero">
+      <span class="pill" style="background:rgba(255,255,255,0.16);color:#DBEAFE;width:fit-content;">Akses Khusus Staf Sekolah</span>
+      <h1 style="margin:0;font-size:22px;font-weight:800;">HiOwy! Portal BK</h1>
+      <p style="margin:0;font-size:12px;color:#CBD5E1;line-height:1.5;">Ruang Aman &amp; Terlindung — Sistem pelaporan dan pendampingan siswa terpadu.</p>
+    </div>
+    <main class="ws">
+      <div class="card" style="padding:18px;">
+        <div><h2 style="margin:0;font-size:19px;font-weight:800;">Masuk</h2><p class="page-sub">Silakan masuk ke akun konselor atau staf sekolah Anda.</p></div>
+        <div class="field"><label>EMAIL ADMIN</label><input class="input" value="bk@smptelkompwt.sch.id" /></div>
+        <div class="field"><label>KATA SANDI</label><input class="input" type="password" value="••••••••••••" /></div>
+        <div class="row-between"><label style="font-size:11.5px;font-weight:600;display:flex;align-items:center;gap:6px;"><input type="checkbox" checked /> Ingat saya</label><a href="javascript:void(0)" style="font-size:11.5px;font-weight:800;color:var(--blue);text-decoration:none;" onclick="goPage('03')">Lupa Kata Sandi?</a></div>
+        <button class="btn btn-navy btn-full" onclick="goPage('04')">Lanjutkan ke Verifikasi 2FA &rarr;</button>
+      </div>
+      <div style="background:var(--blue-soft);border:1px solid var(--blue-border);border-radius:14px;padding:13px;font-size:11px;line-height:1.5;color:var(--blue-dark);font-weight:600;">
+        Akun staf sekolah hanya dibuat melalui undangan resmi Koordinator BK / Admin Sekolah.<br><strong>Kendala akses akun? Hubungi Bantuan IT BK</strong>
+      </div>
+    </main>${footerHtml()}`;
+  }
+  else if (p === '03') {
+    root.innerHTML = `<div class="auth-hero">
+      <span class="pill" style="background:rgba(255,255,255,0.16);color:#DBEAFE;width:fit-content;">Akses Khusus Staf Sekolah</span>
+      <h1 style="margin:0;font-size:20px;font-weight:800;line-height:1.3;">Jangan Khawatir,<br>Akunmu Tetap Terlindungi.</h1>
+    </div>
+    <main class="ws">
+      <a href="javascript:void(0)" onclick="goPage('02')" style="font-size:12px;font-weight:800;color:var(--blue);text-decoration:none;">&larr; Kembali ke Halaman Masuk</a>
+      <div class="card" style="padding:18px;">
+        <div><h2 style="margin:0;font-size:19px;font-weight:800;">Lupa Kata Sandi?</h2><p class="page-sub">Masukkan email sekolah yang terdaftar. Kami akan mengirimkan tautan pemulihan instan.</p></div>
+        <div class="field"><label>EMAIL SEKOLAH</label><input class="input" placeholder="nama@sekolah.sch.id" /></div>
+        <div style="background:var(--amber-soft);border:1px solid var(--amber-border);border-radius:12px;padding:12px;">
+          <div style="font-size:11.5px;font-weight:800;color:var(--amber-dark);">&#9201; Validitas Tautan 15 Menit</div>
+          <div style="font-size:10.5px;color:var(--body);margin-top:3px;line-height:1.45;">Tautan pemulihan hanya berlaku selama 15 menit demi keamanan akun konselor.</div>
+        </div>
+        <button class="btn btn-navy btn-full" onclick="toast('Tautan pemulihan terkirim ke email sekolah Anda')">Kirim Tautan Pemulihan</button>
+      </div>
+    </main>${footerHtml()}`;
+  }
+  else if (p === '04') {
+    root.innerHTML = `<div class="auth-hero">
+      <span class="pill" style="background:rgba(255,255,255,0.16);color:#DBEAFE;width:fit-content;">Tahap Konfigurasi Keamanan</span>
+      <h1 style="margin:0;font-size:19px;font-weight:800;">Aktifkan Verifikasi 2 Langkah</h1>
+      <p style="margin:0;font-size:11.5px;color:#CBD5E1;">Ikuti 2 langkah mudah ini untuk mengamankan akun konselor BK Anda.</p>
+    </div>
+    <main class="ws">
+      <div class="card">
+        <div class="row-gap"><span class="pill blue" style="border-radius:50%;width:24px;height:24px;justify-content:center;padding:0;">1</span><strong style="font-size:13.5px;">Scan Kode QR Autentikator</strong></div>
+        <p class="page-sub" style="margin:0;">Buka Google Authenticator atau aplikasi serupa, lalu scan QR ini untuk menautkan akun konselor.</p>
+        <div style="background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:14px;"><div class="qr-svg-box">${QR_SVG}</div></div>
+      </div>
+      <div class="card">
+        <div class="row-gap"><span class="pill blue" style="border-radius:50%;width:24px;height:24px;justify-content:center;padding:0;">2</span><strong style="font-size:13.5px;">Cek Kode 6 Digit Pertama</strong></div>
+        <div class="otp-grid">${['4','8','2','9','1','0'].map(d => `<input class="otp-box" maxlength="1" value="${d}" />`).join('')}</div>
+        <button class="btn btn-navy btn-full" onclick="goPage('05');toast('Verifikasi 2FA aktif! Selamat datang, Koordinator BK')">Selesai &amp; Masuk Dashboard &rarr;</button>
+        <div style="text-align:center;font-size:10.5px;color:var(--muted);font-weight:600;">Sesi otomatis selesai jika 30 menit tidak aktif.</div>
+      </div>
+    </main>${footerHtml()}`;
+  }
+  else if (p === '05' || p === '06') {
+    const cases = [
+      { id: "#RPT-0001", rep: "Anonim", urg: "Darurat", uc: "rose", title: "Ejekan & Intimidasi Verbal", snip: "Sering diejek di kelas saat istirahat...", meta: "Siswa (Korban) • 21 Nov, Malam", target: "07b" },
+      { id: "#RPT-0002", rep: "Anonim", urg: "Darurat", uc: "rose", title: "Sentuhan Tidak Pantas", snip: "Digoda di koridor dekat tangga lantai 2...", meta: "Siswa (Korban) • 21 Nov, Malam", target: "07" },
+      { id: "#RPT-0003", rep: "Raka Pratama", urg: "Penting", uc: "amber", title: "Dikucilkan atau Dijauhi", snip: "Teman sekelas dijauhi di grup kelas...", meta: "Teman / Saksi • 20 Nov, Siang", target: "07" },
+    ].filter(c => !state.searchQ || (c.id + c.title + c.rep).toLowerCase().includes(state.searchQ.toLowerCase()));
+    root.innerHTML = `${bkTopbar(false)}
+    <main class="ws">
+      ${contextStrip()}
+      <div><h1 class="page-h1">Antrean Laporan</h1><p class="page-sub">SMP Telkom Purwokerto — Pantau aduan masuk.</p></div>
+      <div class="hero-kpi">
+        <div>
+          <div style="font-size:10px;font-weight:800;color:#DBEAFE;">BELUM DIBACA</div>
+          <div class="row-gap" style="margin:3px 0;"><strong style="font-size:27px;line-height:1;">2</strong><span class="pill" style="background:rgba(255,255,255,0.18);color:#FFF;">Laporan Baru</span></div>
+          <div style="font-size:10.5px;color:#E0E7FF;">Menunggu telaah awal konselor</div>
+        </div>
+        <div style="width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;font-size:20px;">&#9993;</div>
+      </div>
+      <div class="grid-2">
+        <div class="kpi-box rose"><span class="kpi-lbl" style="color:var(--rose-dark);">DANGER FLAG</span><div class="row-gap"><strong class="kpi-val" style="color:var(--rose-dark);">2</strong><span style="font-size:11px;font-weight:800;color:var(--rose);">Darurat</span></div></div>
+        <div class="kpi-box"><span class="kpi-lbl">&gt; 3 HARI</span><div class="row-gap"><strong class="kpi-val">1</strong><span style="font-size:11px;font-weight:800;color:var(--amber);">Tindak Lanjut</span></div></div>
+      </div>
+      <div class="tabs-row">
+        <button class="tab-btn ${state.laporanTab==='unread'?'active':''}" onclick="state.laporanTab='unread';render()">Belum Dibaca <span class="tab-cnt">7</span></button>
+        <button class="tab-btn ${state.laporanTab==='prog'?'active':''}" onclick="state.laporanTab='prog';render()">Ditangani <span class="tab-cnt">0</span></button>
+        <button class="tab-btn ${state.laporanTab==='done'?'active':''}" onclick="state.laporanTab='done';render()">Selesai <span class="tab-cnt">0</span></button>
+      </div>
+      <div class="search-wrap">
+        <input class="input" placeholder="Cari #RPT-0001..." value="${state.searchQ}" oninput="state.searchQ=this.value;render()" />
+        <button class="btn btn-blue" style="white-space:nowrap;" onclick="openModal(modalFilterHtml())">Filter (2)</button>
+      </div>
+      <div class="row-gap" style="flex-wrap:wrap;">
+        <span class="pill blue">7 Hari Terakhir &times;</span>
+        <span class="pill blue">Darurat &times;</span>
+        <a href="javascript:void(0)" style="font-size:11px;font-weight:800;color:var(--blue);text-decoration:none;" onclick="toast('Filter direset')">Reset</a>
+      </div>
+      <div class="grid-2-md" style="display:flex;flex-direction:column;gap:11px;">
+        ${cases.map(c => `<div class="card" style="gap:7px;">
+          <div class="row-between"><div class="row-gap"><strong style="font-size:13.5px;">${c.id}</strong><span class="pill soft">${c.rep}</span></div><span class="pill ${c.uc}">${c.urg}</span></div>
+          <div style="font-size:13.5px;font-weight:800;">${c.title}</div>
+          <div style="font-size:11.5px;color:var(--muted);">${c.snip}</div>
+          <div class="row-between" style="padding-top:4px;"><span style="font-size:10.5px;font-weight:700;color:var(--muted);">${c.meta}</span><button class="btn btn-navy btn-sm" onclick="goPage('${c.target}')">Buka &rarr;</button></div>
+        </div>`).join('')}
+      </div>
+    </main>${footerHtml()}`;
+    if (p === '06') openModal(modalFilterHtml());
+  }
+  else if (p === '07' || p === '07b' || p === '08') {
+    const isAnon = (p === '07b');
+    root.innerHTML = `${bkTopbar(true)}
+    <main class="ws">
+      <div class="grid-2">
+        <button class="btn btn-white" onclick="openModal(modalWalasHtml())">Laporkan ke Walas</button>
+        <button class="btn btn-navy" onclick="goPage('18');toast('Kasus #RPT-0003 dipindahkan ke Arsip')">Arsipkan Kasus</button>
+      </div>
+      <div class="card" style="gap:9px;">
+        <div class="stepper-track">
+          <div class="st-dot done">&#10003;</div><div class="st-line done"></div>
+          <div class="st-dot active">2</div><div class="st-line active"></div>
+          <div class="st-dot">3</div><div class="st-line"></div>
+          <div class="st-dot">4</div>
+        </div>
+        <div class="row-between">
+          <div><strong style="font-size:12.5px;">STEP 2 • Dibaca &amp; Aktif</strong><div style="font-size:10.5px;font-weight:700;color:var(--blue);">21 Nov 2026 • 19:25 WIB</div></div>
+          <span class="pill blue">Sedang Diproses</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row-between"><strong style="font-size:14px;">Informasi Insiden</strong><span class="pill blue">&#128274; Terkunci BK</span></div>
+        <div class="grid-2">
+          <div class="meta-tile"><div class="meta-k">JENIS KEJADIAN</div><div class="meta-v">Sentuhan Tidak Pantas</div></div>
+          <div class="meta-tile"><div class="meta-k">LOKASI</div><div class="meta-v">Ruang Kelas</div></div>
+          <div class="meta-tile"><div class="meta-k">WAKTU KEJADIAN</div><div class="meta-v">Saat istirahat</div></div>
+          <div class="meta-tile"><div class="meta-k">PERAN PELAPOR</div><div class="meta-v">Siswa (Korban)</div></div>
+        </div>
+        ${isAnon ? `
+        <div class="soft-item" style="flex-direction:row;align-items:flex-start;gap:10px;">
+          <div style="width:36px;height:36px;border-radius:10px;background:#E2E8F0;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;">&#128584;</div>
+          <div><strong style="font-size:12.5px;">Pelapor Memilih Anonim</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45;">Identitas dirahasiakan oleh sistem. Gunakan Komunikasi Asinkron Aman di bawah ini.</div></div>
+        </div>` : `
+        <div class="soft-item" style="gap:9px;">
+          <div class="row-gap">
+            <div style="width:36px;height:36px;border-radius:10px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12.5px;">RP</div>
+            <div><div class="row-gap"><strong style="font-size:13px;">Raka Pratama</strong><span class="pill emerald">Dihubungi BK</span></div><div style="font-size:11px;color:var(--muted);font-weight:600;">Kelas 8B • 0812-3456-7890</div></div>
+          </div>
+          <button class="btn btn-wa btn-full" onclick="toast('Membuka WhatsApp Raka Pratama (0812-3456-7890)...')">Hubungi WA Siswa</button>
+        </div>`}
+        <div class="soft-item"><div class="meta-k">DESKRIPSI PERISTIWA</div><div style="font-size:12px;line-height:1.5;">Saat jam istirahat, ada kakak kelas yang menggoda dan menyentuh secara tidak pantas di dekat tangga lantai 2.</div></div>
+        <div class="row-between"><span style="font-size:11px;color:var(--muted);font-weight:700;">Bandingkan Varian:</span><button class="btn btn-blue btn-sm" onclick="goPage('${isAnon?'07':'07b'}')">${isAnon?'Lihat Versi Teridentifikasi + WA':'Lihat Versi Anonim'}</button></div>
+      </div>
+      <div class="card">
+        <strong style="font-size:14px;">Status &amp; Penugasan</strong>
+        <div class="field"><label>Status Kasus</label><select class="select"><option>Dibaca (Aktif)</option><option>Sedang Ditindaklanjuti</option><option>Selesai</option></select></div>
+        <div class="field"><label>Koreksi Jenis Kejadian</label><div class="row-gap"><select class="select" style="flex:1;"><option>Sentuhan Tidak Pantas</option><option>Ejekan &amp; Intimidasi Verbal</option></select><button class="btn btn-blue" onclick="toast('Kategori kejadian berhasil dikoreksi')">Koreksi</button></div></div>
+        <div class="grid-3"><button class="btn btn-soft btn-sm">Rendah</button><button class="btn btn-soft btn-sm">Sedang</button><button class="btn btn-rose btn-sm">Darurat</button></div>
+        <button class="btn btn-navy btn-full" onclick="toast('Status kasus #RPT-0003 diperbarui')">Perbarui Kasus</button>
+      </div>
+      <div class="card">
+        <div class="row-between"><strong style="font-size:14px;">Komunikasi Asinkron</strong><span class="pill emerald">${isAnon?'Token Terenkripsi':'Terenkripsi'}</span></div>
+        ${state.chatMsgs.map(m => `<div class="msg ${m.who}"><div class="msg-head">${isAnon && m.who==='student'?'Pelapor (Anonim) • 19:10':m.name}</div><div>${m.text}</div><div class="msg-foot">${m.foot}</div></div>`).join('')}
+        <div class="row-gap">
+          <input id="chatInp" class="input" placeholder="${isAnon?'Tulis respons via kode tiket...':'Tulis balasan untuk siswa...'}" />
+          <button class="btn btn-navy" onclick="sendChat()">Kirim</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row-between"><strong style="font-size:14px;">Catatan Rahasia BK</strong><span class="pill rose">&#128274; Hanya BK</span></div>
+        <textarea class="textarea">Siswa perlu pendampingan tatap muka besok jam 09:00 WIB. Koordinasi wali kelas 8B tanpa mengungkap identitas pelapor.</textarea>
+        <button class="btn btn-navy btn-full" onclick="toast('Catatan rahasia BK tersimpan terenkripsi')">Simpan Catatan Internal</button>
+      </div>
+    </main>${footerHtml()}`;
+    if (p === '08') openModal(modalWalasHtml());
+  }
+  else if (p === '09' || p === '10' || p === '12' || p === '13') {
+    const isLoc = (p === '10');
+    const isStaf = (p === '12');
+    const rows = isStaf ? [
+      [1, "Koordinator BK • bk@smptelkompwt.sch.id", "Guru BK / Admin", "blue"],
+      [2, "Bambang Pratama, S.Pd. • kesiswaan@nusantara.sch.id", "Tim Kesiswaan", "soft"],
+      [3, "Ratna Dewi, S.Pd. • walas.ratna@nusantara.sch.id", "Wali Kelas 8B", "soft"],
+    ] : isLoc ? [
+      [1, "Ruang Kelas", "Area Sekolah", "soft"], [2, "Kantin Sekolah", "Area Sekolah", "soft"],
+      [3, "Toilet & Kamar Mandi", "Area Sekolah", "soft"], [4, "Lapangan & Area Olahraga", "Area Sekolah", "soft"],
+      [5, "Koridor & Area Tangga", "Area Sekolah", "soft"], [6, "Perjalanan ke / dari Sekolah", "Luar Gedung", "amber"],
+      [7, "Daring (Chat & Media Sosial)", "Kanal Digital", "blue"],
+    ] : [
+      [1, "Ejekan & Intimidasi Verbal", "Terlihat Tim Kesiswaan", "soft"], [2, "Pengucilan & Diskriminasi Sosial", "Terlihat Tim Kesiswaan", "soft"],
+      [3, "Perundungan Fisik & Pemukulan", "Terlihat Tim Kesiswaan", "soft"], [4, "Pelecehan Melalui Chat & Medsos", "Terlihat Tim Kesiswaan", "soft"],
+      [5, "Sentuhan atau Perilaku Tidak Pantas", "Terlihat Tim Kesiswaan", "soft"], [6, "Pemerasan & Tekanan Kelompok", "Khusus Konselor BK", "blue"],
+      [7, "Masalah Pribadi & Lainnya", "Khusus Konselor BK", "blue"],
+    ];
+    const headTitle = isStaf ? "Daftar Staf Unit Sekolah" : (isLoc ? "Daftar Titik Lokasi Kejadian" : "Daftar Pilihan Aduan Siswa");
+    const headSub = isStaf ? "3 Staf Aktif" : (isLoc ? "7 Lokasi Terdaftar" : "7 Jenis Terdaftar");
+    const addAct = isStaf ? "openModal(modalUndangStafHtml())" : "openModal(modalTambahKatHtml())";
+    root.innerHTML = `${bkTopbar(false)}
+    <main class="ws">
+      ${contextStrip()}
+      <div class="row-between"><div><h1 class="page-h1">Kelola Sekolah</h1><p class="page-sub">Konfigurasi jenis aduan, lokasi, QR sekolah &amp; staf.</p></div><span class="pill purple">Modul NLP AI</span></div>
+      ${kelolaTabs(isStaf?'12':(isLoc?'10':'09'))}
+      <div class="card">
+        <div class="row-between"><div><strong style="font-size:14px;">${headTitle}</strong><div style="font-size:10.5px;font-weight:700;color:var(--blue);">${headSub}</div></div><button class="btn btn-navy btn-sm" onclick="${addAct}">+ ${isStaf?'Undang Staf':'Tambah'}</button></div>
+        ${rows.map(r => `<div class="soft-item">
+          <div class="row-between"><div class="row-gap"><span class="pill blue">${r[0]}</span><strong style="font-size:12px;">${r[1]}</strong></div><span class="pill emerald">Aktif</span></div>
+          <div class="row-between"><span class="pill ${r[3]}">${r[2]}</span><div class="row-gap"><button class="btn btn-white btn-sm" onclick="${addAct}">Ubah</button><button class="btn btn-rose btn-sm" onclick="toast('Konfirmasi hapus item #${r[0]}')">Hapus</button></div></div>
+        </div>`).join('')}
+      </div>
+    </main>${footerHtml()}`;
+    if (p === '12') openModal(modalUndangStafHtml());
+    if (p === '13') openModal(modalTambahKatHtml());
+  }
+  else if (p === '11') {
+    root.innerHTML = `${bkTopbar(false)}
+    <main class="ws">
+      ${contextStrip()}
+      <div class="row-between"><div><h1 class="page-h1">Kelola Sekolah</h1><p class="page-sub">Konfigurasi jenis aduan, lokasi, QR sekolah &amp; staf.</p></div><span class="pill purple">Modul NLP AI</span></div>
+      ${kelolaTabs('11')}
+      <div class="card">
+        <div class="row-between"><strong style="font-size:14.5px;">Tautan Aduan Resmi Sekolah</strong><span class="pill emerald">QR Aktif</span></div>
+        <div class="soft-item" style="align-items:center;padding:16px;"><div class="qr-svg-box">${QR_SVG}</div><div style="font-size:10px;font-weight:800;color:var(--muted);margin-top:4px;">QR CODE RESMI • SMP TELKOM PURWOKERTO</div></div>
+        <div class="row-between" style="padding:10px 12px;background:var(--blue-soft);border:1px solid var(--blue-border);border-radius:11px;">
+          <span style="font-size:11px;font-weight:800;color:var(--blue-dark);overflow:hidden;text-overflow:ellipsis;">hiowy.smptelkompwt.sch.id/s/lapor</span>
+          <button class="btn btn-white btn-sm" onclick="toast('Tautan portal siswa disalin!')">Salin</button>
+        </div>
+      </div>
+      <div class="card">
+        <strong style="font-size:14px;">Aset Cetak &amp; Distribusi Pengumuman</strong>
+        <p class="page-sub" style="margin:0;">Tempel materi format A4 di mading, ruang BK, perpustakaan, lobi sekolah, dan tiap ruang kelas.</p>
+        <div class="soft-item"><strong style="font-size:11.5px;">&#10003; Resolusi Siap Cetak 300 DPI</strong><span style="font-size:10.5px;color:var(--muted);">Format vector tidak pecah saat dicetak poster besar.</span></div>
+        <div class="soft-item"><strong style="font-size:11.5px;">&#10003; Kanal Aman &amp; Terlindungi</strong><span style="font-size:10.5px;color:var(--muted);">Mengarahkan siswa langsung ke formulir terenkripsi BK.</span></div>
+        <button class="btn btn-navy btn-full" onclick="toast('Mengunduh Poster Panduan PDF (A4)...')">Unduh Poster Panduan PDF (A4)</button>
+        <button class="btn btn-blue btn-full" onclick="toast('Mengunduh Gambar QR (PNG)...')">Unduh Gambar QR (PNG)</button>
+      </div>
+    </main>${footerHtml()}`;
+  }
+  else if (p === '14' || p === '15' || p === '16') {
+    const arts = [
+      ["BK-EDU-001", "Siswa & Remaja", "Tampil", "emerald", "Pekan Konseling Ramah Remaja & Layanan Ruang Aman BK", "Panduan jadwal konsultasi tertutup, cara melapor anonim lewat QR sekolah, serta jaminan kerahasiaan.", "20 Nov 2026 • 94 Tayangan"],
+      ["BK-EDU-002", "Siswa & Remaja", "Tampil", "emerald", "Mengenali Tanda Perundungan Siber & Cara Menyimpan Bukti", "Langkah bijak menghadapi ejekan atau ancaman di media sosial: dokumentasikan bukti & hubungi konselor.", "18 Nov 2026 • 54 Tayangan"],
+      ["BK-EDU-003", "Orang Tua", "Tersembunyi", "amber", "Panduan Orang Tua: Mendampingi Anak yang Mengalami Tekanan Sosial", "Tanda awal anak menarik diri dan cara membangun komunikasi empatik bersama guru wali kelas dan BK.", "15 Nov 2026 • 0 Tayangan"],
+    ];
+    root.innerHTML = `${bkTopbar(false)}
+    <main class="ws">
+      ${contextStrip()}
+      <div><h1 class="page-h1">Halaman Pelajari</h1><p class="page-sub">Kelola materi edukasi pencegahan &amp; pengumuman resmi BK untuk portal siswa.</p></div>
+      <div class="grid-2">
+        <button class="btn btn-white" onclick="goPage('01')">Lihat Portal Siswa</button>
+        <button class="btn btn-navy" onclick="openModal(modalTambahEduHtml())">+ Pengumuman</button>
+      </div>
+      <div class="grid-2">
+        <div class="kpi-box" style="background:linear-gradient(135deg,#2563EB,#4338CA);color:#FFF;border:0;"><span class="kpi-lbl" style="color:#DBEAFE;">TOTAL PEMBACA</span><strong class="kpi-val">148</strong><span class="kpi-sub" style="color:#E0E7FF;">Tayangan Aktif</span></div>
+        <div class="kpi-box"><span class="kpi-lbl">ARTIKEL TERBIT</span><strong class="kpi-val">3</strong><span class="kpi-sub" style="color:var(--emerald);">2 Aktif • 1 Draf</span></div>
+      </div>
+      <input class="input" style="background:var(--white);" placeholder="Cari judul, kode, atau isi materi..." />
+      ${arts.map(a => `<div class="card" style="gap:7px;">
+        <div class="row-between"><div class="row-gap"><span class="pill blue">${a[1]}</span><span style="font-size:10px;font-weight:700;color:var(--muted);">${a[0]}</span></div><span class="pill ${a[3]}">${a[2]}</span></div>
+        <strong style="font-size:13.5px;line-height:1.35;">${a[4]}</strong>
+        <div style="font-size:11.5px;color:var(--muted);line-height:1.45;">${a[5]}</div>
+        <div class="row-between" style="padding-top:4px;"><span style="font-size:10px;font-weight:700;color:var(--muted);">${a[6]}</span><div class="row-gap"><button class="btn btn-blue btn-sm" onclick="openModal(modalPratinjauHtml())">Pratinjau</button><button class="btn btn-soft btn-sm" onclick="openModal(modalTambahEduHtml())">Ubah</button></div></div>
+      </div>`).join('')}
+    </main>${footerHtml()}`;
+    if (p === '15') openModal(modalTambahEduHtml());
+    if (p === '16') openModal(modalPratinjauHtml());
+  }
+  else if (p === '17') {
+    const bars1 = [["Sentuhan Tidak Pantas",2,50,"var(--rose)"],["Ejekan & Intimidasi Verbal",1,25,"var(--blue)"],["Pemerasan & Tekanan Kelompok",1,25,"var(--amber)"],["Pengucilan & Diskriminasi Sosial",0,0,"var(--subtle)"],["Perundungan Fisik & Pemukulan",0,0,"var(--subtle)"]];
+    const bars2 = [["Belum Dibaca",3,75,"var(--blue)"],["Selesai & Teratasi",1,25,"var(--emerald)"],["Dibaca / Telaah Awal",0,0,"var(--subtle)"],["Sedang Ditindaklanjuti",0,0,"var(--subtle)"],["Iseng / Laporan Palsu (Arsip)",0,0,"var(--subtle)"]];
+    const barCard = (title, sub, arr) => `<div class="card">
+      <div class="row-between"><strong style="font-size:14px;">${title}</strong><span class="pill soft">Total 4 Kasus</span></div>
+      <div style="font-size:11px;color:var(--muted);margin-top:-4px;">${sub}</div>
+      ${arr.map(b => `<div style="display:flex;flex-direction:column;gap:4px;">
+        <div class="row-between" style="font-size:11.5px;"><strong>${b[0]}</strong><strong style="color:${b[3]};">${b[1]} (${b[2]}%)</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${b[2]}%;background:${b[3]};"></div></div>
+      </div>`).join('')}
+    </div>`;
+    root.innerHTML = `${bkTopbar(false)}
+    <main class="ws">
+      ${contextStrip()}
+      <div class="row-between"><div><h1 class="page-h1">Statistik &amp; Analitik</h1><p class="page-sub">Data agregat pelaporan untuk evaluasi program pencegahan.</p></div><span class="pill blue">Ganjil 24/25</span></div>
+      <div class="grid-2">
+        <div class="kpi-box" style="background:linear-gradient(135deg,#2563EB,#4338CA);color:#FFF;border:0;"><span class="kpi-lbl" style="color:#DBEAFE;">TOTAL LAPORAN</span><strong class="kpi-val">4</strong><span class="kpi-sub" style="color:#E0E7FF;">Akumulasi</span></div>
+        <div class="kpi-box"><span class="kpi-lbl">PENYELESAIAN</span><strong class="kpi-val" style="color:var(--emerald-dark);">25%</strong><span class="kpi-sub">1 Selesai</span></div>
+        <div class="kpi-box"><span class="kpi-lbl">ANTREAN AKTIF</span><strong class="kpi-val" style="color:var(--rose-dark);">3</strong><span class="kpi-sub">Belum Dibaca</span></div>
+        <div class="kpi-box"><span class="kpi-lbl">DOMINAN</span><strong class="kpi-val" style="color:var(--blue-dark);">50%</strong><span class="kpi-sub">2 Kasus • Sentuhan</span></div>
+      </div>
+      ${barCard("Distribusi Jenis Kejadian", "Proporsi laporan berdasarkan kategori kejadian", bars1)}
+      ${barCard("Distribusi Status Tindak Lanjut", "Progres penanganan perkara oleh tim BK", bars2)}
+    </main>${footerHtml()}`;
+  }
+  else if (p === '18') {
+    root.innerHTML = `${bkTopbar(false)}
+    <main class="ws">
+      ${contextStrip()}
+      <div><h1 class="page-h1">Arsip Laporan</h1><p class="page-sub">Laporan terselesaikan &amp; ditandai iseng. Riwayat audit terjaga tanpa hapus.</p></div>
+      <div class="grid-3">
+        <div class="kpi-box" style="padding:10px;"><span class="kpi-lbl">ARSIP</span><strong style="font-size:15px;">1 Kasus</strong><span style="font-size:9.5px;color:var(--muted);">Tersimpan</span></div>
+        <div class="kpi-box" style="padding:10px;"><span class="kpi-lbl">SELESAI</span><strong style="font-size:15px;color:var(--emerald-dark);">1 Kasus</strong><span style="font-size:9.5px;color:var(--muted);">+100%</span></div>
+        <div class="kpi-box" style="padding:10px;"><span class="kpi-lbl">ISENG</span><strong style="font-size:15px;color:var(--muted);">0 Kasus</strong><span style="font-size:9.5px;color:var(--muted);">0% Spam</span></div>
+      </div>
+      <input class="input" style="background:var(--white);" placeholder="Cari ID kasus (#RPT-XXXX) atau kategori..." />
+      <div class="grid-2"><select class="select" style="background:var(--white);"><option>Alasan: Semua</option><option>Selesai Ditangani</option></select><select class="select" style="background:var(--white);"><option>Jenis: Semua</option><option>Pemerasan</option></select></div>
+      <div class="card">
+        <div class="row-between"><strong style="font-size:14.5px;">#RPT-0004</strong><span class="pill emerald">Selesai Ditangani</span></div>
+        <div style="font-size:13.5px;font-weight:800;">Pemerasan &amp; Tekanan Kelompok</div>
+        <div style="font-size:11.5px;color:var(--muted);font-weight:600;">Pelapor: Teman / Saksi Kejadian</div>
+        <div class="grid-2">
+          <div class="meta-tile"><div class="meta-k">TANGGAL MASUK</div><div class="meta-v">21 Nov 2026 • Malam</div></div>
+          <div class="meta-tile"><div class="meta-k">DIARSIPKAN</div><div class="meta-v">21 Nov 2026</div></div>
+        </div>
+        <button class="btn btn-navy btn-full" onclick="goPage('07')">Buka Detail Arsip &rarr;</button>
+      </div>
+      <div style="text-align:center;font-size:11px;font-weight:700;color:var(--muted);">Menampilkan 1 dari 1 kasus terarsip</div>
+    </main>${footerHtml()}`;
+  }
+  else if (p === '19') {
+    const logs = [
+      ["21 Nov 2026 • 03:52:25", "Membuka Detail Laporan", "blue", "#RPT-0004", "Koordinator BK SMP Telkom • Guru BK / Konselor", "127.0.0.1 • Chrome 157 / Windows 10"],
+      ["21 Nov 2026 • 03:52:13", "Mengarsipkan Laporan", "emerald", "#RPT-0004", "Koordinator BK SMP Telkom • Guru BK / Konselor", "127.0.0.1 • Chrome 157 / Windows 10"],
+      ["21 Nov 2026 • 03:52:00", "Membuka Detail Laporan", "blue", "#RPT-0004", "Koordinator BK SMP Telkom • Guru BK / Konselor", "127.0.0.1 • Chrome 157 / Windows 10"],
+    ];
+    root.innerHTML = `${bkTopbar(false)}
+    <main class="ws">
+      ${contextStrip()}
+      <div class="row-between"><div><h1 class="page-h1">Log Akses &amp; Audit</h1><p class="page-sub">Catatan audit permanen (append-only, tidak dapat diubah/dihapus).</p></div><span class="pill blue">Append-Only</span></div>
+      <div class="grid-3">
+        <div class="kpi-box" style="padding:10px;"><span class="kpi-lbl">ENTRI</span><strong style="font-size:15px;">13 Entri</strong><span style="font-size:9.5px;color:var(--muted);">Permanen</span></div>
+        <div class="kpi-box" style="padding:10px;"><span class="kpi-lbl">AKSI</span><strong style="font-size:15px;color:var(--blue-dark);">3 Aksi</strong><span style="font-size:9.5px;color:var(--muted);">Terverifikasi</span></div>
+        <div class="kpi-box" style="padding:10px;"><span class="kpi-lbl">GAGAL</span><strong style="font-size:15px;color:var(--rose-dark);">6 Kali</strong><span style="font-size:9.5px;color:var(--muted);">Terpantau</span></div>
+      </div>
+      <input class="input" style="background:var(--white);" placeholder="Cari nama staf, IP, aksi, atau ID kasus..." />
+      ${logs.map(l => `<div class="card" style="gap:6px;">
+        <div class="row-between"><span style="font-size:10.5px;font-weight:700;color:var(--muted);">${l[0]}</span><span class="pill soft">${l[3]}</span></div>
+        <div><span class="pill ${l[2]}">${l[1]}</span></div>
+        <strong style="font-size:12px;">${l[4]}</strong>
+        <div style="font-size:10.5px;color:var(--muted);">${l[5]}</div>
+      </div>`).join('')}
+      <div style="text-align:center;font-size:11px;font-weight:700;color:var(--muted);">Menampilkan 3 dari 13 entri audit (maksimal 200 terbaru)</div>
+    </main>${footerHtml()}`;
+  }
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function sendChat() {
+  const inp = document.getElementById('chatInp');
+  const v = (inp && inp.value || '').trim();
+  if (!v) return;
+  state.chatMsgs.push({ who: "bk", name: "Koordinator BK • Baru saja", text: v, foot: "Terkirim terenkripsi ✓✓" });
+  render();
+  toast("Balasan terkirim ke siswa");
+}
+
+function goPage(pid) {
+  state.page = pid;
+  render();
+}
+
+render();
+</script>
+</body>
+</html>

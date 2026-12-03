@@ -1,3 +1,4 @@
+@props(['defaultOrder' => 'Prioritas'])
 <div class="report-filters" x-data="reportFilterDialog">
     <button type="button" class="filter-trigger" aria-haspopup="dialog" @click="openFilters">
         <span class="material-symbols-outlined" aria-hidden="true">filter_list</span>
@@ -11,6 +12,7 @@
             </header>
             <div class="filter-fields">
                 {{ $slot }}
+                <x-bk.report-sort :default-order="$defaultOrder" :in-filter="true" />
                 <div class="filter-dates" x-show="draft.period === 'custom'">
                     <label>Dari tanggal<input type="date" :disabled="draft.period !== 'custom'" x-model="draft.from" :max="draft.to || null"></label>
                     <label>Sampai tanggal<input type="date" :disabled="draft.period !== 'custom'" x-model="draft.to" :min="draft.from || null"></label>

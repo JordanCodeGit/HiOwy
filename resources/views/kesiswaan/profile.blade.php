@@ -1,8 +1,8 @@
 <x-layouts.bk portal="kesiswaan" :report-count="$summary['unread']" title="Profil & Keamanan" page="profile" mode="">
 <main x-data="bkProfile" class="account-settings relative  bg-surface min-h-screen">
-<div class="flex flex-col w-full">
+<div class="staff-workspace profile-workspace flex flex-col w-full">
 <div class="px-8 pt-8 pb-4 w-full mx-auto">
-<div class="flex items-center gap-2 mb-3">
+<div class="mobile-omit flex items-center gap-2 mb-3">
 <span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Portal Kesiswaan</span>
 <span class="text-outline-variant">•</span>
 <span class="font-label-sm text-label-sm text-on-surface-variant">Preferensi Akses &amp; Kredensial</span>
@@ -23,7 +23,7 @@
 <div class="px-8 pb-16 w-full mx-auto">
 <div class="account-grid grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 <div class="lg:col-span-5 flex flex-col gap-6">
-<div class="bg-surface-container-lowest rounded-xl p-6 shadow-xs flex flex-col gap-6 relative overflow-hidden">
+<div class="ref-profile-card bg-surface-container-lowest rounded-xl p-6 shadow-xs flex flex-col gap-6 relative overflow-hidden">
 <div class="flex items-center justify-between">
 <div class="flex items-center gap-2.5">
 <span class="material-symbols-outlined text-secondary text-[22px]">badge</span>
@@ -96,7 +96,7 @@
 </div>
 </form>
 </div>
-<div class="bk-hover-card bg-surface-container-lowest rounded-xl p-6 shadow-xs flex flex-col gap-5 border border-outline-variant/30">
+<div class="ref-profile-card bk-hover-card bg-surface-container-lowest rounded-xl p-6 shadow-xs flex flex-col gap-5 border border-outline-variant/30">
 <div class="flex items-center justify-between">
 <div class="flex items-center gap-2.5">
 <span class="material-symbols-outlined text-secondary text-[22px]">calendar_month</span>
@@ -113,7 +113,7 @@
 </div>
 </div>
 <div class="lg:col-span-7 flex flex-col gap-6">
-<div class="bk-hover-card bg-surface-container-lowest rounded-xl p-6 shadow-xs flex flex-col gap-6">
+<div class="ref-profile-card bk-hover-card bg-surface-container-lowest rounded-xl p-6 shadow-xs flex flex-col gap-6">
 <div class="flex items-center justify-between">
 <div class="flex items-center gap-2.5">
 <span class="material-symbols-outlined text-secondary text-[22px]">password</span>
@@ -170,7 +170,7 @@
 </div>
 </form>
 </div>
-<div class="bk-hover-card bg-surface-container-lowest rounded-xl p-6 shadow-xs flex flex-col gap-6">
+<div class="ref-profile-card bk-hover-card bg-surface-container-lowest rounded-xl p-6 shadow-xs flex flex-col gap-6">
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
 <div class="flex items-center gap-2.5">
 <span class="material-symbols-outlined text-secondary text-[22px]">security</span>
@@ -193,7 +193,7 @@
 </div>
 </div>
 </div>
-<div class="bk-hover-card bg-surface-container-lowest rounded-xl p-6 shadow-xs flex flex-col gap-5">
+<div class="ref-profile-card bk-hover-card bg-surface-container-lowest rounded-xl p-6 shadow-xs flex flex-col gap-5">
 <div class="flex items-center justify-between gap-4 p-4 rounded-xl bg-surface-container-low">
 <div class="flex items-center gap-3">
 <div class="w-10 h-10 rounded-lg bg-surface-container-highest text-secondary flex items-center justify-center">

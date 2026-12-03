@@ -17,12 +17,16 @@
 </head>
 <body class="bk-shell min-h-screen bg-background text-on-surface antialiased font-body-md" data-staff-portal="{{ $portal }}" data-staff-page="{{ $page }}" data-staff-login="{{ route('login') }}" x-data="bkShell" @keydown.escape.window="closeOverlays()">
     <a class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:p-3" href="#bk-content">Lewati navigasi</a>
-    <x-bk.sidebar :page="$page" :portal="$portal" :report-count="$reportCount" />
+    @php($schoolName = \App\Models\SchoolSetting::get('school_name', 'SMP Telkom Purwokerto'))
+    <x-bk.sidebar :school-name="$schoolName" :page="$page" :portal="$portal" :report-count="$reportCount" />
     <div class="min-w-0 lg:pl-64">
-        <x-bk.header :portal="$portal" :notifications="$notifications" :report-count="$reportCount">{{ $toolbar ?? '' }}</x-bk.header>
+        <x-bk.header :school-name="$schoolName" :portal="$portal" :notifications="$notifications" :report-count="$reportCount">{{ $toolbar ?? '' }}</x-bk.header>
         <div id="bk-content" tabindex="-1" class="bk-content {{ $mode === 'dashboard' ? 'bk-dashboard-theme' : '' }}">
             @isset($toolbar)<div class="px-4 pt-4 lg:hidden">{{ $toolbar }}</div>@endisset
             {{ $slot }}
+            @if($page !== 'report')
+                <footer class="staff-web-footer hidden">© {{ now()->year }} {{ $schoolName }} • Portal {{ ['bk' => 'BK', 'kesiswaan' => 'Kesiswaan', 'walas' => 'Wali Kelas'][$portal] }} HiOwy!</footer>
+            @endif
         </div>
     </div>
     <x-bk.mobile-nav :portal="$portal" :page="$page" />

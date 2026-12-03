@@ -1,7 +1,8 @@
 <x-layouts.auth title="Lupa Kata Sandi" headline="Jangan khawatir, akunmu tetap terlindungi." pose="6">
+    <x-slot:mobileNavigation><a href="{{ route('login') }}">&larr; Kembali ke Halaman Masuk</a><a href="{{ route('public.learn.default') }}">Ruang Edukasi</a></x-slot:mobileNavigation>
     <div>
         <!-- Top Navigation & Return Link -->
-        <div class="flex w-full shrink-0 items-start justify-between gap-4">
+        <div class="recovery-desktop-nav flex w-full shrink-0 items-start justify-between gap-4">
             <a class="inline-flex items-center gap-2 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-all font-label-md text-label-md group" href="{{ route('login') }}">
                 <span class="material-symbols-outlined text-base transition-transform group-hover:-translate-x-1">arrow_back</span>
                 <span class="">Kembali ke Halaman Masuk</span>

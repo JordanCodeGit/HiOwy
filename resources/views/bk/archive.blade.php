@@ -1,7 +1,7 @@
 <x-layouts.bk title="Arsip Laporan" page="archive" mode="dashboard" :report-count="$unreadCount ?? 0">
 <main x-data="bkTable('archive')" class="relative w-full min-h-screen bg-background">
 <div class="flex flex-col w-full">
-<div class="px-8 py-8 flex flex-col gap-6 w-full">
+<div class="staff-workspace px-8 py-8 flex flex-col gap-6 w-full">
 <div class="flex flex-col gap-5">
 <div class="flex flex-col gap-1.5">
 
@@ -11,9 +11,9 @@ Laporan terselesaikan dan ditandai iseng. Riwayat catatan dan audit trail tetap 
 </p>
 </div>
 <div class="staff-metrics metric-compact grid gap-4 sm:grid-cols-3">
-    <x-bk.stat-card icon="inventory_2" label="Total Terarsip" :value="$totalArchived.' Kasus'">Tersimpan</x-bk.stat-card>
-    <x-bk.stat-card icon="task_alt" label="Selesai Ditangani" :value="$resolvedCount.' Kasus'">Tuntas</x-bk.stat-card>
-    <x-bk.stat-card icon="flag" label="Ditandai Iseng" :value="$isengCount.' Kasus'" />
+    <x-bk.stat-card icon="inventory_2" label="Total Terarsip" mobile-label="Arsip" :value="$totalArchived.' Kasus'">Tersimpan</x-bk.stat-card>
+    <x-bk.stat-card icon="task_alt" label="Selesai Ditangani" mobile-label="Selesai" :value="$resolvedCount.' Kasus'">Tuntas</x-bk.stat-card>
+    <x-bk.stat-card icon="flag" label="Ditandai Iseng" mobile-label="Iseng" :value="$isengCount.' Kasus'" />
 </div>
 </div>
 <section class="staff-record-list">
@@ -22,7 +22,7 @@ Laporan terselesaikan dan ditandai iseng. Riwayat catatan dan audit trail tetap 
 <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-lg pointer-events-none">search</span>
 <input x-model="query" @input="selected = []" aria-label="Cari data arsip" class="w-full pl-10 pr-4 py-2.5 bg-surface-container-low rounded-xl font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary/20 transition-all" id="ticketSearchInput" placeholder="Cari ID kasus (RPT-XXXX) atau kategori..." type="text">
 </div>
-<div class="flex flex-wrap items-center gap-2.5">
+<div class="report-filters archive-tools flex flex-wrap items-center gap-2.5">
 <div class="relative min-w-[160px] flex-1 sm:flex-initial">
 <select class="w-full appearance-none pl-3 pr-8 py-2.5 bg-surface-container-low rounded-xl font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary/20 transition-all cursor-pointer" id="filterReason" @change="filterChanged($event)">
 <option value="all">Alasan: Semua</option>
@@ -118,6 +118,20 @@ Buka Laporan
 <span class="material-symbols-outlined text-sm">arrow_forward</span>
 </a>
 </div>
+</td>
+
+<td class="mobile-reference ref-cell hidden">
+@include('components.bk.mobile-report-card', [
+    'ticket' => $report->case_label,
+    'category' => $report->category,
+    'roleLabel' => $report->reporter_role ?: 'Siswa',
+    'received' => $report->formatted_time,
+    'url' => route('bk.reports.show', $report->id),
+    'archived' => true,
+    'restoreId' => $report->id,
+    'reason' => $report->archive_reason === 'iseng' ? 'Ditandai Iseng' : 'Selesai Ditangani',
+    'archivedAt' => $report->archived_at ? \Carbon\Carbon::parse($report->archived_at)->timezone('Asia/Jakarta')->translatedFormat('d M Y') : '-',
+])
 </td>
 </tr>
 @endforeach

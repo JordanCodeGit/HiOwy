@@ -175,38 +175,76 @@ function enhanceFilters(main, Alpine) {
     compact.addEventListener('change', () => { if (!compact.matches) filterSheet.dialog.close(); });
 }
 
-function enhanceSelection(main) {
+function enhanceSelection(main, Alpine) {
     if (document.body.dataset.staffPage !== 'dashboard' || document.body.dataset.staffPortal === 'walas') return;
-    const action = [...main.querySelectorAll('button')].find(element => element.id === 'bulkActionBtn' || (element.getAttribute('@click') || '').includes('bulk-iseng'));
+    const action = main.querySelector('#bulkActionBtn, button[aria-controls="bulk-iseng"]');
     if (!action) return;
     action.classList.add('staff-desktop-only');
-    const controls = main.querySelector('.report-filters, .staff-mobile-filter-toolbar') || main;
-    const toggle = button('Pilih', () => {
-        main.classList.toggle('staff-selecting');
-        toggle.textContent = main.classList.contains('staff-selecting') ? 'Batal pilih' : 'Pilih';
-        if (!main.classList.contains('staff-selecting')) clear();
-    });
-    toggle.classList.add('staff-mobile-only');
-    controls.append(toggle);
+
+    const state = Alpine.$data(main);
     const bar = node('div', 'staff-selection-bar');
     const count = node('span');
-    const clear = () => {
-        main.querySelectorAll('tbody input[type="checkbox"]:checked').forEach(input => { input.checked = false; input.dispatchEvent(new Event('change', { bubbles: true })); });
-        main.classList.remove('staff-selecting');
-        toggle.textContent = 'Pilih';
-        update();
-    };
+    count.setAttribute('aria-live', 'polite');
+    const clear = () => { state.selected = []; };
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Aksi laporan terpilih');
     bar.append(count, button('Tandai iseng', () => action.click(), 'staff-primary'), button('Batal', clear));
     main.append(bar);
-    const update = () => requestAnimationFrame(() => {
-        const checked = main.querySelectorAll('tbody input[type="checkbox"]:checked').length;
-        count.textContent = `${checked} dipilih`;
-        bar.classList.toggle('is-visible', checked > 0);
+
+    let press;
+    let heldRow;
+    const cancelPress = () => {
+        clearTimeout(press?.timer);
+        press = null;
+    };
+    const selectRow = row => row.querySelector('input[type="checkbox"]')?.click();
+    main.addEventListener('pointerdown', event => {
+        heldRow = null;
+        cancelPress();
+        const row = event.target.closest('tr[data-id]');
+        if (!compact.matches || !row || !event.isPrimary || event.button !== 0 ||
+            state.selected.length || event.target.closest('a, button, input, label')) return;
+        press = {
+            id: event.pointerId, x: event.clientX, y: event.clientY,
+            timer: setTimeout(() => {
+                heldRow = row;
+                selectRow(row);
+                press = null;
+            }, 480),
+        };
     });
-    main.addEventListener('change', update);
-    main.addEventListener('input', update);
-    main.addEventListener('click', update);
-    update();
+    window.addEventListener('pointermove', event => {
+        if (press?.id === event.pointerId && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 8) cancelPress();
+    }, { passive: true });
+    window.addEventListener('pointerup', cancelPress);
+    window.addEventListener('pointercancel', cancelPress);
+    window.addEventListener('blur', cancelPress);
+    main.addEventListener('contextmenu', event => {
+        if (compact.matches && (press || heldRow) && event.target.closest('tr[data-id]')) event.preventDefault();
+    });
+    main.addEventListener('click', event => {
+        const row = event.target.closest('tr[data-id]');
+        if (!compact.matches || !row || event.target.closest('input, label')) return;
+        if (heldRow !== row && !state.selected.length && !event.target.closest('[data-select-report]')) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (heldRow !== row) selectRow(row);
+        heldRow = null;
+    }, true);
+    compact.addEventListener('change', () => {
+        cancelPress();
+        heldRow = null;
+        if (main.classList.contains('staff-selecting')) clear();
+        syncSelection();
+    });
+    const syncSelection = () => {
+        const length = state.selected.length;
+        const active = compact.matches && length > 0;
+        count.textContent = `${length} dipilih`;
+        bar.classList.toggle('is-visible', active);
+        main.classList.toggle('staff-selecting', active);
+    };
+    Alpine.effect(syncSelection);
 }
 
 function enhanceSummaryStrip(main, Alpine) {
@@ -236,110 +274,6 @@ function enhanceSummaryStrip(main, Alpine) {
     });
 }
 
-function enhanceDetail(main, Alpine) {
-    if (document.body.dataset.staffPage !== 'report') return;
-    const bk = document.body.dataset.staffPortal === 'bk';
-    const groups = { Isi: [], ...(bk ? { Percakapan: [] } : {}), Catatan: [], Riwayat: [] };
-    let actionPanel;
-    main.querySelectorAll('section').forEach(section => {
-        const title = section.querySelector('h2')?.textContent || '';
-        if (/Status.*Pen/.test(title)) actionPanel = section;
-        else if (/Informasi Insiden|Identitas Pelapor/.test(title)) groups.Isi.push(section);
-        else if (/Komunikasi/.test(title)) groups.Percakapan?.push(section);
-        else if (/Catatan|LAPORKAN/.test(title)) groups.Catatan.push(section);
-        else if (/Riwayat/.test(title)) groups.Riwayat.push(section);
-    });
-    const panels = node('div', 'staff-detail-panels staff-mobile-only');
-    const tabs = node('nav', 'staff-detail-tabs staff-mobile-only');
-    tabs.setAttribute('aria-label', 'Bagian laporan');
-    const firstGrid = main.querySelector('.grid.lg\\:grid-cols-12');
-    if (!firstGrid) return;
-    firstGrid.classList.add('staff-detail-original-grid');
-    firstGrid.before(tabs, panels);
-    const buttons = [];
-    const sections = [];
-    Object.entries(groups).forEach(([name, items], index) => {
-        const panel = node('div', 'staff-detail-panel');
-        panel.id = `staff-detail-${index}`;
-        panel.hidden = index !== 0;
-        const tab = button(name, () => {
-            sections.forEach(element => { element.hidden = element !== panel; });
-            buttons.forEach(element => element.setAttribute('aria-pressed', String(element === tab)));
-        });
-        tab.setAttribute('aria-controls', panel.id);
-        tab.setAttribute('aria-pressed', String(index === 0));
-        buttons.push(tab); sections.push(panel); tabs.append(tab); panels.append(panel);
-        responsiveMove(Alpine, items, panel);
-    });
-    const actions = sheet(main, 'Aksi laporan');
-    if (actionPanel) responsiveMove(Alpine, [actionPanel], actions.content);
-    const dock = node('div', 'staff-action-dock staff-mobile-only');
-    dock.append(button('Aksi laporan', actions.open, 'staff-primary'));
-    main.append(dock);
-    const actionButtons = [...main.querySelectorAll('button')].filter(element => !actions.dialog.contains(element) && /Arsipkan|Laporkan ke Wali Kelas|Tandai.*Iseng/i.test(element.textContent) && !element.closest('.bk-modal'));
-    actionButtons.forEach(original => {
-        original.classList.add('staff-desktop-only');
-        actions.content.append(button(plain(original), () => { actions.dialog.close(); original.click(); }));
-    });
-    actions.content.append(button('Tulis catatan', () => {
-        actions.dialog.close();
-        buttons.find(element => element.textContent === 'Catatan')?.click();
-        panels.querySelector('.staff-detail-panel:not([hidden]) textarea')?.focus();
-    }));
-    actions.content.addEventListener('click', event => {
-        const target = event.target.closest('button');
-        if (target && !target.closest('form') && /unavailable|openModal/.test(target.getAttribute('@click') || '')) actions.dialog.close();
-    });
-    actions.content.addEventListener('submit', () => actions.dialog.close());
-    const identity = groups.Isi.find(section => section.textContent.includes('Identitas Pelapor'));
-    if (identity) {
-        const heading = identity.querySelector('h2');
-        const content = [...identity.children].slice(1);
-        const toggle = button('Lihat kontak pelapor', () => { identity.classList.toggle('staff-contact-open'); toggle.setAttribute('aria-expanded', String(identity.classList.contains('staff-contact-open'))); }, 'staff-mobile-only');
-        toggle.setAttribute('aria-expanded', 'false'); heading?.parentElement?.after(toggle);
-        content.forEach(element => element.classList.add('staff-contact-content'));
-    }
-    main.querySelector('#counselorReply')?.parentElement.classList.add('staff-reply-composer');
-    const progress = main.querySelector('.grid.md\\:grid-cols-4');
-    if (progress) {
-        progress.classList.add('staff-desktop-only');
-        progress.before(node('p', 'staff-mobile-only staff-progress-label', 'Langkah 2 dari 4: Dibaca'));
-    }
-}
-
-function enhanceProfile(main, Alpine) {
-    if (document.body.dataset.staffPage !== 'profile') return;
-    let cards = [...main.querySelectorAll('.bk-hover-card')];
-    if (!cards.length) cards = [...main.querySelectorAll('.lg\\:col-span-5 > .bg-surface-container-lowest, .lg\\:col-span-7 > .bg-surface-container-lowest')];
-    const groups = [];
-    if (document.body.dataset.staffPortal === 'walas' && cards.length === 3) {
-        groups.push(['Data akun', [cards[0]]], ['Kata sandi', [cards[1]]]);
-        const security = cards[2];
-        security.classList.add('staff-profile-original');
-        groups.push(['2FA', [security.children[0]]], ['Sesi', [security.children[1]]]);
-    } else {
-        groups.push(['Data akun', cards.slice(0, 2)], ['Kata sandi', [cards[2]]], ['2FA', [cards[3]]], ['Sesi', [cards[4]]]);
-    }
-    groups.forEach(([label, elements], index) => {
-        if (!elements[0]) return;
-        const details = node('details', 'staff-profile-section');
-        const summary = node('summary', '', label);
-        elements[0].before(details);
-        details.append(summary);
-        responsiveMove(Alpine, elements, details);
-        const update = () => { details.open = compact.matches ? index === 0 : true; };
-        compact.addEventListener('change', update); update();
-    });
-    const revealAnchor = () => {
-        if (!location.hash) return;
-        const target = document.getElementById(location.hash.slice(1));
-        const section = target?.closest('.staff-profile-section');
-        if (section) { section.open = true; requestAnimationFrame(() => target.scrollIntoView({ block: 'start' })); }
-    };
-    window.addEventListener('hashchange', revealAnchor);
-    revealAnchor();
-}
-
 function preserveListState(main, Alpine) {
     if (!/bkTable|kesiswaanTable|walasDashboard/.test(main.getAttribute('x-data') || '')) return;
     const fields = ['categoryFilter', 'roleFilter', 'urgencyFilter', 'contactFilter', 'timeFilter', 'query', 'status', 'statusTab', 'filters', 'dateFrom', 'dateTo', 'period', 'filter', 'priorityFilter'];
@@ -349,6 +283,7 @@ function preserveListState(main, Alpine) {
         fields.forEach(key => { if (saved.values[key] !== undefined && key in state) state[key] = saved.values[key]; });
         [...main.querySelectorAll('select')].forEach((select, index) => { if (saved.selects[index] !== undefined) select.value = saved.selects[index]; });
         const order = main.querySelector('.report-order select');
+        if (order?.value === 'priority' && !compact.matches) order.value = 'default';
         if (order && order.value !== 'default') state.sortReports(order.value);
         requestAnimationFrame(() => window.scrollTo(0, saved.scroll));
         main.dispatchEvent(new Event('change', { bubbles: true }));
@@ -362,6 +297,7 @@ function preserveListState(main, Alpine) {
 }
 
 function enhancePagination(main) {
+    if (document.body.dataset.staffPortal === 'bk' && document.body.dataset.staffPage === 'dashboard') return;
     if (!['dashboard', 'archive', 'access-log'].includes(document.body.dataset.staffPage)) return;
     const rowSelector = '[data-preview-row], [data-report-row], [data-summary-card]';
     const rows = [...main.querySelectorAll(rowSelector)];
@@ -382,6 +318,7 @@ function enhancePagination(main) {
         rows.forEach(row => row.classList.remove('staff-extra-row'));
         if (compact.matches) visible.slice(limit).forEach(row => row.classList.add('staff-extra-row'));
         load.hidden = visible.length <= limit;
+        count.hidden = visible.length === 0;
         count.textContent = `${Math.min(visible.length, limit)} dari ${visible.length} ditampilkan`;
         main.dataset.mobileLimit = String(limit);
     };
@@ -467,10 +404,8 @@ export function setupStaffMobile(Alpine) {
     }
     enhanceTables(main);
     enhanceFilters(main, Alpine);
-    enhanceSelection(main);
+    enhanceSelection(main, Alpine);
     enhanceSummaryStrip(main, Alpine);
-    enhanceDetail(main, Alpine);
-    enhanceProfile(main, Alpine);
     enhancePagination(main);
     preserveListState(main, Alpine);
     formAndNetworkStates(main);

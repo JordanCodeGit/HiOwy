@@ -13,7 +13,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-background text-on-surface font-body-md min-h-screen">
+<body class="student-learning-page bg-background text-on-surface font-body-md min-h-screen">
     <header class="border-b border-slate-200/80 bg-white/95 backdrop-blur sticky top-0 z-30">
         <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3 p-4 lg:px-6">
             <div class="flex items-center gap-3">

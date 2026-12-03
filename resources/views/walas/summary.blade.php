@@ -33,13 +33,17 @@
         }
     }
 }" class="bg-background min-h-screen"><div class="flex flex-col w-full">
-<div class="w-full px-4 lg:px-gutter-lg py-space-xl flex flex-col gap-space-lg">
+<div class="staff-workspace summary-workspace w-full px-4 lg:px-gutter-lg py-space-xl flex flex-col gap-space-lg">
 
-<div class="flex flex-wrap items-center justify-between gap-space-md">
-<a class="inline-flex items-center gap-space-xs text-on-surface-variant hover:text-on-surface transition-colors py-space-xs px-space-sm rounded-lg hover:bg-surface-container-low group" href="{{ route('walas.dashboard') }}">
+<div class="summary-topbar flex flex-wrap items-center justify-between gap-space-md">
+<a aria-label="Kembali ke Ringkasan" class="inline-flex items-center gap-space-xs text-on-surface-variant hover:text-on-surface transition-colors py-space-xs px-space-sm rounded-lg hover:bg-surface-container-low group" href="{{ route('walas.dashboard') }}">
 <span class="material-symbols-outlined text-[20px] transition-transform group-hover:-translate-x-1">arrow_back</span>
-<span class="font-label-lg text-label-lg">Kembali ke Ringkasan</span>
+<span class="summary-back-label font-label-lg text-label-lg">Kembali ke Ringkasan</span>
 </a>
+<div class="summary-ticket hidden">
+    <strong>#FWD-{{ str_pad((string) $summary['id'], 4, '0', STR_PAD_LEFT) }}</strong>
+    <small>Ringkasan • Kelas {{ $className ?? '7B' }}</small>
+</div>
 <div class="flex items-center gap-space-sm">
 
 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-sm text-label-sm transition-all"
@@ -50,7 +54,7 @@
 </div>
 </div>
 
-<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-xs flex flex-col gap-space-md">
+<div class="summary-information bg-surface-container-lowest rounded-2xl p-space-lg shadow-xs flex flex-col gap-space-md">
 <div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md border-none">
 <div class="flex flex-col gap-space-xs">
 <div class="inline-flex items-center gap-space-xs text-secondary font-label-md text-label-md">
@@ -68,7 +72,7 @@
 </div>
 </div>
 
-<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md pt-space-xs">
+<div class="summary-metadata grid grid-cols-1 md:grid-cols-3 gap-space-md pt-space-xs">
 <div class="flex items-center gap-space-sm p-space-sm rounded-xl bg-surface-container-low">
 <div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-title-md text-title-md shrink-0 shadow-xs">
 {{ collect(explode(' ', trim($summary['counselor'] ?: 'BK')))->filter()->map(fn($w) => strtoupper(substr($w, 0, 1)))->take(2)->implode('') }}
@@ -107,7 +111,7 @@
 
 
 
-<div class="bg-surface-container-lowest rounded-2xl shadow-xs overflow-hidden">
+<div class="summary-document bg-surface-container-lowest rounded-2xl shadow-xs overflow-hidden">
 
 <div class="p-space-lg bg-surface-container-low flex flex-wrap gap-3 items-center justify-between">
 <div class="flex items-center gap-space-sm">
@@ -160,7 +164,7 @@
 </div>
 </div>
 
-<div class="p-space-lg bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<div class="summary-actions p-space-lg bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-md">
 <div class="flex items-center flex-wrap gap-space-sm w-full sm:w-auto">
 
 <button type="button" @click="toggleStatus()" :disabled="loading" class="inline-flex items-center justify-center gap-space-xs px-space-lg py-2.5 rounded-xl font-label-lg text-label-lg shadow-xs hover:opacity-95 transition-all cursor-pointer" :class="status === 'read' ? 'bg-slate-200 hover:bg-slate-300 text-slate-800' : 'bg-on-tertiary-container text-on-tertiary'"><span class="material-symbols-outlined text-[18px]" x-text="status === 'read' ? 'check_circle' : 'mark_email_read'"></span><span x-text="status === 'read' ? 'Tandai Belum Dibaca' : 'Tandai Sudah Dibaca'"></span></button>

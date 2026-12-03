@@ -635,7 +635,18 @@ export function registerBk(Alpine, navigateTo) {
         const reportRows = [...body.querySelectorAll('tr[data-id]')];
         const originalOrder = new Map(this.rows.map((row, index) => [String(row.id), row.index ?? index]));
         const rank = id => order === 'default' ? originalOrder.get(String(id)) : Number(id) * (order === 'oldest' ? 1 : -1);
-        reportRows.sort((left, right) => rank(left.dataset.id) - rank(right.dataset.id));
+        if (order === 'priority') {
+            const urgencyRank = row => {
+                if (row.dataset.danger === 'true') return 0;
+                const urgency = normalize(row.dataset.urgency);
+                if (['darurat', 'urgent'].includes(urgency)) return 1;
+                if (['penting', 'tinggi', 'sedang', 'medium'].includes(urgency)) return 2;
+                return 3;
+            };
+            reportRows.sort((left, right) => urgencyRank(left) - urgencyRank(right) || Number(right.dataset.id) - Number(left.dataset.id));
+        } else {
+            reportRows.sort((left, right) => rank(left.dataset.id) - rank(right.dataset.id));
+        }
         Alpine.mutateDom(() => body.prepend(...reportRows));
         if (this.kind === 'dashboard') {
             this.rows.sort((left, right) => rank(left.id) - rank(right.id));
@@ -646,11 +657,17 @@ export function registerBk(Alpine, navigateTo) {
 
     Alpine.data('reportFilterDialog', () => ({
         draft: {},
+        draftOrder: 'default',
+        get orderSelect() {
+            return this.$refs.dialog.closest('main').querySelector('.report-order select');
+        },
         openFilters() {
+            this.draftOrder = this.orderSelect.value;
             this.draft = { ...this.reportFilterValues };
             this.$refs.dialog.showModal();
         },
         clearDraft() {
+            this.draftOrder = 'default';
             this.draft = Object.fromEntries(Object.keys(this.reportFilterValues).map(key => [key, '']));
         },
         applyFilters() {
@@ -658,12 +675,16 @@ export function registerBk(Alpine, navigateTo) {
                 this.draft.from = '';
                 this.draft.to = '';
             }
+            if (this.mobileViewport && this.orderSelect.value !== this.draftOrder) {
+                this.orderSelect.value = this.draftOrder;
+                this.orderSelect.dispatchEvent(new Event('change', { bubbles: true }));
+            }
             this.setReportFilters(this.draft);
             this.$refs.dialog.close();
         },
         get appliedChips() {
             if (!this.$refs.dialog) return [];
-            return [...this.$refs.dialog.querySelectorAll('select')].flatMap(select => {
+            return [...this.$refs.dialog.querySelectorAll('select[x-model^="draft."]')].flatMap(select => {
                 const key = select.getAttribute('x-model').split('.')[1];
                 const value = this.reportFilterValues[key];
                 if (!value) return [];

@@ -18,6 +18,7 @@
                 </div>
             @endif
 
+            <header class="setup-mobile-title hidden"><h2><b>1</b> Scan Kode QR</h2><p>Buka Google Authenticator atau aplikasi serupa, lalu scan QR ini untuk menautkan akun konselor.</p></header>
             <!-- SECTION 1: QR CODE TOTP -->
             <section class="bg-surface-container-lowest p-6 sm:p-7 rounded-2xl shadow-xs source-space-y-5">
                 <div class="flex items-center justify-between">
@@ -44,7 +45,7 @@
             <section class="bg-surface-container-lowest p-6 sm:p-7 rounded-2xl shadow-xs source-space-y-4">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-label-sm text-label-sm font-bold">2</span>
-                        <h3 class="font-title-lg text-title-lg text-on-surface font-bold">Cek Kode Pertama</h3>
+                        <h3 class="font-title-lg text-title-lg text-on-surface font-bold"><span class="setup-desktop-label">Cek Kode Pertama</span><span class="setup-mobile-label hidden">Cek Kode 6 Digit Pertama</span></h3>
                     </div>
                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm transition-colors"
                           x-bind:class="{

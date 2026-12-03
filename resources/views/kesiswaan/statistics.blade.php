@@ -1,8 +1,8 @@
 <x-layouts.bk title="Statistik Kesiswaan" page="statistics" portal="kesiswaan" :report-count="$summary['unread']">
-    <main class="w-full p-4 lg:p-8 space-y-8">
+    <main class="staff-workspace w-full p-4 lg:p-8 space-y-8">
         <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-                <h1 class="text-3xl font-bold tracking-tight">Statistik &amp; Analitik</h1>
+                <h1 class="text-3xl font-bold tracking-tight">Statistik &amp; Analitik <span class="staff-heading-tag hidden">{{ $stats['available_months'][$selectedMonth] ?? 'Semua Bulan' }}</span></h1>
                 <p class="mt-2 text-sm text-on-surface-variant">Ringkasan agregat dari jenis kejadian yang diizinkan. Kelompok bernilai 1–4 disamarkan sebagai &ldquo;kurang dari 5&rdquo; demi privasi pelapor.</p>
             </div>
             <form method="GET" action="{{ route('kesiswaan.statistics') }}">
@@ -15,7 +15,8 @@
             </form>
         </header>
 
-        <section class="staff-metrics metric-featured metric-statistics grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+        @include('components.bk.mobile-statistics')
+<section class="ref-desktop-stat staff-metrics metric-featured metric-statistics grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
             @foreach([
                 ['Total Laporan', $stats['total_display'], 'description'],
                 ['Tingkat Penyelesaian', $stats['rate'].'% ('.$stats['completed_display'].')', 'monitoring'],
@@ -48,7 +49,7 @@
                     @endforelse
                 </div>
             </section>
-            <section class="lg:col-span-6 bk-hover-card rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+            <section class="lg:col-span-6 ref-desktop-stat bk-hover-card rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
                 <h2 class="text-lg font-bold">Distribusi Jenis Kejadian</h2>
                 <div class="mt-5 space-y-4">
                     @forelse($stats['by_category'] as $row)
@@ -91,7 +92,7 @@
             </section>
         </div>
 
-        <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <section class="ref-desktop-stat rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
             <h2 class="text-lg font-bold mb-5">Status Penanganan</h2>
             <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
                 @foreach(['belum_dibaca' => 'Belum Dibaca', 'dibaca' => 'Dibaca', 'ditindaklanjuti' => 'Ditindaklanjuti', 'selesai' => 'Selesai', 'iseng' => 'Iseng'] as $key => $label)

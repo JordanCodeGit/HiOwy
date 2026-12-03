@@ -375,6 +375,28 @@
             color: #94a3b8;
         }
 
+        @media screen and (max-width: 1023px) {
+            body { padding: 12px; }
+            .no-print-bar, .a4-page { width: 100%; max-width: 620px; }
+            .no-print-bar { gap: 8px; padding: 10px; margin-bottom: 12px; }
+            .no-print-bar > div { flex-wrap: wrap; }
+            .no-print-bar .btn { font-size: 12px; padding: 9px 12px; }
+            .a4-page { height: auto; overflow: visible; padding: 20px 14px 14px; border-radius: 12px; }
+            .decor-top-stripe { height: 6px; border-radius: 12px 12px 0 0; }
+            .header, .headline-banner, .footer { flex-wrap: wrap; gap: 8px; }
+            .school-title { font-size: 16px; overflow-wrap: anywhere; }
+            .portal-badge { font-size: 10px; }
+            .headline-banner { padding: 14px; }
+            .headline-text { flex: 1 1 180px; min-width: 0; }
+            .headline-title { font-size: 19px; }
+            .mascot-img { width: 60px; height: 60px; }
+            .qr-hero-card { padding: 14px; }
+            .qr-box { max-width: 100%; padding: 10px; }
+            #poster-qr-container svg { width: min(52vw, 250px); max-width: 100%; height: auto; }
+            .steps-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; }
+            .footer { line-height: 1.45; }
+        }
+
         @media print {
             body {
                 background: none;

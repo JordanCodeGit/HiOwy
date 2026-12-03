@@ -1,6 +1,6 @@
 <template x-teleport="body">
 <div id="text-preview" x-cloak x-show="modal === 'text-preview'" x-transition.opacity @click.self="closeModal()" @keydown.escape.window="closeModal()" @keydown.tab="trapFocus($event)" role="dialog" aria-modal="true" aria-labelledby="preview-heading" tabindex="-1" class="bk-modal fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-900/50 p-4 backdrop-blur-sm">
-    <div class="my-auto flex w-full max-w-xl flex-col gap-5 rounded-2xl bg-white p-6 sm:p-8 shadow-2xl border border-slate-100" @click.outside="closeModal()">
+    <div class="staff-modal-panel my-auto flex w-full max-w-xl flex-col gap-5 rounded-2xl bg-white p-6 sm:p-8 shadow-2xl border border-slate-100" @click.outside="closeModal()">
         <div class="flex items-start justify-between gap-4 pb-3 border-b border-slate-100">
             <div class="flex flex-col gap-1 min-w-0">
                 <p class="text-xs font-bold uppercase tracking-wide text-blue-700">Pratinjau materi siswa</p>

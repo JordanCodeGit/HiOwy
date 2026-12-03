@@ -10,9 +10,9 @@
     readingTimeStart: @js(old('reading_time_start', $schoolConfig['reading_time_start'] ?? '07:00')),
     readingTimeEnd: @js(old('reading_time_end', $schoolConfig['reading_time_end'] ?? '15:00')),
     schoolLogoUrl: @js($schoolConfig['school_logo_url'] ?? '')
-})" @keydown.escape.window="closeModal()" class="w-full bg-surface flex-1 px-8 py-6">
+})" @keydown.escape.window="closeModal()" class="staff-workspace w-full bg-surface flex-1 px-8 py-6">
 <div class="flex flex-col w-full">
-<div class="flex flex-col gap-space-md mb-8">
+<div class="manage-heading flex flex-col gap-space-md mb-8">
 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
 <div class="flex flex-col">
 <h1 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">Kelola Sekolah</h1>
@@ -20,7 +20,7 @@
           Konfigurasi jenis aduan, titik lokasi kejadian sekolah, tautan QR, staf, dan kebijakan sekolah.
         </p>
 </div>
-<div class="flex flex-wrap items-center gap-3 self-start lg:self-center">
+<div class="manage-school-unit flex flex-wrap items-center gap-3 self-start lg:self-center">
 <div class="flex items-center gap-3 bg-surface-container-lowest px-4 py-2.5 rounded-xl shadow-xs">
 <span class="material-symbols-outlined text-secondary text-[22px]">account_balance</span>
 <div class="flex flex-col">
@@ -33,12 +33,12 @@
 <div role="tablist" aria-label="Kelola sekolah" class="flex items-center gap-2 p-1.5 bg-surface-container-low rounded-xl w-fit max-w-full overflow-x-auto mt-2">
 <button @click="setTab('jenis')" :aria-selected="tab === 'jenis'" role="tab" :class="{ 'bk-tab-active': tab === 'jenis' }" class="flex items-center gap-2 px-5 py-2.5 rounded-lg font-title-md text-title-md font-semibold transition-all text-on-surface-variant cursor-pointer" id="tab-btn-jenis" type="button">
 <span class="material-symbols-outlined text-[19px]">category</span>
-<span>Jenis Kejadian</span>
+<span>Jenis<span class="tab-detail-word"> Kejadian</span></span>
 <span class="px-2 py-0.5 rounded-full bg-surface-container text-secondary font-label-sm text-label-sm" id="badge-total-jenis" x-text="categories.length">{{ $categoriesCount }}</span>
 </button>
 <button @click="setTab('lokasi')" :aria-selected="tab === 'lokasi'" role="tab" :class="{ 'bk-tab-active': tab === 'lokasi' }" class="flex items-center gap-2 px-5 py-2.5 rounded-lg font-title-md text-title-md font-medium text-on-surface-variant hover:text-on-surface transition-all cursor-pointer" id="tab-btn-lokasi" type="button">
 <span class="material-symbols-outlined text-[19px]">pin_drop</span>
-<span>Lokasi Kejadian</span>
+<span>Lokasi<span class="tab-detail-word"> Kejadian</span></span>
 <span class="px-2 py-0.5 rounded-full bg-surface-container text-outline font-label-sm text-label-sm" id="badge-total-lokasi" x-text="locations.length">{{ $locationsCount }}</span>
 </button>
 <button @click="setTab('qr')" :aria-selected="tab === 'qr'" role="tab" :class="{ 'bk-tab-active': tab === 'qr' }" class="flex items-center gap-2 px-5 py-2.5 rounded-lg font-title-md text-title-md font-medium text-on-surface-variant hover:text-on-surface transition-all cursor-pointer" id="tab-btn-qr" type="button">
@@ -83,7 +83,7 @@
 <div class="flex flex-col gap-6 w-full">
 <div class="w-full flex flex-col gap-4">
 <div class="bg-surface-container-lowest rounded-xl shadow-xs overflow-hidden flex flex-col">
-<div class="px-6 py-4 flex items-center justify-between bg-surface-container-low/50">
+<div class="manage-list-heading px-6 py-4 flex items-center justify-between bg-surface-container-low/50">
 <div class="flex items-center gap-3">
 <div class="flex items-center gap-2">
 <span class="font-title-md text-title-md font-semibold text-on-surface">Daftar Pilihan Aduan Siswa</span>
@@ -92,7 +92,7 @@
 </div>
 <button class="bg-primary text-on-primary px-4 py-2 rounded-xl text-label-md font-label-md font-semibold flex items-center gap-2 hover:bg-inverse-surface cursor-pointer shadow-xs transition-all" type="button" @click="openCategory()">
 <span class="material-symbols-outlined text-[18px]">add</span>
-<span>Tambah Kategori</span>
+<span class="mobile-omit">Tambah Kategori</span><span class="manage-short-label hidden">Tambah</span>
 </button>
 </div>
 <div class="overflow-x-auto">
@@ -111,17 +111,12 @@
 <span class="font-title-md text-title-md text-on-surface font-semibold row-label-text" x-text="item.label"></span>
 <span x-show="item.permanent" class="material-symbols-outlined text-[15px] text-outline" title="Kategori tetap (Wajib sistem)">lock</span>
 </div>
-<div class="flex flex-wrap items-center gap-2 mt-1.5">
 <template x-if="!item.visible_to_kesiswaan">
-<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-semibold border border-slate-200">
+<span class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-semibold border border-slate-200">
 <span class="material-symbols-outlined text-[13px]">lock</span>
 <span>Privasi Khusus BK</span>
 </span>
 </template>
-<template x-if="item.permendikbud_type">
-<span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[11px] font-medium border border-blue-100" x-text="item.permendikbud_type"></span>
-</template>
-</div>
 </td>
 <td class="py-4 px-6 text-right">
 <div class="inline-flex items-center gap-2 justify-end">
@@ -135,6 +130,11 @@
 </button>
 </div>
 </td>
+<td class="mobile-reference ref-cell hidden"><div class="soft-item">
+          <div class="row-between"><div class="row-gap"><span class="pill blue"><span x-text="item.id"></span></span><strong style="font-size:12px;" x-text="item.label"></strong></div><span class="pill emerald" x-text="'Terdaftar'"></span></div>
+          <div class="row-between"><span class="pill blue" x-text="item.visible_to_kesiswaan ? 'Terlihat Tim Kesiswaan' : 'Khusus BK'"></span><div class="row-gap"><button type="button" class="btn btn-white btn-sm" @click="openCategory(item)">Ubah</button>
+<button type="button" class="btn btn-rose btn-sm" :disabled="item.permanent" @click="openDeleteCategory(item)">Hapus</button></div></div>
+        </div></td>
 </tr>
 </template>
 </tbody>
@@ -151,14 +151,14 @@
 <section x-cloak x-show="tab === 'lokasi'" x-transition.opacity class="flex flex-col gap-6" id="panel-lokasi">
 <div class="w-full flex flex-col gap-4">
 <div class="bg-surface-container-lowest rounded-xl shadow-xs overflow-hidden flex flex-col w-full">
-<div class="px-6 py-4 flex items-center justify-between bg-surface-container-low/50">
+<div class="manage-list-heading px-6 py-4 flex items-center justify-between bg-surface-container-low/50">
 <div class="flex items-center gap-2">
 <span class="font-title-md text-title-md font-semibold text-on-surface">Daftar Titik Lokasi Kejadian</span>
 <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm" x-text="locations.length + ' Lokasi Terdaftar'">{{ $locationsCount }} Lokasi Terdaftar</span>
 </div>
 <button class="px-3.5 py-2 rounded-xl bg-secondary-fixed text-on-secondary-fixed-variant hover:bg-secondary-fixed-dim transition-all font-title-md text-title-md font-semibold flex items-center gap-1.5 cursor-pointer" type="button" @click="openLocation()">
 <span class="material-symbols-outlined text-[18px]">add_location_alt</span>
-<span>Tambah Titik Lokasi</span>
+<span class="mobile-omit">Tambah Titik Lokasi</span><span class="manage-short-label hidden">Tambah</span>
 </button>
 </div>
 <div class="overflow-x-auto w-full">
@@ -197,6 +197,11 @@
 </button>
 </div>
 </td>
+<td class="mobile-reference ref-cell hidden"><div class="soft-item">
+          <div class="row-between"><div class="row-gap"><span class="pill blue"><span x-text="item.id"></span></span><strong style="font-size:12px;" x-text="item.label"></strong></div><button type="button" @click="toggleLocation(item)" class="pill" :class="item.active ? 'emerald' : 'soft'" x-text="item.active ? 'Aktif' : 'Nonaktif'"></button></div>
+          <div class="row-between"><span class="pill blue" x-text="'Lokasi kejadian'"></span><div class="row-gap"><button type="button" class="btn btn-white btn-sm" @click="openLocation(item)">Ubah</button>
+<button type="button" class="btn btn-rose btn-sm" :disabled="item.permanent" @click="openDeleteLocation(item)">Hapus</button></div></div>
+        </div></td>
 </tr>
 </template>
 </tbody>
@@ -210,6 +215,22 @@
      TAB 3: QR SEKOLAH & POSTER PANDUAN PELAPORAN SISWA
      ========================================================================= --}}
 <section x-cloak x-show="tab === 'qr'" x-transition.opacity class="flex flex-col gap-6" id="panel-qr">
+<div class="mobile-reference ref-only hidden"><div class="ws"><div class="card">
+        <div class="row-between"><strong style="font-size:14.5px;">Tautan Aduan Resmi Sekolah</strong><span class="pill emerald">QR Aktif</span></div>
+        <div class="soft-item" style="align-items:center;padding:16px;"><div class="qr-svg-box"><img :src="'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(qrSvgHtml)" alt="Kode QR formulir aduan"></div><div style="font-size:10px;font-weight:800;color:var(--muted);margin-top:4px;">QR CODE RESMI • {{ $schoolName }}</div></div>
+        <div class="row-between" style="padding:10px 12px;background:var(--blue-soft);border:1px solid var(--blue-border);border-radius:11px;">
+          <span style="font-size:11px;font-weight:800;color:var(--blue-dark);overflow:hidden;text-overflow:ellipsis;"><a :href="reportUrl" target="_blank" rel="noopener" x-text="reportUrl"></a></span>
+          <button class="btn btn-white btn-sm" @click="copyReportUrl()">Salin</button>
+        </div>
+      </div>
+      <div class="card">
+        <strong style="font-size:14px;">Aset Cetak &amp; Distribusi Pengumuman</strong>
+        <p class="page-sub" style="margin:0;">Tempel materi format A4 di mading, ruang BK, perpustakaan, lobi sekolah, dan tiap ruang kelas.</p>
+        <div class="soft-item"><strong style="font-size:11.5px;">&#10003; Resolusi Siap Cetak 300 DPI</strong><span style="font-size:10.5px;color:var(--muted);">Format vector tidak pecah saat dicetak poster besar.</span></div>
+        <div class="soft-item"><strong style="font-size:11.5px;">&#10003; Kanal Aman &amp; Terlindungi</strong><span style="font-size:10.5px;color:var(--muted);">Mengarahkan siswa langsung ke formulir terenkripsi BK.</span></div>
+        <button class="btn btn-navy btn-full" @click="openPosterA4()">Unduh Poster Panduan PDF (A4)</button>
+        <button class="btn btn-blue btn-full" @click="downloadQrPng()">Unduh Gambar QR (PNG)</button>
+      </div></div></div>
 <div class="school-qr-layout flex flex-col gap-5 lg:flex-row">
 <div class="w-full lg:w-[360px] xl:w-[390px] shrink-0 p-7 flex flex-col justify-between items-center text-center border-b lg:border-b-0 lg:border-r border-surface-container/60 bg-surface-container-lowest">
 <div class="w-full flex flex-col items-center">
@@ -323,10 +344,6 @@
 </div>
 </div>
 
-<div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center gap-2 text-[10px] text-emerald-900">
-<span class="material-symbols-outlined text-emerald-600 text-[18px] shrink-0">verified_user</span>
-<span><strong>Jaminan Kerahasiaan:</strong> Identitas dan cerita pelapor terenkripsi serta dilindungi sesuai kode etik konseling sekolah.</span>
-</div>
 </div>
 </div>
 </div>
@@ -344,14 +361,14 @@
 <section x-cloak x-show="tab === 'staf'" x-transition.opacity class="flex flex-col gap-6" id="panel-staf">
 <div class="w-full flex flex-col gap-5">
 <div class="bg-surface-container-lowest rounded-2xl shadow-xs overflow-hidden flex flex-col w-full border border-surface-container/60">
-<div class="px-6 py-4 flex items-center justify-between bg-surface-container-low/50 border-b border-surface-container/60">
+<div class="manage-list-heading px-6 py-4 flex items-center justify-between bg-surface-container-low/50 border-b border-surface-container/60">
 <div class="flex items-center gap-2.5">
 <span class="text-base font-bold text-on-surface">Daftar Staf &amp; Hak Akses</span>
 <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-xs font-semibold" id="staf-count-pill" x-text="staffMembers.length + ' Staf Terdaftar'">{{ $staffCount }} Staf Terdaftar</span>
 </div>
 <button class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-white hover:bg-slate-800 text-sm font-semibold transition-all shadow-xs hover:shadow-sm active:scale-[0.99] cursor-pointer" type="button" @click="openInvite()">
 <span class="material-symbols-outlined text-[18px]">person_add</span>
-<span>Undang Staf Baru</span>
+<span class="mobile-omit">Undang Staf Baru</span><span class="manage-short-label hidden">Undang</span>
 </button>
 </div>
 <div class="overflow-x-auto w-full">
@@ -445,6 +462,13 @@
 </button>
 </div>
 </td>
+<td class="mobile-reference ref-cell hidden"><div class="soft-item">
+          <div class="row-between"><div class="row-gap"><span class="pill blue"><span x-text="item.id"></span></span><strong style="font-size:12px;" x-text="item.name"></strong></div><span class="pill" :class="item.status === 'aktif' ? 'emerald' : (item.status === 'pending' ? 'blue' : 'soft')" x-text="item.status === 'aktif' ? 'Aktif' : (item.status === 'pending' ? 'Menunggu Penerimaan' : 'Nonaktif')"></span></div>
+          <span class="kpi-sub" x-text="item.email"></span><span class="kpi-sub" x-text="item.invited_fmt"></span><div class="row-between"><span class="pill blue" x-text="item.role === 'walikelas' ? 'Wali Kelas '+(item.class_name || '') : item.role"></span><div class="row-gap"><button type="button" class="btn btn-white btn-sm" x-show="item.status === 'pending'" @click="resendInvite(item)">Kirim ulang</button>
+<button type="button" class="btn btn-white btn-sm" x-show="item.status === 'aktif'" @click="resetStaffAccess(item)">Reset akses</button>
+<button type="button" class="btn btn-white btn-sm" @click="openEditStaff(item)">Ubah</button>
+<button type="button" class="btn btn-rose btn-sm" @click="openDeleteStaff(item)">Hapus</button></div></div>
+        </div></td>
 </tr>
 </template>
 </tbody>
@@ -582,7 +606,7 @@ Meringkas laporan yang sudah diarsipkan atau berstatus selesai menjadi statistik
      ========================================================================= --}}
 <template x-teleport="body">
 <div @keydown.escape.window="closeModal()" role="dialog" aria-modal="true" tabindex="-1" @click.self="closeModal()" @keydown.tab="trapFocus($event)" x-cloak x-show="modal === 'modal-kategori'" x-transition.opacity class="bk-modal fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto transition-opacity duration-200" id="modal-kategori" aria-labelledby="modal-kategori-title">
-<div class="bg-surface-container-lowest rounded-2xl max-w-lg w-full shadow-2xl flex flex-col border border-surface-container my-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+<div class="staff-modal-panel bg-surface-container-lowest rounded-2xl max-w-lg w-full shadow-2xl flex flex-col border border-surface-container my-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200">
 <div class="px-6 py-5 border-b border-surface-container flex items-center justify-between bg-surface-container-low/40">
 <div class="flex gap-3 items-center">
 <div class="w-10 h-10 rounded-xl bg-secondary-fixed text-secondary flex items-center justify-center shrink-0">
@@ -601,14 +625,14 @@ Meringkas laporan yang sudah diarsipkan atau berstatus selesai menjadi statistik
 <div class="flex flex-col gap-1.5">
 <div class="flex items-center justify-between">
 <label class="font-label-md text-label-md font-semibold text-on-surface" for="modal-input-label">
-  Nama Jenis Kejadian (Label Tampilan Siswa) <span class="text-error">*</span>
+  Nama Jenis Kejadian<span class="mobile-omit"> (Label Tampilan Siswa)</span> <span class="text-error">*</span>
 </label>
 <span x-text="categoryLabel.length + '/80'" class="font-label-sm text-label-sm text-outline" id="modal-char-count">0/80</span>
 </div>
 <input x-model="categoryLabel" class="w-full px-4 py-2.5 bg-surface-container-low text-on-surface rounded-xl font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-secondary border border-outline-variant/40 transition-all placeholder:text-outline" id="modal-input-label" required maxlength="80" placeholder="Contoh: Pemalakan atau Intimidasi Kelompok" type="text">
-<span class="font-body-sm text-body-sm text-on-surface-variant">Label ini langsung ditampilkan pada daftar opsi saat siswa melapor.</span>
+<span class="mobile-omit font-body-sm text-body-sm text-on-surface-variant">Label ini langsung ditampilkan pada daftar opsi saat siswa melapor.</span>
 </div>
-<div class="flex flex-col gap-1.5">
+<div class="mobile-omit flex flex-col gap-1.5">
 <label class="font-label-md text-label-md font-semibold text-on-surface" for="modal-input-permendikbud">
   Pemetaan Bentuk Kekerasan (Permendikbudristek 46/2023)
 </label>
@@ -618,9 +642,12 @@ Meringkas laporan yang sudah diarsipkan atau berstatus selesai menjadi statistik
 @endforeach
 </select>
 </div>
+<x-bk.mobile-choice label="Bentuk kejadian" model="categoryPermendikbud"
+    :options="collect($permendikbudTypes)->mapWithKeys(fn ($type) => [$type => trim(explode(' (Permendikbudristek', $type)[0])])->all()" />
 <div class="p-3.5 bg-surface-container-low/70 rounded-xl border border-surface-container flex items-start gap-2.5">
 <span class="material-symbols-outlined text-secondary text-[19px] shrink-0 mt-0.5">info</span>
-<p class="text-xs text-on-surface-variant leading-relaxed">
+<p class="mobile-choice-note hidden">Kategori terlihat oleh siswa dan Kesiswaan. Masalah Pribadi &amp; Teman Cerita khusus BK.</p>
+<p class="mobile-omit text-xs text-on-surface-variant leading-relaxed">
   Semua kategori yang dibuat Tim BK langsung tampil bagi siswa saat melapor dan otomatis masuk ke akun Tim Kesiswaan, kecuali kategori <strong>Masalah Pribadi &amp; Teman Cerita</strong> yang bersifat khusus konselor BK.
 </p>
 </div>
@@ -629,7 +656,7 @@ Meringkas laporan yang sudah diarsipkan atau berstatus selesai menjadi statistik
 <button class="px-4 py-2.5 rounded-xl border border-outline-variant/60 text-on-surface hover:bg-surface-container font-title-md text-title-md font-medium transition-colors cursor-pointer" type="button" @click="closeModal()">Batal</button>
 <button :disabled="saving" class="px-5 py-2.5 rounded-xl bg-primary text-on-primary font-title-md text-title-md font-semibold hover:bg-inverse-surface active:scale-[0.99] transition-all shadow-xs flex items-center gap-2 cursor-pointer" type="button" @click="saveCategory()">
 <span class="material-symbols-outlined text-[19px]">check</span>
-<span x-text="saving ? 'Menyimpan...' : 'Simpan Perubahan'">Simpan Perubahan</span>
+<span x-text="saving ? 'Menyimpan...' : (mobileViewport ? 'Simpan' : 'Simpan Perubahan')">Simpan Perubahan</span>
 </button>
 </div>
 </div>
@@ -641,7 +668,7 @@ Meringkas laporan yang sudah diarsipkan atau berstatus selesai menjadi statistik
      ========================================================================= --}}
 <template x-teleport="body">
 <div @keydown.escape.window="closeModal()" role="dialog" aria-modal="true" tabindex="-1" @click.self="closeModal()" @keydown.tab="trapFocus($event)" x-cloak x-show="modal === 'modal-hapus-kategori'" x-transition.opacity class="bk-modal fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto" id="modal-hapus-kategori">
-<div class="bg-surface-container-lowest rounded-2xl max-w-md w-full shadow-2xl flex flex-col border border-surface-container my-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+<div class="staff-modal-panel bg-surface-container-lowest rounded-2xl max-w-md w-full shadow-2xl flex flex-col border border-surface-container my-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200">
 <div class="p-6 flex flex-col items-center text-center gap-4">
 <div class="w-14 h-14 rounded-2xl bg-error-container text-error flex items-center justify-center shrink-0 shadow-xs">
 <span class="material-symbols-outlined text-[32px]">warning</span>
@@ -671,7 +698,7 @@ Meringkas laporan yang sudah diarsipkan atau berstatus selesai menjadi statistik
      ========================================================================= --}}
 <template x-teleport="body">
 <div @keydown.escape.window="closeModal()" role="dialog" aria-modal="true" tabindex="-1" @click.self="closeModal()" @keydown.tab="trapFocus($event)" x-cloak x-show="modal === 'modal-hapus-lokasi'" x-transition.opacity class="bk-modal fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto" id="modal-hapus-lokasi">
-<div class="bg-surface-container-lowest rounded-2xl max-w-md w-full shadow-2xl flex flex-col border border-surface-container my-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+<div class="staff-modal-panel bg-surface-container-lowest rounded-2xl max-w-md w-full shadow-2xl flex flex-col border border-surface-container my-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200">
 <div class="p-6 flex flex-col items-center text-center gap-4">
 <div class="w-14 h-14 rounded-2xl bg-error-container text-error flex items-center justify-center shrink-0 shadow-xs">
 <span class="material-symbols-outlined text-[32px]">warning</span>
@@ -701,7 +728,7 @@ Meringkas laporan yang sudah diarsipkan atau berstatus selesai menjadi statistik
      ========================================================================= --}}
 <template x-teleport="body">
 <div @keydown.escape.window="closeModal()" role="dialog" aria-labelledby="location-modal-title" aria-modal="true" tabindex="-1" @click.self="closeModal()" @keydown.tab="trapFocus($event)" x-cloak x-show="modal === 'modal-tambah-lokasi'" x-transition.opacity class="bk-modal fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4" id="modal-tambah-lokasi">
-<div class="bg-surface-container-lowest rounded-2xl p-6 max-w-md w-full shadow-2xl flex flex-col gap-4">
+<div class="staff-modal-panel bg-surface-container-lowest rounded-2xl p-6 max-w-md w-full shadow-2xl flex flex-col gap-4">
 <div class="flex items-center justify-between">
 <div class="flex items-center gap-2 text-secondary">
 <span class="material-symbols-outlined text-[22px]" x-text="editing ? 'edit_location_alt' : 'add_location'">add_location</span>
@@ -734,7 +761,7 @@ Meringkas laporan yang sudah diarsipkan atau berstatus selesai menjadi statistik
      ========================================================================= --}}
 <template x-teleport="body">
 <div @keydown.escape.window="closeModal()" role="dialog" aria-modal="true" tabindex="-1" @click.self="closeModal()" @keydown.tab="trapFocus($event)" x-cloak x-show="modal === 'modal-edit-staf'" x-transition.opacity class="bk-modal fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto" id="modal-edit-staf">
-<div class="bg-surface-container-lowest rounded-2xl max-w-lg w-full shadow-2xl flex flex-col border border-surface-container my-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+<div class="staff-modal-panel bg-surface-container-lowest rounded-2xl max-w-lg w-full shadow-2xl flex flex-col border border-surface-container my-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200">
 <div class="px-6 py-5 border-b border-surface-container flex items-center justify-between bg-surface-container-low/40">
 <div class="flex gap-3 items-center">
 <div class="w-10 h-10 rounded-xl bg-secondary-fixed text-secondary flex items-center justify-center shrink-0">
@@ -880,7 +907,7 @@ Meringkas laporan yang sudah diarsipkan atau berstatus selesai menjadi statistik
      ========================================================================= --}}
 <template x-teleport="body">
 <div @keydown.escape.window="closeModal()" role="dialog" aria-modal="true" tabindex="-1" @click.self="closeModal()" @keydown.tab="trapFocus($event)" x-cloak x-show="modal === 'modal-hapus-staf'" x-transition.opacity class="bk-modal fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto" id="modal-hapus-staf">
-<div class="bg-surface-container-lowest rounded-2xl max-w-md w-full shadow-2xl flex flex-col border border-surface-container my-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+<div class="staff-modal-panel bg-surface-container-lowest rounded-2xl max-w-md w-full shadow-2xl flex flex-col border border-surface-container my-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200">
 <div class="p-6 flex flex-col items-center text-center gap-4">
 <div class="w-14 h-14 rounded-2xl bg-error-container text-error flex items-center justify-center shrink-0 shadow-xs">
 <span class="material-symbols-outlined text-[32px]">warning</span>
@@ -910,7 +937,7 @@ Meringkas laporan yang sudah diarsipkan atau berstatus selesai menjadi statistik
      ========================================================================= --}}
 <template x-teleport="body">
 <div @keydown.escape.window="closeModal()" role="dialog" aria-modal="true" tabindex="-1" @click.self="closeModal()" @keydown.tab="trapFocus($event)" x-cloak x-show="modal === 'modal-undang-staf'" x-transition.opacity class="bk-modal fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto" id="modal-undang-staf" aria-label="Undang staf unit sekolah">
-<div class="bg-surface-container-lowest rounded-2xl max-w-lg w-full shadow-2xl flex flex-col border border-surface-container my-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+<div class="staff-modal-panel bg-surface-container-lowest rounded-2xl max-w-lg w-full shadow-2xl flex flex-col border border-surface-container my-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200">
 <div class="px-6 py-5 border-b border-surface-container flex items-center justify-between bg-surface-container-low/40">
 <div class="flex gap-3 items-center">
 <div class="w-10 h-10 rounded-xl bg-secondary-fixed text-secondary flex items-center justify-center shrink-0">
@@ -918,7 +945,7 @@ Meringkas laporan yang sudah diarsipkan atau berstatus selesai menjadi statistik
 </div>
 <div class="flex flex-col">
 <h3 class="font-display text-base font-bold text-on-surface">Undang Staf Unit Sekolah</h3>
-<p class="text-xs text-on-surface-variant">Kirim undangan akses portal melalui email resmi guru atau tenaga pendidik.</p>
+<p class="mobile-omit text-xs text-on-surface-variant">Kirim undangan akses portal melalui email resmi guru atau tenaga pendidik.</p>
 </div>
 </div>
 <button class="w-9 h-9 rounded-xl flex items-center justify-center text-outline hover:text-on-surface hover:bg-surface-container transition-colors shrink-0 -mr-1 cursor-pointer" title="Tutup modal" type="button" @click="closeModal()">
@@ -941,7 +968,7 @@ Meringkas laporan yang sudah diarsipkan atau berstatus selesai menjadi statistik
 <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[18px]">mail</span>
 <input x-model="staffEmail" class="w-full pl-10 pr-4 py-2.5 bg-surface-container-low text-on-surface rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-secondary border border-outline-variant/40 transition-all placeholder:text-outline" id="invite-email-input" required placeholder="nama.guru@sekolah.sch.id" type="email">
 </div>
-<span class="text-xs text-on-surface-variant">Pastikan menggunakan alamat email aktif milik guru atau tenaga kependidikan.</span>
+<span class="mobile-omit text-xs text-on-surface-variant">Pastikan menggunakan alamat email aktif milik guru atau tenaga kependidikan.</span>
 </div>
 <div class="flex flex-col gap-2">
 <label class="text-xs font-semibold text-on-surface">Peran &amp; Hak Akses <span class="text-error">*</span>
@@ -1031,7 +1058,7 @@ Meringkas laporan yang sudah diarsipkan atau berstatus selesai menjadi statistik
 </div>
 <div class="p-3.5 bg-surface-container-low/70 rounded-xl border border-surface-container flex items-start gap-3">
 <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">info</span>
-<p class="text-xs text-on-surface-variant">Tautan aktivasi berlaku selama 7 hari. Rekan staf akan diarahkan membuat kata sandi secara mandiri setelah memverifikasi email.</p>
+<p class="text-xs text-on-surface-variant">Tautan aktivasi berlaku selama 7 hari.<span class="mobile-omit"> Rekan staf akan diarahkan membuat kata sandi secara mandiri setelah memverifikasi email.</span></p>
 </div>
 </div>
 <div class="px-6 py-4 border-t border-surface-container bg-surface-container-low/30 flex items-center justify-end gap-3">

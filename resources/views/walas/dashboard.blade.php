@@ -1,6 +1,6 @@
 <x-layouts.bk title="Ringkasan Diteruskan — Wali Kelas" page="dashboard" portal="walas" :report-count="$unreadCount" :notifications="$notifications">
     <main x-data="walasDashboard({ reportUrl: '{{ $reportUrl }}', qrScanUrl: '{{ $qrScanUrl }}', className: '{{ $className ?? '7B' }}' })" data-report-list @bk-search.window="query = $event.detail.query; filter = 'all'" class="bg-background min-h-screen">
-        <div class="p-4 lg:p-margin-lg max-w-7xl w-full mx-auto flex flex-col gap-space-xl">
+        <div class="staff-workspace p-4 lg:p-margin-lg max-w-7xl w-full mx-auto flex flex-col gap-space-xl">
             <!-- Header Section -->
             <header class="flex flex-col xl:flex-row xl:items-end justify-between gap-space-md">
                 <div class="flex flex-col gap-space-xs max-w-2xl">
@@ -61,6 +61,13 @@
             <div class="flex flex-col gap-space-md" id="feed-container">
                 @forelse($summaries as $item)
                 <div data-summary-card data-id="{{ $item['id'] }}" data-status="{{ $item['status'] }}" x-show="visible({{ $loop->index }})" class="summary-card bk-hover-card group relative block bg-surface-container-lowest rounded-xl p-space-lg shadow-xs hover:shadow-md transition-all duration-200 border border-slate-100">
+                <div class="mobile-reference ref-only hidden"><div class="card">
+                    <div class="row-between"><strong style="font-size:13.5px;">#FWD-{{ str_pad((string) $item['id'], 4, '0', STR_PAD_LEFT) }}</strong><span class="pill blue">{{ $item['status'] === 'read' ? 'Sudah dibaca' : 'Belum dibaca' }}</span></div>
+                    <strong style="font-size:13.5px;">{{ $item['counselor'] }}</strong>
+                    <span class="kpi-sub">{{ $item['role'] }} • {{ $item['time'] }}</span>
+                    <div style="font-size:12px">{{ $item['excerpt'] }}</div>
+                    <div class="row-between"><button class="btn btn-soft btn-sm" @click="quickToggleRead({{ $item['id'] }}, $event)">{{ $item['status'] === 'read' ? 'Tandai belum dibaca' : 'Tandai dibaca' }}</button><a class="btn btn-navy btn-sm" href="{{ route('walas.summary',$item['id']) }}">Buka &rarr;</a></div>
+                </div></div>
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs pb-space-sm mb-space-sm border-b border-slate-100/80">
                         <div class="flex items-center gap-space-sm">
                             @if($item['status'] === 'unread')
@@ -171,8 +178,8 @@
         </div>
 
         <!-- Fullscreen QR Modal -->
-        <div x-cloak x-show="qrModalOpen" x-transition.opacity class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto" @keydown.escape.window="qrModalOpen = false">
-            <div class="relative bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 flex flex-col items-center gap-5 my-auto" @click.outside="qrModalOpen = false">
+        <div x-cloak x-show="qrModalOpen" x-transition.opacity class="staff-qr-overlay fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto" @keydown.escape.window="qrModalOpen = false">
+            <div class="staff-modal-panel relative bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 flex flex-col items-center gap-5 my-auto" @click.outside="qrModalOpen = false">
                 <!-- Close Button -->
                 <button type="button" @click="qrModalOpen = false" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 transition-colors p-1.5 rounded-lg hover:bg-slate-100 cursor-pointer">
                     <span class="material-symbols-outlined text-xl">close</span>

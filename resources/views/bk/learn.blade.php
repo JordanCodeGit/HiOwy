@@ -1,7 +1,7 @@
 <x-layouts.bk title="Halaman Pelajari" page="learn" mode="">
 <main x-data="bkLearn" class="relative w-full min-h-screen bg-background">
 <div class="flex flex-col w-full">
-<div class="px-8 py-8 flex flex-col gap-8 w-full">
+<div class="staff-workspace px-8 py-8 flex flex-col gap-8 w-full">
 
 <!-- Floating Toast Notification -->
 <div x-show="showToast" x-cloak x-transition.opacity class="fixed top-20 right-8 z-50 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 border border-slate-700 text-xs font-semibold">
@@ -10,12 +10,12 @@
 </div>
 
 <!-- Header Page -->
-<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="learn-heading flex flex-col md:flex-row md:items-center justify-between gap-4">
     <div class="flex flex-col gap-1">
         <h1 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">Halaman Pelajari</h1>
         <p class="font-body-md text-body-md text-on-surface-variant">Kelola materi edukasi pencegahan dan pengumuman resmi BK untuk portal siswa.</p>
     </div>
-    <div class="flex flex-wrap items-center gap-3">
+    <div class="learn-mobile-actions flex flex-wrap items-center gap-3">
         <form method="POST" action="{{ route('bk.learn.seed-guide') }}">
             @csrf
             <button type="submit" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 font-label-md text-label-md shadow-xs transition-all cursor-pointer">
@@ -29,7 +29,7 @@
         </a>
         <button @click="newAnnouncement()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-on-primary font-label-md text-label-md shadow-xs hover:bg-primary-container transition-all cursor-pointer" id="btn-focus-form" type="button">
             <span class="material-symbols-outlined text-lg">add_circle</span>
-            <span>Tambah Pengumuman</span>
+            <span class="learn-wide-label">Tambah Pengumuman</span><span class="learn-short-label hidden">+ Pengumuman</span>
         </button>
     </div>
 </div>
@@ -70,7 +70,12 @@
 @endif
 
 <!-- Stats Row: Total Pembaca Siswa & Artikel Terbit -->
-<div class="staff-metrics metric-featured grid grid-cols-1 sm:grid-cols-2 gap-5">
+<div class="mobile-reference ref-only hidden"><div class="grid-2">
+        <div class="kpi-box" style="background:linear-gradient(135deg,#2563EB,#4338CA);color:#FFF;border:0;"><span class="kpi-lbl" style="color:#DBEAFE;">TOTAL PEMBACA</span><strong class="kpi-val">{{ number_format($totalViews) }}</strong><span class="kpi-sub" style="color:#E0E7FF;">Tayangan Aktif</span></div>
+        <div class="kpi-box"><span class="kpi-lbl">ARTIKEL TERBIT</span><strong class="kpi-val">{{ $publishedCount }}</strong><span class="kpi-sub" style="color:var(--emerald);">{{ $publishedCount }} Aktif • {{ $totalCount - $publishedCount }} Draf</span></div>
+      </div>
+      </div>
+<div class="ref-desktop-stat staff-metrics metric-featured grid grid-cols-1 sm:grid-cols-2 gap-5">
     <!-- Card 1: Total Pembaca Siswa -->
     <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-xs border border-surface-container/60 flex items-center justify-between">
         <div class="flex flex-col gap-1.5">
@@ -151,7 +156,7 @@
                         <label class="font-label-lg text-label-lg text-on-surface" for="post-content">Isi Pengumuman / Pesan Edukasi</label>
                     </div>
                     <div class="rounded-xl bg-surface-container-low overflow-hidden border border-outline-variant/20 focus-within:border-secondary transition-all">
-                        <div class="flex items-center gap-1 px-3 py-1.5 bg-surface-container text-on-surface-variant text-xs">
+                        <div class="mobile-omit flex items-center gap-1 px-3 py-1.5 bg-surface-container text-on-surface-variant text-xs">
                             <span class="font-label-sm text-label-sm font-semibold mr-2 text-outline">Format Teks:</span>
                             <span class="px-2 py-0.5 rounded bg-surface-container-lowest font-mono text-[10px]">Teks Aman</span>
                             <span class="px-2 py-0.5 rounded bg-surface-container-lowest font-mono text-[10px]">Pemberitahuan Otomatis</span>
@@ -161,7 +166,7 @@
                 </div>
 
                 <!-- Toggle Tampilkan di Portal Siswa -->
-                <div class="p-4 rounded-xl bg-surface-container-low flex items-center justify-between transition-all">
+                <div class="editor-visibility p-4 rounded-xl bg-surface-container-low flex items-center justify-between transition-all">
                     <div class="flex items-center gap-3">
                         <div class="w-9 h-9 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
                             <span class="material-symbols-outlined text-xl">visibility</span>
@@ -180,7 +185,7 @@
                 </div>
 
                 <!-- Preview Keamanan Klien -->
-                <div class="p-3.5 rounded-xl bg-surface-container-high/40 flex flex-col gap-1.5">
+                <div class="mobile-omit p-3.5 rounded-xl bg-surface-container-high/40 flex flex-col gap-1.5">
                     <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider flex items-center gap-1">
                         <span class="material-symbols-outlined text-sm">shield</span> Preview Keamanan Klien
                     </span>
@@ -265,6 +270,27 @@
                 @endphp
 
                 <div x-data="{ item: @js($itemData) }" x-show="matchesFilter(item)" x-transition class="bk-hover-card rounded-2xl bg-surface-container-lowest shadow-xs p-6 flex flex-col gap-4 hover:shadow-md transition-all group bk-learning-card" :class="{ 'opacity-75 hover:opacity-100': !item.is_visible }">
+<div class="mobile-reference ref-only hidden"><div class="card" style="gap:7px;">
+        <div class="row-between"><div class="row-gap"><span class="pill blue">{{ $audienceLabel }}</span><span style="font-size:10px;font-weight:700;color:var(--muted);">{{ $material->code }}</span></div><span class="pill" :class="item.is_visible ? 'emerald' : 'amber'" x-text="item.is_visible ? 'Tampil' : 'Tersembunyi'"></span></div>
+        <strong style="font-size:13.5px;line-height:1.35;">{{ $material->title }}</strong>
+        <div style="font-size:11.5px;color:var(--muted);line-height:1.45;">{{ Str::limit($material->content, 140) }}</div>
+        <span class="kpi-sub">{{ $dateFormatted }} • {{ number_format($material->views_count ?? 0) }} Tayangan</span>
+        <div class="announcement-actions">
+            <label class="portal-switch">
+                <input type="checkbox" role="switch" :checked="item.is_visible" @change="toggleItemVisibility(item, $event)">
+                <span>Tampil di portal</span>
+            </label>
+            <button type="button" class="btn btn-blue btn-sm" @click="previewItem(item)">Pratinjau</button>
+            <button type="button" class="btn btn-soft btn-sm" @click="editItem(item)">Ubah</button>
+            <form method="POST" :action="item.delete_url" class="inline m-0 p-0" onsubmit="return confirm('Apakah Anda yakin ingin menghapus materi pengumuman ini? Data yang dihapus tidak dapat dipulihkan.');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="p-1.5 rounded-xl text-rose-500 hover:bg-rose-50 hover:text-rose-700 transition-colors flex items-center justify-center cursor-pointer" title="Hapus materi">
+                                    <span class="material-symbols-outlined text-lg">delete</span>
+                                </button>
+                            </form>
+        </div>
+      </div></div>
                     <div class="flex items-start justify-between gap-4">
                         <div class="flex flex-col gap-1.5">
                             <div class="flex items-center gap-2 flex-wrap">

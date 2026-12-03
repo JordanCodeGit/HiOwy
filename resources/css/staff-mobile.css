@@ -122,7 +122,6 @@
     .bk-modal { align-items: flex-end !important; padding: 0 !important; }
     .bk-modal > :is(div, form, section):not(.absolute):not(.fixed) { width: 100%; max-width: 100%; max-height: calc(var(--staff-viewport-height, 100dvh) - 12px); margin: 0; border-radius: 1.25rem 1.25rem 0 0; padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
     .bk-modal > :is(div, form, section):not(.absolute):not(.fixed) > :last-child { position: sticky; bottom: 0; background: white; padding-top: .75rem; padding-bottom: .75rem; }
-    :is(#modal-kategori, #modal-tambah-lokasi, #modal-undang-staf, #modal-edit-staf, #forward-modal).bk-modal > :is(div, form):not(.absolute):not(.fixed) { height: var(--staff-viewport-height, 100dvh); max-height: var(--staff-viewport-height, 100dvh); border-radius: 0; }
     .bk-shell[data-staff-page='statistics'] .group-hover\:opacity-100 { opacity: 1; }
     .bk-shell[data-staff-page='statistics'] .sm\:flex-row:has(svg) { flex-direction: column; }
     .bk-shell[data-staff-page='manage'] #tab-navigation { overflow-x: auto; flex-wrap: nowrap; }

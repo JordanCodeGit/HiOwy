@@ -21,6 +21,7 @@
         'ditindaklanjuti', 'sedang_diproses', 'in_progress' => 'ditindaklanjuti',
         default => 'dibaca'
     };
+    $caseStatusLabels = ['belum_dibaca' => 'Belum Dibaca', 'dibaca' => 'Dibaca & Aktif', 'ditindaklanjuti' => 'Tindak Lanjut', 'selesai' => 'Selesai'];
     $roleIcon = match(strtolower($report->reporter_role ?: '')) {
         'guru' => 'school',
         'orang tua', 'orang tua-wali', 'ortu' => 'family_restroom',
@@ -36,7 +37,7 @@
     caseHandler: '{{ addslashes($report->assigned_counselor ?: '') }}',
     firstWalasId: '{{ $waliKelasList[0]['id'] ?? '' }}'
 })" class="p-8 max-w-[1580px] w-full mx-auto source-space-y-6">
-<div class="flex flex-col gap-6 w-full">
+<div class="case-desktop flex flex-col gap-6 w-full">
 <nav class="flex items-center justify-between text-xs text-slate-500">
 <div class="flex items-center gap-2">
 <a class="inline-flex items-center gap-1 font-medium text-slate-600 hover:text-slate-900 transition-colors" href="{{ route('bk.dashboard') }}">
@@ -111,7 +112,7 @@
 </section>
 <div class="case-workspace grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 <div class="lg:col-span-7 flex flex-col gap-6">
-<section class="bk-hover-card bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col gap-5">
+<section class="bk-hover-card case-incident bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col gap-5">
 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
 <div class="flex items-center gap-2">
 <span class="material-symbols-outlined text-blue-600 text-[20px]">description</span>
@@ -186,7 +187,7 @@
 </div>
 </div>
 </section>
-<section class="bk-hover-card bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col gap-5">
+<section class="bk-hover-card case-chat bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col gap-5">
 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
 <div class="flex items-center gap-2">
 <span class="material-symbols-outlined text-blue-600 text-[20px]">forum</span>
@@ -255,7 +256,7 @@
 </section>
 </div>
 <div class="lg:col-span-5 flex flex-col gap-6">
-<section class="bk-hover-card bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col gap-4">
+<section class="bk-hover-card case-status bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col gap-4">
 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
 <div class="flex items-center gap-2">
 <span class="material-symbols-outlined text-blue-600 text-[20px]">tune</span>
@@ -291,7 +292,6 @@
 </div>
 <button type="button" @click="updateCategory()" :disabled="loading" class="px-3 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold border border-blue-200 transition-colors cursor-pointer shrink-0" title="Simpan koreksi jenis kejadian">Koreksi</button>
 </div>
-<span class="text-[11px] text-slate-500">Ubah jika jenis kejadian yang dipilih pelapor kurang tepat. Kategori selain Masalah Pribadi &amp; Teman Cerita otomatis diteruskan ke Tim Kesiswaan.</span>
 </div>
 <div class="flex flex-col gap-1.5">
 <div class="flex items-center justify-between gap-2">
@@ -329,21 +329,12 @@
 <div class="text-[11px] flex items-center justify-between text-slate-500 px-0.5" id="urgencyStatusNote">
 <span>Level terpilih: <strong x-text="urgency" class="text-rose-700 font-semibold" id="urgencyLabelText">{{ $urgencyLabel }}</strong></span>
 </div>
-<div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex flex-col gap-1 text-xs">
-<div class="flex items-center justify-between gap-2">
-<span class="font-semibold text-slate-600">Prediksi NLP Otomatis:</span>
-<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold {{ $report->ml_label === 1 ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-slate-200/70 text-slate-700' }}">
-{{ $report->ml_badge_label }}@if($report->ml_status === 'selesai' && $report->ml_confidence !== null) ({{ round($report->ml_confidence * 100) }}%)@endif
-</span>
-</div>
-<span class="text-[11px] text-slate-500">Urgensi awal diprediksi otomatis dari cerita laporan oleh model Linear SVM dan tetap dapat disesuaikan Guru BK.</span>
-</div>
 <button class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-semibold hover:bg-slate-800 transition-colors shadow-xs text-xs mt-1 cursor-pointer" type="button" @click="updateCase()" :disabled="loading">
 <span x-show="!loading">Perbarui Kasus</span>
 <span x-show="loading">Menyimpan...</span>
 </button>
 </section>
-<section class="bk-hover-card bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col gap-4">
+<section class="bk-hover-card case-notes bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col gap-4">
 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
 <div class="flex items-center gap-2">
 <span class="material-symbols-outlined text-[19px] text-blue-600">lock</span>
@@ -367,90 +358,8 @@
 <button class="self-end px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition-colors cursor-pointer" type="button" @click="saveInternalNote()" :disabled="loading">Simpan Catatan</button>
 </div>
 </section>
-<section class="bk-hover-card bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col gap-4">
-<div class="flex items-center justify-between pb-3 border-b border-slate-100">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[19px] text-blue-600">forward_to_inbox</span>
-<h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Teruskan ke Wali Kelas</h2>
-</div>
-@if($report->forwards->isNotEmpty())
-<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100">Terkirim ke Walas</span>
-@else
-<span class="text-[11px] font-medium text-slate-400 bg-slate-100 px-2 py-0.5 rounded">Belum Diteruskan</span>
-@endif
-</div>
-@foreach($report->forwards as $fwd)
-<div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex flex-col gap-1.5">
-<div class="flex items-center justify-between text-[11px]">
-<span class="font-semibold text-blue-700">{{ $fwd->toUser?->name ?: 'Wali Kelas' }} @if($fwd->toUser?->homeroom_class)(Kelas {{ $fwd->toUser->homeroom_class }})@endif</span>
-<span class="text-slate-400">{{ $fwd->forwarded_at ? \Carbon\Carbon::parse($fwd->forwarded_at)->timezone('Asia/Jakarta')->translatedFormat('d M Y') : '-' }}</span>
-</div>
-<p class="text-xs italic text-slate-700">{{ $fwd->summary }}</p>
-<div class="flex items-center gap-1 text-[11px] text-emerald-600">
-<span class="material-symbols-outlined text-[14px]">check_circle</span>
-<span>{{ $fwd->read_at ? 'Sudah dibaca Wali Kelas' : 'Menunggu konfirmasi baca Wali Kelas' }}</span>
-</div>
-</div>
-@endforeach
-<button class="w-full py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer" id="quickRelayBtn" type="button" @click="openForward()">
-<span class="material-symbols-outlined text-[16px] text-blue-600">add_circle</span>
-<span>{{ $report->forwards->isNotEmpty() ? 'Kirim Ringkasan Tambahan' : 'Kirim Ringkasan ke Wali Kelas' }}</span>
-</button>
-</section>
-<section class="bk-hover-card bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col gap-4">
-<div class="flex items-center justify-between pb-3 border-b border-slate-100">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[19px] text-blue-600">history</span>
-<h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Riwayat Singkat Aktivitas</h2>
-</div>
-<span class="text-xs text-slate-400">Audit Trail</span>
-</div>
-<div class="flex flex-col gap-3 pl-4 relative before:absolute before:left-1 before:top-1.5 before:bottom-1.5 before:w-0.5 before:bg-slate-200">
-@if($report->forwards->isNotEmpty())
-@php($latestForward = $report->forwards->last())
-<div class="relative flex flex-col gap-0.5">
-<div class="absolute -left-[19px] top-1 w-2 h-2 rounded-full bg-blue-600 ring-2 ring-white"></div>
-<div class="flex items-center justify-between text-xs">
-<span class="font-bold text-slate-800">Ringkasan Terkirim</span>
-<span class="text-[11px] text-slate-400">{{ $latestForward?->forwarded_at ? \Carbon\Carbon::parse($latestForward->forwarded_at)->timezone('Asia/Jakarta')->translatedFormat('d M Y') : '-' }}</span>
-</div>
-<span class="text-[11px] text-slate-500">Ringkasan aman dikirim ke {{ $latestForward?->toUser?->name ?: 'Wali Kelas' }}</span>
-</div>
-@endif
-@if($report->messages->where('sender', 'bk')->isNotEmpty())
-@php($latestBkMsg = $report->messages->where('sender', 'bk')->last())
-<div class="relative flex flex-col gap-0.5">
-<div class="absolute -left-[19px] top-1 w-2 h-2 rounded-full bg-blue-600 ring-2 ring-white"></div>
-<div class="flex items-center justify-between text-xs">
-<span class="font-bold text-slate-800">Balasan Konselor</span>
-<span class="text-[11px] text-slate-400">{{ $latestBkMsg?->sent_date ? \Carbon\Carbon::parse($latestBkMsg->sent_date)->translatedFormat('d M Y') : '-' }}</span>
-</div>
-<span class="text-[11px] text-slate-500">{{ $latestBkMsg?->user?->name ?: ($report->assigned_counselor ?: 'Konselor BK') }} mengirimkan respons resmi</span>
-</div>
-@endif
-<div class="relative flex flex-col gap-0.5">
-<div class="absolute -left-[19px] top-1 w-2 h-2 rounded-full bg-blue-600 ring-2 ring-white"></div>
-<div class="flex items-center justify-between text-xs">
-<span class="font-bold text-slate-800">Laporan Ditelaah</span>
-<span class="text-[11px] text-slate-400">{{ $report->status_updated_date ? $report->status_updated_date->translatedFormat('d M Y') : '-' }}</span>
-</div>
-<span class="text-[11px] text-slate-500">Konselor membuka laporan</span>
-</div>
-<div class="relative flex flex-col gap-0.5">
-<div class="absolute -left-[19px] top-1 w-2 h-2 rounded-full bg-slate-400 ring-2 ring-white"></div>
-<div class="flex items-center justify-between text-xs">
-<span class="font-bold text-slate-800">Laporan Diterima</span>
-<span class="text-[11px] text-slate-400">{{ $report->formatted_time }}</span>
-</div>
-<span class="text-[11px] text-slate-500">Laporan #{{ $report->case_label }} masuk ke sistem</span>
-</div>
-</div>
-</section>
-<div class="flex items-center justify-between pt-1 text-xs text-slate-500">
-<button class="inline-flex items-center gap-1.5 text-slate-500 hover:text-amber-600 transition-colors cursor-pointer" id="markPrankBtn" type="button" @click="openModal('isengModal')">
-<span class="material-symbols-outlined text-[16px]">flag</span>Tandai Laporan Iseng</button>
-<span class="text-[11px] text-slate-400">Kepatuhan Hukum: Tanpa Hapus</span>
-</div>
+@include('bk.report-history')
+
 </div>
 </div>
 </div>
@@ -458,7 +367,7 @@
 <div role="dialog" aria-modal="true" tabindex="-1" @keydown.tab="trapFocus($event)" @keydown.escape.window="closeModal()" x-cloak x-show="modal === 'isengModal'" x-transition.opacity class="bk-modal bk-dashboard-theme fixed inset-0 z-50" id="isengModal">
 <div @click="closeModal()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs transition-opacity" id="modalBackdrop"></div>
 <div class="fixed inset-0 z-10 overflow-y-auto flex items-center justify-center p-4">
-<div class="relative bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 source-space-y-4">
+<div class="staff-modal-panel relative bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 source-space-y-4">
 <div class="flex items-start gap-4">
 <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
 <span class="material-symbols-outlined text-[24px]">warning</span>
@@ -484,7 +393,7 @@ Ya, Tandai Iseng
 </template>
 <x-bk.forward-modal :wali-kelas-list="$waliKelasList" />
 <div role="dialog" aria-modal="true" tabindex="-1" @keydown.tab="trapFocus($event)" @keydown.escape.window="closeModal()" x-cloak x-show="modal === 'staff-archive'" x-transition.opacity class="bk-modal fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-900/40 p-4 backdrop-blur-sm" id="staff-archive">
-<div class="relative bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 source-space-y-4">
+<div class="staff-modal-panel relative bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 source-space-y-4">
 <div class="flex items-start gap-4">
 <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
 <span class="material-symbols-outlined text-[24px]">archive</span>
@@ -492,7 +401,7 @@ Ya, Tandai Iseng
 <div class="source-space-y-1 flex-1">
 <h3 class="text-base font-bold text-slate-900">Arsipkan Laporan Ini?</h3>
 <p class="text-xs text-slate-600 leading-relaxed">
-Laporan akan dipindahkan dari antrean aktif ke arsip kasus. Riwayat dan audit trail tetap tersimpan.
+Laporan akan dipindahkan ke arsip kasus.
 </p>
 <div class="pt-2">
 <label class="text-xs font-semibold text-slate-700 block mb-1" for="archiveReasonSelect">Alasan Pengarsipan</label>
@@ -513,5 +422,6 @@ Ya, Arsipkan
 </div>
 </div>
 </div>
+@include('components.bk.mobile-case', ['isBk' => true])
 </main>
 </x-layouts.bk>

@@ -1,5 +1,5 @@
 <x-layouts.bk title="Dashboard BK" page="dashboard" mode="dashboard" :report-count="$unreadCount ?? 0">
-<main x-data="bkTable('dashboard')" @bk-search.window="query = $event.detail.query; statusTab = 0; selected = []; currentPage = 1" class="bk-reports-page p-8 w-full source-space-y-6">
+<main x-data="bkTable('dashboard')" @bk-search.window="query = $event.detail.query; statusTab = 0; selected = []; currentPage = 1" class="staff-workspace bk-reports-page p-8 w-full source-space-y-6">
 <header class="staff-page-intro">
     <h1>Antrean Laporan</h1>
     <p>Tinjau laporan masuk dan tentukan tindak lanjut pendampingan siswa.</p>
@@ -10,7 +10,7 @@
     </p>
 @endif
 <x-bk.report-metrics :unread="$unreadCount" :urgent="$urgentUnreadCount" :overdue="$staleCount" />
-<section class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+<section class="staff-record-feed bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
 <div class="px-6 pt-5 pb-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-4">
 <div class="flex items-center gap-1.5 p-1 bg-slate-100 rounded-lg">
 <button class="tab-btn px-4 py-1.5 rounded-md text-xs transition-all flex items-center gap-1.5 text-slate-500 font-medium" type="button" @click="statusTab = 0; priorityFilter = ''; currentPage = 1; selected = []" :class="{ 'bk-tab-active': statusTab === 0 }" :aria-pressed="statusTab === 0">
@@ -36,7 +36,7 @@
 </button>
 </div>
 </div>
-<div class="px-6 py-3.5 bg-slate-50/70 border-b border-slate-200/80 flex flex-wrap items-center gap-2.5">
+<div class="queue-mobile-tools px-6 py-3.5 bg-slate-50/70 border-b border-slate-200/80 flex flex-wrap items-center gap-2.5">
 <div class="relative flex-1 min-w-[240px]">
 <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
 <input x-model="query" @input="currentPage = 1; selected = []" aria-label="Cari data tabel" class="w-full pl-9 pr-3 py-2 bg-white border border-slate-200/60 rounded-lg text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all" placeholder="Cari ID kasus (cth: RPT-0001) atau kata kunci..." type="text">
@@ -179,7 +179,6 @@
 <span class="material-symbols-outlined text-[13px] text-slate-500">{{ $roleIcon }}</span>
 {{ $report->reporter_role ?: 'Siswa' }}
 </span>
-<small class="report-cell-meta">Ingin dihubungi: {{ $report->wants_contact ? 'Ya (WhatsApp)' : 'Tidak' }}</small>
 </td>
 <td class="py-3 px-3 text-slate-600">
 <p class="bk-report-snippet line-clamp-1 max-w-[320px]" title="{{ $report->story }}">
@@ -188,7 +187,9 @@
 </td>
 <td class="py-3 px-3 text-slate-600 whitespace-nowrap font-medium">
 {{ $report->formatted_time }}
-<small class="report-cell-meta">{{ $report->assigned_counselor ? 'Ditangani '.$report->assigned_counselor : 'Belum ditugaskan' }}</small>
+@if($report->assigned_counselor)
+<small class="report-cell-meta">Ditangani {{ $report->assigned_counselor }}</small>
+@endif
 </td>
 <td class="py-3 px-3 whitespace-nowrap">
 <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold border {{ $urgencyClass }}">
@@ -202,6 +203,20 @@
 <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
 </a>
 </td>
+
+<td class="mobile-reference ref-cell hidden">
+@include('components.bk.mobile-report-card', [
+    'ticket' => $report->case_label,
+    'category' => $report->category,
+    'roleLabel' => $report->reporter_role ?: 'Siswa',
+    'reporterLabel' => $report->is_anonymous ? 'Anonim' : ($report->reporter_name ?: 'Siswa'),
+    'received' => $report->formatted_time,
+    'url' => route('bk.reports.show', $report->id),
+    'archived' => false,
+    'snippet' => Str::limit($report->story, 100),
+    'urgency' => $urgencyText,
+])
+</td>
 </tr>
 @empty
 @endforelse
@@ -211,7 +226,7 @@
 </tbody>
 </table>
 </div>
-<div class="px-6 py-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500">
+<div :class="{ 'queue-empty': filteredCount === 0, 'queue-single-page': totalPages <= 1 }" class="queue-pagination px-6 py-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500">
 <div class="flex items-center gap-3">
 <div class="flex items-center gap-2">
 <span class="inline-block w-2 h-2 rounded-full bg-blue-600">
@@ -253,7 +268,7 @@
 <div @click="closeModal()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs transition-opacity" id="modalBackdrop">
 </div>
 <div class="fixed inset-0 z-10 overflow-y-auto flex items-center justify-center p-4">
-<div class="relative bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 source-space-y-4">
+<div class="staff-modal-panel relative bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 source-space-y-4">
 <div class="flex items-start gap-4">
 <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
 <span class="material-symbols-outlined text-[24px]">warning</span>

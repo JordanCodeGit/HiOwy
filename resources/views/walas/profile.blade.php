@@ -1,11 +1,11 @@
 <x-layouts.bk title="Profil & Keamanan Wali Kelas" page="profile" portal="walas" :report-count="$unreadCount" :notifications="$notifications">
 <main x-data="bkProfile" class="account-settings bg-background min-h-screen"><div class="flex flex-col w-full">
 
-<div class="p-4 lg:p-margin-lg w-full mx-auto flex flex-col gap-space-xl">
+<div class="staff-workspace p-4 lg:p-margin-lg w-full mx-auto flex flex-col gap-space-xl">
 
 <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-lg">
 <div class="flex flex-col gap-space-xs">
-<div class="flex items-center gap-space-sm text-secondary font-label-sm uppercase tracking-wider">
+<div class="mobile-omit flex items-center gap-space-sm text-secondary font-label-sm uppercase tracking-wider">
 <span class="material-symbols-outlined text-[16px]">admin_panel_settings</span>
 <span class="">Portal Wali Kelas • Pengaturan Akun &amp; Keamanan</span>
 </div>
@@ -53,7 +53,7 @@
 <div class="account-grid grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
 
 <div class="lg:col-span-5 flex flex-col gap-space-lg">
-<div class="bg-surface-container-lowest rounded-xl shadow-xs p-space-xl flex flex-col gap-space-lg">
+<div class="ref-profile-card bg-surface-container-lowest rounded-xl shadow-xs p-space-xl flex flex-col gap-space-lg">
 
 <div class="account-banner flex items-center gap-space-md pb-space-md bg-surface-container-low/50 p-space-md rounded-xl">
 <div class="relative">
@@ -148,7 +148,7 @@
 
 <div class="lg:col-span-7 flex flex-col gap-space-lg">
 
-<div class="bg-surface-container-lowest rounded-xl shadow-xs p-space-xl flex flex-col gap-space-lg">
+<div class="ref-profile-card bg-surface-container-lowest rounded-xl shadow-xs p-space-xl flex flex-col gap-space-lg">
 <div class="flex items-center justify-between">
 <div class="flex items-center gap-space-sm">
 <div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
@@ -214,7 +214,7 @@
 </form>
 </div>
 
-<div class="bg-surface-container-lowest rounded-xl shadow-xs p-space-xl flex flex-col gap-space-lg">
+<div class="ref-profile-card bg-surface-container-lowest rounded-xl shadow-xs p-space-xl flex flex-col gap-space-lg">
 
 <div class="flex flex-col gap-space-md pb-space-lg bg-surface-container-low/30 -mx-space-xl -mt-space-xl p-space-xl rounded-t-xl">
 <div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
@@ -233,7 +233,7 @@
 </div>
 </div>
 
-<div class="bg-surface-container-lowest p-space-md rounded-lg flex items-start gap-space-sm shadow-xs">
+<div class="ref-profile-card bg-surface-container-lowest p-space-md rounded-lg flex items-start gap-space-sm shadow-xs">
 <span class="material-symbols-outlined text-[20px] text-secondary mt-0.5">policy</span>
 <div class="flex flex-col gap-0.5">
 <span class="font-title-md text-title-md text-on-surface">Kebijakan Keamanan {{ $schoolName ?? 'SMP Telkom Purwokerto' }}</span>

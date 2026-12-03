@@ -1,19 +1,19 @@
 <x-layouts.bk title="Log Akses" page="access-log" mode="dashboard" :report-count="$unreadCount ?? 0">
 <main x-data="bkTable('access-log')" class="relative w-full min-h-screen bg-background">
 <div class="flex flex-col w-full">
-<div class="p-8 w-full source-space-y-6">
+<div class="staff-workspace p-8 w-full source-space-y-6">
 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
 <div>
 
-<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-bold">Log Akses &amp; Audit Keamanan</h1>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-bold">Log Akses &amp; Audit Keamanan <span class="staff-heading-tag hidden">Append-Only</span></h1>
 <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Catatan audit bersifat append-only (hanya tambah, tidak dapat diubah atau dihapus).</p>
 </div>
 </div>
 
 <div class="staff-metrics metric-compact grid gap-4 sm:grid-cols-3">
-    <x-bk.stat-card icon="receipt_long" label="Total Entri Tercatat" :value="$totalLogs">Append-Only Permanen</x-bk.stat-card>
-    <x-bk.stat-card icon="visibility" label="Akses &amp; Aksi Kasus" :value="$sensitiveViewsCount">Tindakan Staf Terverifikasi</x-bk.stat-card>
-    <x-bk.stat-card icon="shield_person" label="Otorisasi / Login Gagal" :value="$failedAuthCount">
+    <x-bk.stat-card icon="receipt_long" label="Total Entri Tercatat" mobile-label="Entri" :value="$totalLogs">Append-Only Permanen</x-bk.stat-card>
+    <x-bk.stat-card icon="visibility" label="Akses &amp; Aksi Kasus" mobile-label="Aksi" :value="$sensitiveViewsCount">Tindakan Staf Terverifikasi</x-bk.stat-card>
+    <x-bk.stat-card icon="shield_person" label="Otorisasi / Login Gagal" mobile-label="Gagal" :value="$failedAuthCount">
         {{ $failedAuthCount === 0 ? 'Tidak Ada Anomali' : 'Terdeteksi Percobaan Gagal' }}
     </x-bk.stat-card>
 </div>
@@ -89,6 +89,18 @@
 <span class="font-mono">{{ $log->ip_address ?: '-' }}</span>
 <span class="truncate max-w-[220px]" title="{{ $log->user_agent }}">{{ $log->user_agent ?: '-' }}</span>
 </div>
+</td>
+
+<td class="mobile-reference ref-cell hidden">
+@include('components.bk.mobile-access-card', [
+    'time' => $log->created_at?->timezone('Asia/Jakarta')->translatedFormat('d M Y • H:i:s'),
+    'action' => $log->action_label,
+    'user' => $log->user_name.' • '.$log->role_label,
+    'ticket' => $log->report ? '#'.$log->report->case_label : '—',
+    'url' => $log->report ? route('bk.reports.show',$log->report->id) : null,
+    'device' => $log->ip_address.' • '.$log->user_agent,
+    'detail' => $log->details,
+])
 </td>
 </tr>
 @endforeach
