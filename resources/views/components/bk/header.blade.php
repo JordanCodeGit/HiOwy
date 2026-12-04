@@ -82,6 +82,7 @@
 </div>
 <div class="flex items-center gap-2 sm:gap-4">
 @if ($slot->isNotEmpty())<div class="hidden lg:block">{{ $slot }}</div>@endif
+<x-theme-toggle />
 
 @if($portal === 'bk')
 <div class="relative" id="notificationWrapper">

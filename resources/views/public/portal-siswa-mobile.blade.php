@@ -13,6 +13,7 @@
         </div>
         <div class="m-util-icons">
             <a class="m-util-btn" aria-label="Halaman Pelajari" href="{{ route('public.learn.default') }}"><span class="material-symbols-outlined">menu_book</span></a>
+            <x-theme-toggle />
             <button class="m-util-btn" type="button" aria-label="Privasi dan jam baca BK" @click="privacyModalOpen = true"><span class="material-symbols-outlined">shield_lock</span></button>
         </div>
     </nav>

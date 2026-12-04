@@ -1,23 +1,23 @@
 /* Loaded for the staff portal below the desktop layout breakpoint. */
 body.bk-shell {
-    --canvas: #F7F5F5;
-    --white: #FFFFFF;
-    --soft: #FAF8F8;
-    --border: #E8E2E3;
-    --ink: #1A1D21;
-    --navy: #1A1D21;
-    --body: #454952;
-    --muted: #686D76;
-    --subtle: #989CA5;
-    --blue: #C81623;
-    --blue-dark: #99101C;
-    --blue-soft: #FDF2F2;
-    --blue-border: #F8C7CC;
-    --rose: #EA4318;
-    --rose-dark: #B91C1C;
-    --rose-soft: #FFF3EE;
-    --rose-border: #FDBA9A;
-    --amber: #E58616;
+    --canvas: var(--ui-canvas);
+    --white: var(--ui-surface);
+    --soft: var(--ui-soft);
+    --border: var(--ui-border);
+    --ink: var(--ui-ink);
+    --navy: var(--ui-cta);
+    --body: var(--ui-body);
+    --muted: var(--ui-muted);
+    --subtle: var(--ui-subtle);
+    --blue: var(--ui-ruby);
+    --blue-dark: var(--ui-ruby-dark);
+    --blue-soft: var(--ui-ruby-soft);
+    --blue-border: var(--ui-ruby-border);
+    --rose: var(--ui-coral);
+    --rose-dark: var(--ui-coral-text);
+    --rose-soft: var(--ui-coral-soft);
+    --rose-border: var(--ui-coral-border);
+    --amber: var(--ui-amber);
     background: var(--canvas);
     color: var(--ink);
 
@@ -94,17 +94,17 @@ body.bk-shell {
     & .staff-year-picker { position: relative; max-width: 100%; }
     & .staff-year-picker summary {
         display: flex; align-items: center; gap: 7px; min-height: 34px; padding: 6px 10px;
-        border: 1px solid var(--border); border-radius: 12px; background: white; color: var(--ink);
+        border: 1px solid var(--border); border-radius: 12px; background: var(--ui-surface); color: var(--ink);
         font-size: 11.5px; font-weight: 700; cursor: pointer; list-style: none;
     }
     & .staff-year-picker summary::-webkit-details-marker { display: none; }
     & .staff-year-picker summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-    & .staff-year-picker .material-symbols-outlined { font-size: 16px; color: var(--blue); }
+    & .staff-year-picker .material-symbols-outlined { font-size: 16px; color: var(--ui-ruby-text); }
     & .staff-year-picker .year-chevron { margin-inline-start: auto; color: var(--muted); }
     & .staff-year-picker[open] .year-chevron { transform: rotate(180deg); }
     & .staff-year-picker form {
         display: grid; gap: 2px; margin: 6px 0 0; padding: 5px; max-height: min(250px, 45dvh);
-        overflow-y: auto; overscroll-behavior: contain; background: white; border: 1px solid var(--border);
+        overflow-y: auto; overscroll-behavior: contain; background: var(--ui-surface); border: 1px solid var(--border);
         border-radius: 12px; box-shadow: 0 8px 24px rgb(26 29 33 / 10%);
     }
     & .staff-web-context .staff-year-picker form { position: absolute; inset: 100% auto auto 0; z-index: 25; width: min(218px, calc(100vw - 32px)); }
@@ -124,7 +124,7 @@ body.bk-shell {
         border-radius: 16px;
     }
     & .staff-data-modes a { padding: 4px 10px; border-radius: 12px; font-size: 10.5px; font-weight: 700; color: var(--muted); }
-    & .staff-data-modes a[aria-current] { background: var(--navy); color: var(--white); }
+    & .staff-data-modes a[aria-current] { background: var(--navy); color: #fff; }
     & #bk-sidebar {
         width: 286px;
         max-width: 82%;
@@ -206,7 +206,7 @@ body.bk-shell #bk-content {
     & :is(.staff-list-tabs, [aria-label="Kelola sekolah"]) button:is([aria-selected=true], [aria-pressed=true]) { background: var(--navy); color: white; border-color: var(--navy); }
     & [aria-label="Kelola sekolah"] .material-symbols-outlined { display: none; }
     & :is(.staff-list-tabs, [aria-label="Kelola sekolah"]) button > span { font-size: inherit; }
-    & :is(.staff-list-tabs, [aria-label="Kelola sekolah"]) button > span.rounded-full { padding: 1px 6px; background: #F3EFEF; color: var(--body); font-size: 10px; border-radius: 7px; }
+    & :is(.staff-list-tabs, [aria-label="Kelola sekolah"]) button > span.rounded-full { padding: 1px 6px; background: var(--ui-track); color: var(--body); font-size: 10px; border-radius: 7px; }
     & :is(.staff-list-tabs, [aria-label="Kelola sekolah"]) button:is([aria-selected=true], [aria-pressed=true]) > span.rounded-full { background: var(--blue-soft); color: var(--blue-dark); }
     & .queue-mobile-tools > label { min-width: 0; }
     & .queue-mobile-tools .filter-trigger { white-space: nowrap; }
@@ -233,7 +233,7 @@ body.bk-shell #bk-content {
     & .account-grid .account-banner .truncate { white-space: normal; }
 }
 
-body.bk-shell[data-staff-page=archive] .metric-compact > :nth-child(2) strong { color: #047857; }
+body.bk-shell[data-staff-page=archive] .metric-compact > :nth-child(2) strong { color: var(--ui-emerald-text); }
 body.bk-shell[data-staff-page=archive] .metric-compact > :nth-child(3) strong { color: var(--muted); }
 body.bk-shell[data-staff-page=access-log] .metric-compact > :nth-child(2) strong { color: var(--blue-dark); }
 body.bk-shell[data-staff-portal=bk][data-staff-page=access-log] .metric-compact > :nth-child(3) strong { color: var(--rose-dark); }
@@ -339,7 +339,7 @@ body.bk-shell[data-staff-portal=walas] #bk-content {
     & nav.summary-metrics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 0; gap: 9px; overflow: visible; background: transparent; }
     & nav.summary-metrics .summary-metric {
         display: flex; align-items: flex-start; gap: 3px; padding: 12px; min-height: 0;
-        background: white; border: 1px solid var(--border); border-radius: 14px; color: var(--ink);
+        background: var(--ui-surface); border: 1px solid var(--border); border-radius: 14px; color: var(--ink);
     }
     & nav.summary-metrics .summary-metric:first-child { padding: 15px 16px; grid-column: 1 / -1; background: var(--kpi-gradient); color: white; border: 0; border-radius: 16px; }
     & nav.summary-metrics button > span:first-child { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; }
@@ -363,7 +363,7 @@ body.bk-shell[data-staff-page=summary] {
     & .summary-back-label { display: none; }
     & .summary-ticket { display: block; flex: 1; min-width: 0; }
     & .summary-ticket strong { display: block; font-size: 15.5px; font-weight: 800; line-height: 1.15; }
-    & .summary-ticket small { display: block; color: var(--blue); font-size: 10px; font-weight: 700; }
+    & .summary-ticket small { display: block; color: var(--ui-ruby-text); font-size: 10px; font-weight: 700; }
     & #bk-content .summary-topbar span[x-text] { font-size: 10px; }
     & #bk-content .summary-metadata { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
     & #bk-content .summary-metadata > div { padding: 9px 10px; background: var(--soft); border-radius: 10px; }
@@ -439,7 +439,7 @@ body.bk-shell #bk-content {
     & .staff-selection-bar.is-visible {
         inset: auto 0 max(12px,env(safe-area-inset-bottom)) 0; width: max-content; max-width: calc(100% - 24px);
         margin: auto; padding: 7px 9px; gap: 8px; border: 1px solid var(--border); border-radius: 14px;
-        background: white; box-shadow: 0 6px 22px #1a1d2124;
+        background: var(--ui-surface); box-shadow: 0 6px 22px #1a1d2124;
     }
     & .staff-selection-bar :is(span,button) { font-size: 12px; white-space: nowrap; }
     & .staff-selection-bar button { padding: 7px 9px; min-height: 32px; }
@@ -471,9 +471,9 @@ body.bk-shell #bk-content {
     & .portal-switch { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; cursor: pointer; }
     & .portal-switch input[type=checkbox] {
         appearance: none; width: 28px; height: 16px; margin: 0; padding: 2px; border: 0;
-        border-radius: 20px; background: #989ca5; cursor: pointer;
+        border-radius: 20px; background: var(--ui-subtle); cursor: pointer;
     }
-    & .portal-switch input::before { content: ''; display: block; height: 12px; width: 12px; border-radius: 50%; background: white; }
+    & .portal-switch input::before { content: ''; display: block; height: 12px; width: 12px; border-radius: 50%; background: #fff; }
     & .portal-switch input:checked { background: var(--blue); }
     & .portal-switch input:checked::before { transform: translateX(12px); }
     & #announcement-form .editor-visibility { flex-wrap: wrap; padding: 9px; gap: 6px; }

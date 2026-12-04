@@ -1,0 +1,187 @@
+/* Paired colors from the SMP Telkom design system. */
+.theme-toggle .material-symbols-outlined { font-size: 18px; line-height: 1; }
+.theme-toggle .theme-sun, [data-theme="dark"] .theme-toggle .theme-moon { display: none; }
+[data-theme="dark"] .theme-toggle .theme-sun { display: inline; }
+.auth-brand:has(.theme-toggle) { width: 100%; }
+.auth-brand .theme-toggle { margin-inline-start: auto; }
+.auth-mobile-brand-row {
+    width: 100%; display: grid; align-items: center;
+    grid-template-columns: 1fr auto 1fr;
+}
+.auth-mobile-brand-row > :first-child { grid-column: 2; }
+.auth-mobile-brand-row .theme-toggle { justify-self: end; }
+
+:root {
+    --ui-canvas: #f7f5f5;
+    --ui-surface: #ffffff;
+    --ui-soft: #faf8f8;
+    --ui-track: #f3efef;
+    --ui-border: #e8e2e3;
+    --ui-border-strong: #d6cfd1;
+    --ui-ink: #1a1d21;
+    --ui-body: #454952;
+    --ui-muted: #686d76;
+    --ui-subtle: #989ca5;
+    --ui-charcoal: #2b2f36;
+    --ui-cta: #1a1d21;
+    --ui-cta-hover: #2b2f36;
+    --ui-ruby: #c81623;
+    --ui-ruby-text: #c81623;
+    --ui-ruby-highlight: #e31e2d;
+    --ui-ruby-dark: #99101c;
+    --ui-ruby-hover: #99101c;
+    --ui-ruby-deep: #7e0b15;
+    --ui-ruby-anchor: #56070e;
+    --ui-ruby-soft: #fdf2f2;
+    --ui-ruby-tint: #fce4e6;
+    --ui-ruby-border: #f8c7cc;
+    --ui-ruby-ring: #f29ca4;
+    --ui-coral: #ea4318;
+    --ui-coral-text: #b91c1c;
+    --ui-coral-soft: #fff3ee;
+    --ui-coral-border: #fdba9a;
+    --ui-amber: #e58616;
+    --ui-amber-text: #b45309;
+    --ui-amber-soft: #fff8eb;
+    --ui-amber-border: #fde0a6;
+    --ui-emerald: #059669;
+    --ui-emerald-text: #047857;
+    --ui-emerald-soft: #ecfdf5;
+    --ui-emerald-border: #a7f3d0;
+    --ui-hero-start: #d61a27;
+    --ui-hero-end: #8b0d18;
+    --ui-canvas-glass: #f7f5f5f5;
+    --ui-surface-glass: #fffffffa;
+}
+
+@media screen {
+    html[data-theme="dark"] {
+        color-scheme: dark;
+        --ui-canvas: #0e0f12;
+        --ui-surface: #16181d;
+        --ui-soft: #1e2128;
+        --ui-track: #252932;
+        --ui-border: #2a2e38;
+        --ui-border-strong: #393e4a;
+        --ui-ink: #f5f2f2;
+        --ui-body: #cfcbd0;
+        --ui-muted: #969ba6;
+        --ui-subtle: #6d727e;
+        --ui-charcoal: #e3dfe1;
+        --ui-cta: #262a34;
+        --ui-cta-hover: #3b404e;
+        --ui-ruby: #d91b2a;
+        --ui-ruby-text: #ff7a85;
+        --ui-ruby-highlight: #f03745;
+        --ui-ruby-dark: #ff7a85;
+        --ui-ruby-hover: #b21827;
+        --ui-ruby-deep: #7a0b15;
+        --ui-ruby-anchor: #4a070d;
+        --ui-ruby-soft: #2b1418;
+        --ui-ruby-tint: #3a181f;
+        --ui-ruby-border: #69202b;
+        --ui-ruby-ring: #9e2b3a;
+        --ui-coral: #f9572b;
+        --ui-coral-text: #ff9472;
+        --ui-coral-soft: #2d1812;
+        --ui-coral-border: #7c331c;
+        --ui-amber: #f59e0b;
+        --ui-amber-text: #fcd34d;
+        --ui-amber-soft: #2b200e;
+        --ui-amber-border: #734b12;
+        --ui-emerald: #10b981;
+        --ui-emerald-text: #6ee7b7;
+        --ui-emerald-soft: #0f2920;
+        --ui-emerald-border: #1b5e46;
+        --ui-hero-start: #d91b2a;
+        --ui-hero-end: #7a0b15;
+        --ui-canvas-glass: #0e0f12f5;
+        --ui-surface-glass: #16181dfa;
+
+        /* Material utility tokens used by the Blade templates. */
+        --color-black: #090a0c;
+        --color-background: #0e0f12;
+        --color-on-background: #f5f2f2;
+        --color-surface: #0e0f12;
+        --color-surface-bright: #1e2128;
+        --color-surface-container-lowest: #16181d;
+        --color-surface-container-low: #2b1418;
+        --color-surface-container: #3a181f;
+        --color-surface-container-high: #252932;
+        --color-surface-container-highest: #2a2e38;
+        --color-surface-variant: #1e2128;
+        --color-surface-dim: #0a0b0d;
+        --color-on-surface: #f5f2f2;
+        --color-on-surface-variant: #cfcbd0;
+        --color-outline: #969ba6;
+        --color-outline-variant: #2a2e38;
+        --color-inverse-surface: #f5f2f2;
+        --color-inverse-on-surface: #14161a;
+        --color-primary: #f5f2f2;
+        --color-on-primary: #14161a;
+        --color-primary-container: #262a34;
+        --color-on-primary-container: #f5f2f2;
+        --color-secondary: #d91b2a;
+        --color-on-secondary: #ffffff;
+        --color-secondary-container: #f03745;
+        --color-on-secondary-container: #ff7a85;
+        --color-secondary-fixed: #69202b;
+        --color-secondary-fixed-dim: #4d1922;
+        --color-on-secondary-fixed: #ff7a85;
+        --color-on-secondary-fixed-variant: #ff7a85;
+        --color-error: #f9572b;
+        --color-on-error: #ffffff;
+        --color-error-container: #2d1812;
+        --color-on-error-container: #ff9472;
+        --color-warning: #f59e0b;
+        --color-warning-container: #2b200e;
+        --color-on-warning-container: #fcd34d;
+        --color-on-tertiary-container: #10b981;
+        --color-tertiary-container: var(--ui-emerald-soft);
+        --color-tertiary-fixed: #0f2920;
+    }
+}
+
+/* Some light utilities share a color for both text and backgrounds. Keep their
+   dark equivalents distinct, particularly on buttons and modal backdrops. */
+@layer utilities {
+    @media screen {
+        html[data-theme="dark"] {
+            & .bg-white, & .focus\:bg-white:focus { background-color: var(--ui-surface); }
+            & .bg-white\/95 { background-color: color-mix(in srgb, var(--ui-surface) 95%, transparent); }
+            & .bg-slate-900, & .bg-primary { background-color: var(--ui-cta); }
+            & :is(.bg-primary, .bg-primary-container) { --color-on-primary: var(--ui-ink); }
+            & :is(.hover\:bg-primary, .hover\:bg-primary-container, .hover\:bg-inverse-surface, .hover\:bg-slate-800, .bg-primary.hover\:bg-surface-tint):hover {
+                background-color: var(--ui-cta-hover); color: var(--ui-ink);
+            }
+            & .bg-slate-900\/40 { background-color: rgb(0 0 0 / 40%); }
+            & .bg-slate-900\/50 { background-color: rgb(0 0 0 / 50%); }
+            & .bg-slate-900\/60 { background-color: rgb(0 0 0 / 60%); }
+            & :is(.text-blue-600, .text-blue-900, .text-blue-950, .text-secondary, .text-\[\#c81623\]) { color: var(--ui-ruby-text); }
+            & .text-primary-container { color: var(--ui-ink); }
+            & .text-blue-200, & .text-blue-200\/70 { color: #f8c7cc; }
+            & .border-\[\#E8E2E3\] { border-color: var(--ui-border); }
+            & .hover\:bg-blue-700:hover { background-color: var(--ui-ruby-hover); }
+            & .hover\:bg-rose-700:hover { background-color: #b91c1c; }
+            & .hover\:bg-emerald-700:hover { background-color: #047857; }
+        }
+    }
+}
+
+@media screen {
+    html[data-theme="dark"] {
+        background: var(--ui-canvas);
+        & :is(.bk-shell, .auth-screen, .student-portal, .student-learning-page) { color: var(--ui-ink); }
+        & .auth-screen { background: var(--ui-canvas); }
+        & .auth-frame, & .staff-sheet { box-shadow: 0 22px 54px rgb(0 0 0 / 55%); }
+        & .auth-hero { --color-on-primary: white; }
+        & .staff-primary { --color-primary: var(--ui-cta); }
+        & :is(.bk-tab-active, .staff-mode-switch a[aria-current], .staff-data-modes a[aria-current],
+              .staff-list-tabs button[aria-pressed=true], [aria-label="Kelola sekolah"] button[aria-selected=true]) {
+            background-color: var(--ui-ink); color: #14161a;
+        }
+        & .theme-toggle[aria-pressed=true] { color: var(--ui-ruby-text); border-color: var(--ui-ruby-border); background: var(--ui-ruby-soft); }
+        & :is(.auth-brand, .staff-brand, .m-hdr-left) > img { background: #f8f6f6; border-radius: 25%; }
+        & :is(.qr-svg-box, #walas-qr-svg, .auth-panel div:has(> img[alt="QR Code Authenticator"])) { background-color: white; }
+    }
+}

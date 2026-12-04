@@ -3,6 +3,7 @@
 <html lang="id">
 <head>
     <meta charset="utf-8">
+    <x-theme-preference />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title }} — HiOwy</title>
@@ -46,12 +47,15 @@
                 <div class="mobile-reference ref-auth-only hidden"><div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;padding:4px 0 4px 0;">
     <img src="{{ asset('maskot_owy/red/maskot_'.$pose.'.png') }}" alt="Maskot Owy"
          class="h-[clamp(132px,23svh,184px)] w-auto max-w-full object-contain">
+    <div class="auth-mobile-brand-row">
     <div style="display:inline-flex;align-items:center;gap:5px;padding:4px 11px;background:var(--soft);border:1px solid var(--border);border-radius:10px;">
       <strong style="font-size:12.5px;font-weight:800;color:var(--ink);">HiOwy!</strong>
       <strong style="font-size:12px;font-weight:800;color:var(--blue);">Portal BK</strong>
     </div>
+    <x-theme-toggle />
+    </div>
 </div></div>
-                <div class="auth-brand"><x-brand-logo />HiOwy!</div>
+                <div class="auth-brand"><x-brand-logo />HiOwy!<x-theme-toggle /></div>
                 {{ $slot }}
             </section>
         </main>
