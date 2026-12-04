@@ -663,7 +663,7 @@ export class QRCode {
                 }
             }
         }
-        return `<svg viewBox="0 0 ${boxSize} ${boxSize}" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg" class="block max-w-full h-auto"><rect width="${boxSize}" height="${boxSize}" fill="#ffffff"/><path d="${path.trim()}" fill="#0f172a" shape-rendering="crispEdges"/></svg>`;
+        return `<svg viewBox="0 0 ${boxSize} ${boxSize}" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg" class="block max-w-full h-auto"><rect width="${boxSize}" height="${boxSize}" fill="#ffffff"/><path d="${path.trim()}" fill="#1a1d21" shape-rendering="crispEdges"/></svg>`;
     }
 }
 

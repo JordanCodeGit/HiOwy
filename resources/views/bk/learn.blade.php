@@ -71,7 +71,7 @@
 
 <!-- Stats Row: Total Pembaca Siswa & Artikel Terbit -->
 <div class="mobile-reference ref-only hidden"><div class="grid-2">
-        <div class="kpi-box" style="background:linear-gradient(135deg,#2563EB,#4338CA);color:#FFF;border:0;"><span class="kpi-lbl" style="color:#DBEAFE;">TOTAL PEMBACA</span><strong class="kpi-val">{{ number_format($totalViews) }}</strong><span class="kpi-sub" style="color:#E0E7FF;">Tayangan Aktif</span></div>
+        <div class="kpi-box" style="background:var(--kpi-gradient);color:#FFF;border:0;"><span class="kpi-lbl" style="color:#FCE4E6;">TOTAL PEMBACA</span><strong class="kpi-val">{{ number_format($totalViews) }}</strong><span class="kpi-sub" style="color:#FCE4E6;">Tayangan Aktif</span></div>
         <div class="kpi-box"><span class="kpi-lbl">ARTIKEL TERBIT</span><strong class="kpi-val">{{ $publishedCount }}</strong><span class="kpi-sub" style="color:var(--emerald);">{{ $publishedCount }} Aktif • {{ $totalCount - $publishedCount }} Draf</span></div>
       </div>
       </div>

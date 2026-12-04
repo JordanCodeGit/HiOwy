@@ -56,7 +56,7 @@
         </div>
         @if($isBk)
         <div @unless($report->is_anonymous) x-show="anonymousPreview" x-cloak @endunless class="soft-item" style="flex-direction:row;align-items:flex-start;gap:10px;">
-          <div style="width:36px;height:36px;border-radius:10px;background:#E2E8F0;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;">&#128584;</div>
+          <div style="width:36px;height:36px;border-radius:10px;background:#E8E2E3;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;">&#128584;</div>
           <div><strong style="font-size:12.5px;">Pelapor Memilih Anonim</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45;">Identitas dirahasiakan oleh sistem. Gunakan Komunikasi Asinkron Aman di bawah ini.</div></div>
         </div>
         @unless($report->is_anonymous)

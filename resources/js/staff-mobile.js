@@ -356,7 +356,7 @@ function formAndNetworkStates(main) {
         if (!link || link.target === '_blank' || link.hasAttribute('download') || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
         const target = new URL(link.href, location.href);
         if (target.pathname === location.pathname && target.hash) return;
-        if (target.origin === location.origin) document.body.classList.add('staff-navigating');
+        if (compact.matches && target.origin === location.origin) document.body.classList.add('staff-navigating');
         if (['report', 'summary'].includes(document.body.dataset.staffPage) && document.referrer && new URL(document.referrer).href === target.href && history.length > 1) {
             event.preventDefault(); event.stopImmediatePropagation(); history.back();
         }

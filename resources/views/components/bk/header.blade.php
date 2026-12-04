@@ -144,9 +144,9 @@
 </div>
 <span class="material-symbols-outlined text-[18px] text-slate-400 transition-transform group-hover:text-slate-600">expand_more</span>
 </button>
-<div @click.outside="profileOpen = false" x-cloak x-show="profileOpen" x-transition.opacity id="profileDropdown" class="absolute right-0 z-50 mt-2.5 flex w-[350px] flex-col gap-3 rounded-[18px] border border-[#E5ECF6] bg-white p-[18px] shadow-[0_20px_44px_rgba(15,23,42,0.18)]">
+<div @click.outside="profileOpen = false" x-cloak x-show="profileOpen" x-transition.opacity id="profileDropdown" class="absolute right-0 z-50 mt-2.5 flex w-[350px] flex-col gap-3 rounded-[18px] border border-[#E8E2E3] bg-white p-[18px] shadow-[0_20px_44px_rgba(26,29,33,0.18)]">
 <h2 class="text-xs font-extrabold uppercase tracking-wide text-slate-500">Profil</h2>
-<a href="{{ route($portal.'.profile') }}" class="flex items-center gap-2.5 rounded-xl border border-[#E5ECF6] bg-slate-50 px-3 py-2.5 hover:bg-blue-50">
+<a href="{{ route($portal.'.profile') }}" class="flex items-center gap-2.5 rounded-xl border border-[#E8E2E3] bg-slate-50 px-3 py-2.5 hover:bg-blue-50">
 <span class="material-symbols-outlined grid size-[34px] shrink-0 place-items-center rounded-[10px] bg-blue-50 text-[18px] text-blue-600">person</span>
 <span class="flex flex-1 flex-col"><strong class="text-[13px] text-slate-900">Pengaturan Profil</strong><span class="text-[11px] text-slate-500">Data diri &amp; info sekolah</span></span>
 <span class="material-symbols-outlined text-[18px] text-slate-500">chevron_right</span>

@@ -1,10 +1,7 @@
 <div class="student-mobile-shell">
     <header class="m-header">
         <div class="m-hdr-left">
-            <button type="button" class="m-back-btn" x-show="activeTab === 'track' || (!submitted && currentStep > 1)"
-                @click="activeTab === 'track' ? switchTab('form') : prevStep()" aria-label="Kembali">
-                <span class="material-symbols-outlined">arrow_back</span>
-            </button>
+            <x-brand-logo class="size-7" />
             <strong class="m-brand">HiOwy!</strong>
         </div>
         <button class="m-exit-btn" type="button" @click="quickExit()"><span class="material-symbols-outlined">logout</span> Keluar cepat</button>

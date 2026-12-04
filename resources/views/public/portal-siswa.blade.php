@@ -13,6 +13,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400..600,0..1,-50..200" />
+    <style media="screen and (max-width: 1023px) and (prefers-reduced-motion: no-preference)">
+        @view-transition { navigation: auto; }
+        ::view-transition-group(root) { animation-duration: 150ms; }
+    </style>
     <style>
         @keyframes owyFloat {
             0%, 100% { transform: translateY(0px); }
@@ -25,6 +29,7 @@
 </head>
 <body class="student-portal bg-surface text-on-surface min-h-screen flex flex-col justify-between antialiased" x-data="publicReporter()">
 
+    @include('public.report-intro')
     @include('public.portal-siswa-mobile')
 
     <!-- Top Navigation Header -->
@@ -35,7 +40,7 @@
                     @if(!empty($schoolConfig['school_logo_url']))
                         <img src="{{ $schoolConfig['school_logo_url'] }}" alt="{{ $schoolName }}" class="w-full h-full object-contain p-1">
                     @else
-                        <span class="material-symbols-outlined text-[24px]">school</span>
+                        <x-brand-logo />
                     @endif
                 </div>
                 <div class="min-w-0">
@@ -76,13 +81,13 @@
         <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
             <div class="bg-primary-container text-on-primary px-6 py-5 flex items-center gap-4">
                 <div class="w-16 h-16 shrink-0 flex items-center justify-center">
-                    <x-auth.mascot pose="1" class="w-full h-full object-contain drop-shadow-lg" />
+                    <x-auth.mascot pose="1" :srcset="asset('maskot_owy/red/maskot_1-512.webp')" class="w-full h-full object-contain drop-shadow-lg" />
                 </div>
                 <div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-tertiary-fixed">Hai! Aku Owy</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-blue-200">Hai! Aku Owy</span>
                         @if(!empty($trainingMode))
-                        <span class="px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[10px] font-bold">MODE LATIHAN</span>
+                        <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">MODE LATIHAN</span>
                         @endif
                     </div>
                     <h2 id="owy-privacy-title" class="text-base sm:text-lg font-bold leading-snug mt-0.5">Pemberitahuan Privasi Sebelum Melapor</h2>
@@ -175,12 +180,12 @@
         <!-- ========================================================================= -->
         <!-- TAB 1: FORMULIR PENGADUAN SISWA (1 PERTANYAAN PER HALAMAN + MASKOT OWY)   -->
         <!-- ========================================================================= -->
-        <div x-show="activeTab === 'form'" x-transition.opacity>
+        <div x-cloak x-show="activeTab === 'form'" x-transition:enter.opacity.duration.150ms>
 
             <!-- Layar Sukses Setelah Pengiriman (Wajib Salin Kode Terlebih Dahulu) -->
             <div x-cloak x-show="submitted" class="bg-surface-container-lowest rounded-3xl border border-surface-container p-6 sm:p-8 text-center flex flex-col items-center gap-4 shadow-sm animate-in fade-in zoom-in-95 duration-200">
                 <div class="w-24 h-24 rounded-3xl bg-emerald-50 border border-emerald-200 flex items-center justify-center p-2 shadow-xs">
-                    <img src="{{ asset('maskot_owy/maskot_5.png') }}" alt="Owy merayakan aduan berhasil terkirim" class="w-full h-full object-contain owy-float">
+                    <img src="{{ asset('maskot_owy/red/maskot_5-512.webp') }}" loading="lazy" alt="Owy merayakan aduan berhasil terkirim" class="w-full h-full object-contain owy-float">
                 </div>
                 <div class="flex flex-col gap-1">
                     @if(!empty($trainingMode))
@@ -329,7 +334,7 @@
                     </div>
 
                     <div class="student-companion">
-                        <img :src="currentOwy.image" :alt="currentOwy.alt" class="owy-float">
+                        <img :src="currentOwy.image" :alt="currentOwy.alt" class="owy-float" decoding="async">
                         <span x-text="currentOwy.badge"></span>
                         <p x-text="currentOwy.speech"></p>
                     </div>
@@ -350,7 +355,7 @@
                     </div>
 
                     <!-- LANGKAH 1: MELAPOR SEBAGAI -->
-                    <div x-show="currentStep === 1" x-transition.opacity class="flex flex-col gap-4">
+                    <div x-cloak x-show="currentStep === 1" x-transition:enter.opacity.duration.150ms class="flex flex-col gap-4">
                         <div>
                             <h2 class="text-lg sm:text-xl font-bold text-on-surface">Kamu melapor sebagai siapa?</h2>
                             <p class="text-xs text-on-surface-variant mt-1">Pilih peran yang paling sesuai dengan kondisimu saat ini.</p>
@@ -381,7 +386,7 @@
                     </div>
 
                     <!-- LANGKAH 2: JENIS KEJADIAN -->
-                    <div x-cloak x-show="currentStep === 2" x-transition.opacity class="flex flex-col gap-4">
+                    <div x-cloak x-show="currentStep === 2" x-transition:enter.opacity.duration.150ms class="flex flex-col gap-4">
                         <div>
                             <h2 class="text-lg sm:text-xl font-bold text-on-surface">Jenis kejadian apa yang kamu alami atau saksikan?</h2>
                             <p class="text-xs text-on-surface-variant mt-1">Pilih satu kategori yang paling mendekati ceritamu. <span class="text-red-500">*</span></p>
@@ -399,7 +404,7 @@
                     </div>
 
                     <!-- LANGKAH 3: TITIK LOKASI KEJADIAN -->
-                    <div x-cloak x-show="currentStep === 3" x-transition.opacity class="flex flex-col gap-4">
+                    <div x-cloak x-show="currentStep === 3" x-transition:enter.opacity.duration.150ms class="flex flex-col gap-4">
                         <div>
                             <h2 class="text-lg sm:text-xl font-bold text-on-surface">Di mana kejadian itu berlangsung?</h2>
                             <p class="text-xs text-on-surface-variant mt-1">Pilih lokasi kejadian atau pilih Lainnya untuk menuliskan sendiri. <span class="text-red-500">*</span></p>
@@ -433,7 +438,7 @@
                     </div>
 
                     <!-- LANGKAH 4: KEBUTUHAN RESPONS BANTUAN -->
-                    <div x-cloak x-show="currentStep === 4" x-transition.opacity class="flex flex-col gap-4">
+                    <div x-cloak x-show="currentStep === 4" x-transition:enter.opacity.duration.150ms class="flex flex-col gap-4">
                         <div>
                             <h2 class="text-lg sm:text-xl font-bold text-on-surface">Kebutuhan Respons Bantuan</h2>
                             <p class="text-xs text-on-surface-variant mt-1">Pilih kondisi yang paling menggambarkan kebutuhanmu agar Guru BK bisa memprioritaskan bantuan.</p>
@@ -490,7 +495,7 @@
                     </div>
 
                     <!-- LANGKAH 5: TANGGAL & WAKTU KEJADIAN -->
-                    <div x-cloak x-show="currentStep === 5" x-transition.opacity class="flex flex-col gap-4">
+                    <div x-cloak x-show="currentStep === 5" x-transition:enter.opacity.duration.150ms class="flex flex-col gap-4">
                         <div>
                             <h2 class="text-lg sm:text-xl font-bold text-on-surface">Kapan kejadian tersebut berlangsung?</h2>
                             <p class="text-xs text-on-surface-variant mt-1">Pilih tanggal (atau centang tidak ingat) beserta perkiraan bagian waktunya.</p>
@@ -542,7 +547,7 @@
                     </div>
 
                     <!-- LANGKAH 6: PIHAK TERLIBAT / SAKSI (OPSIONAL) -->
-                    <div x-cloak x-show="currentStep === 6" x-transition.opacity class="flex flex-col gap-4">
+                    <div x-cloak x-show="currentStep === 6" x-transition:enter.opacity.duration.150ms class="flex flex-col gap-4">
                         <div>
                                 <h2 id="involvedParties-heading" class="text-lg sm:text-xl font-bold text-on-surface">Siapa pihak yang terlibat atau saksi?</h2>
                             <p class="text-xs text-on-surface-variant mt-1">Kamu boleh menuliskan ciri, peran, atau langsung tekan <strong>Lanjut</strong> bila ragu atau ingin mengosongkan.</p>
@@ -554,7 +559,7 @@
                     </div>
 
                     <!-- LANGKAH 7: CERITAKAN APA YANG TERJADI -->
-                    <div x-cloak x-show="currentStep === 7" x-transition.opacity class="flex flex-col gap-3.5">
+                    <div x-cloak x-show="currentStep === 7" x-transition:enter.opacity.duration.150ms class="flex flex-col gap-3.5">
                             <div>
                                 <h2 id="story-heading" class="text-lg sm:text-xl font-bold text-on-surface">Ceritakan apa yang terjadi <span class="text-red-500">*</span></h2>
                                 <p class="text-xs text-on-surface-variant mt-1">Tulis dengan tenang sesuai bahasamu sendiri. Owy &amp; Guru BK siap mendengarkan.</p>
@@ -569,20 +574,20 @@
                     </div>
 
                     <!-- LANGKAH 8: ANONIM VS INGIN DIHUBUNGI + KONFIRMASI KIRIM -->
-                    <div x-cloak x-show="currentStep === 8" x-transition.opacity class="flex flex-col gap-4">
+                    <div x-cloak x-show="currentStep === 8" x-transition:enter.opacity.duration.150ms class="flex flex-col gap-4">
                         <div>
                             <h2 class="text-lg sm:text-xl font-bold text-on-surface">Pilihan Kerahasiaan &amp; Kirim Aduan</h2>
                             <p class="text-xs text-on-surface-variant mt-1">Tentukan apakah kamu ingin melapor secara anonim atau bersedia dihubungi langsung oleh Guru BK.</p>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="student-privacy-options grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <button type="button" @click="isAnonymous = true; errorMessage = ''"
                                 :class="isAnonymous ? 'bg-blue-50 border-blue-500 ring-2 ring-blue-200 text-blue-950' : 'bg-surface-container-low/60 border-surface-container hover:bg-surface-container-low text-slate-700'"
                                 class="p-4 rounded-2xl border text-left transition-all flex items-start gap-3 cursor-pointer">
                                 <span class="material-symbols-outlined text-[22px] shrink-0" :class="isAnonymous ? 'text-blue-600' : 'text-slate-400'">visibility_off</span>
                                 <div>
                                     <span class="text-sm font-bold block">Kirim Sebagai Anonim</span>
-                                    <span class="text-[11px] text-slate-500 block mt-0.5">Nama, kelas, dan kontak tidak disimpan. Kamu tetap bisa chat via kode tiket.</span>
+                                    <span class="option-description text-[11px] text-slate-500 block mt-0.5">Nama, kelas, dan kontak tidak disimpan. Kamu tetap bisa chat via kode tiket.</span>
                                 </div>
                             </button>
 
@@ -592,7 +597,7 @@
                                 <span class="material-symbols-outlined text-[22px] shrink-0" :class="!isAnonymous ? 'text-blue-600' : 'text-slate-400'">support_agent</span>
                                 <div>
                                     <span class="text-sm font-bold block">Ingin Dihubungi Guru BK</span>
-                                    <span class="text-[11px] text-slate-500 block mt-0.5">Identitasmu terenkripsi dan hanya bisa dilihat khusus oleh konselor BK.</span>
+                                    <span class="option-description text-[11px] text-slate-500 block mt-0.5">Identitasmu terenkripsi dan hanya bisa dilihat khusus oleh konselor BK.</span>
                                 </div>
                             </button>
                         </div>
@@ -709,9 +714,9 @@
         <!-- ========================================================================= -->
         <!-- TAB 2: LACAK ADUAN SAYA                                                   -->
         <!-- ========================================================================= -->
-        <div x-show="activeTab === 'track'" x-transition.opacity class="bg-surface-container-lowest rounded-3xl border border-surface-container p-6 sm:p-8 flex flex-col gap-6 shadow-sm">
+        <div x-cloak x-show="activeTab === 'track'" x-transition:enter.opacity.duration.150ms class="bg-surface-container-lowest rounded-3xl border border-surface-container p-6 sm:p-8 flex flex-col gap-6 shadow-sm">
             <header class="flex flex-col items-center gap-2 text-center">
-                <img src="{{ asset('maskot_owy/maskot_9.png') }}" alt="Owy membantu melacak aduan" class="owy-float h-32 w-32 object-contain sm:h-40 sm:w-40">
+                <img src="{{ asset('maskot_owy/red/maskot_9-512.webp') }}" loading="lazy" alt="Owy membantu melacak aduan" class="owy-float h-32 w-32 object-contain sm:h-40 sm:w-40">
                 <h2 class="text-xl font-extrabold tracking-tight text-on-surface sm:text-2xl">CEK STATUS ADUANMU</h2>
                 <p class="max-w-md text-sm leading-relaxed text-on-surface-variant">Masukkan kode laporan 10 karakter beserta password tiketmu untuk melihat status pengaduan. Contoh kode: <span class="whitespace-nowrap font-semibold">J4K8G7NFCK</span></p>
             </header>
@@ -876,52 +881,52 @@
 
         function publicReporter() {
             const draftStorageKey = 'hiowy_reporter_state_v1:' + window.location.pathname;
-            const mascotBase = @js(asset('maskot_owy'));
+            const mascotBase = @js(asset('maskot_owy/red'));
             const stepMetaMap = {
                 1: {
-                    image: mascotBase + '/maskot_1.png',
+                    image: mascotBase + '/maskot_1-512.webp',
                     alt: 'Owy melambai menyapa pelapor',
                     badge: 'Hai! Aku Owy',
                     speech: 'Senang kamu mau bercerita hari ini. Sebelum mulai, kamu melapor sebagai siapa?'
                 },
                 2: {
-                    image: mascotBase + '/maskot_2.png',
+                    image: mascotBase + '/maskot_2-512.webp',
                     alt: 'Owy mendengarkan dengan penuh perhatian',
                     badge: 'Owy Siap Membantu',
                     speech: 'Tenang ya, pelan-pelan saja. Jenis kejadian apa yang sedang kamu alami atau saksikan?'
                 },
                 3: {
-                    image: mascotBase + '/maskot_9.png',
+                    image: mascotBase + '/maskot_9-512.webp',
                     alt: 'Owy membawa kaca pembesar mencari lokasi',
                     badge: 'Catat Lokasi Kejadian',
                     speech: 'Owy bantu catat lokasinya supaya Guru BK lebih paham situasinya. Di mana kejadian itu terjadi?'
                 },
                 4: {
-                    image: mascotBase + '/maskot_4.png',
+                    image: mascotBase + '/maskot_4-512.webp',
                     alt: 'Owy peduli dan empatik',
                     badge: 'Keselamatanmu Utama',
                     speech: 'Kamu berhak merasa aman. Seberapa mendesak bantuan yang kamu butuhkan saat ini?'
                 },
                 5: {
-                    image: mascotBase + '/maskot_7.png',
+                    image: mascotBase + '/maskot_7-512.webp',
                     alt: 'Owy memegang catatan tanggal dan waktu',
                     badge: 'Waktu Kejadian',
                     speech: 'Kira-kira kapan kejadian itu terjadi? Kalau lupa tanggal pastinya, centang saja tidak ingat ya!'
                 },
                 6: {
-                    image: mascotBase + '/maskot_3.png',
+                    image: mascotBase + '/maskot_3-512.webp',
                     alt: 'Owy tersenyum lembut',
                     badge: 'Info Tambahan (Opsional)',
                     speech: 'Apakah ada pihak lain atau saksi yang terlibat? Kalau ragu, bagian ini boleh kamu lewati kok.'
                 },
                 7: {
-                    image: mascotBase + '/maskot_10.png',
+                    image: mascotBase + '/maskot_10-512.webp',
                     alt: 'Owy duduk tenang mendengarkan ceritamu',
                     badge: 'Ruang Cerita Aman',
                     speech: 'Aku duduk mendengarkan dengan tenang. Tuliskan apa yang kamu alami atau saksikan di sini ya.'
                 },
                 8: {
-                    image: mascotBase + '/maskot_6.png',
+                    image: mascotBase + '/maskot_6-512.webp',
                     alt: 'Owy memegang perisai perlindungan',
                     badge: 'Satu Langkah Terakhir',
                     speech: 'Pilih apakah kamu ingin melapor secara anonim atau ingin dihubungi langsung oleh Guru BK.'
@@ -1025,6 +1030,12 @@
                     if (this.activeTab === 'track' && this.hasTrackedTicket && this.searchCode.trim().length >= 10) {
                         this.searchTicket();
                     }
+                    const preloadNextPose = step => {
+                        const next = stepMetaMap[step + 1];
+                        if (next) new Image().src = next.image;
+                    };
+                    if (this.activeTab === 'form') preloadNextPose(this.currentStep);
+                    this.$watch('currentStep', preloadNextPose);
                 },
 
                 persistDraftState() {
@@ -1064,9 +1075,16 @@
                 },
 
                 switchTab(tab) {
+                    if (this.activeTab === tab) return;
                     this.activeTab = tab;
                     this.errorMessage = '';
                     this.persistDraftState();
+                    this.scrollToFormTop();
+                },
+
+                scrollToFormTop() {
+                    const instant = matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 500px), (prefers-reduced-motion: reduce)').matches;
+                    this.$nextTick(() => window.scrollTo({ top: 0, behavior: instant ? 'instant' : 'smooth' }));
                 },
 
                 dismissPrivacyModal() {
@@ -1165,7 +1183,7 @@
                         if (this.currentStep > this.maxReachedStep) {
                             this.maxReachedStep = this.currentStep;
                         }
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        this.scrollToFormTop();
                     }
                 },
 
@@ -1173,7 +1191,7 @@
                     this.errorMessage = '';
                     if (this.currentStep > 1) {
                         this.currentStep -= 1;
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        this.scrollToFormTop();
                     }
                 },
 
@@ -1182,6 +1200,7 @@
                     if (step > this.currentStep && !this.validateStep(this.currentStep)) return;
                     this.errorMessage = '';
                     this.currentStep = step;
+                    this.scrollToFormTop();
                 },
 
                 resolvedLocationDisplay() {
@@ -1268,7 +1287,7 @@
                             this.submitted = true;
                             this.wipeClientState();
                             this.persistDraftState();
-                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                            this.scrollToFormTop();
                         } else {
                             this.errorMessage = data.message || 'Terjadi kendala saat mengirimkan laporan. Silakan periksa formulir Anda.';
                         }
@@ -1370,7 +1389,7 @@
                     this.searchPassword = this.ticketPassword;
                     this.ticketPassword = '';
                     this.ticketPasswordConfirm = '';
-                    this.activeTab = 'track';
+                    this.switchTab('track');
                     this.submitted = false;
                     this.searchTicket();
                 },
@@ -1387,6 +1406,7 @@
                     this.errorMessage = '';
                     this.wipeClientState();
                     this.persistDraftState();
+                    this.scrollToFormTop();
                 },
 
                 async searchTicket() {

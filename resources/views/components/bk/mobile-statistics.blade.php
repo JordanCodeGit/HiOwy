@@ -7,7 +7,7 @@
 @endphp
 <div class="mobile-reference ref-only hidden">
 <div class="ws">
-<div class="grid-2"><div class="kpi-box" style="background:linear-gradient(135deg,#2563EB,#4338CA);color:#FFF;border:0;"><span class="kpi-lbl" style="color:#DBEAFE;">TOTAL LAPORAN</span><strong class="kpi-val">{{ $stats['total_display'] }}</strong><span class="kpi-sub" style="color:#E0E7FF;">Akumulasi</span></div>
+<div class="grid-2"><div class="kpi-box" style="background:var(--kpi-gradient);color:#FFF;border:0;"><span class="kpi-lbl" style="color:#FCE4E6;">TOTAL LAPORAN</span><strong class="kpi-val">{{ $stats['total_display'] }}</strong><span class="kpi-sub" style="color:#FCE4E6;">Akumulasi</span></div>
         <div class="kpi-box"><span class="kpi-lbl">PENYELESAIAN</span><strong class="kpi-val" style="color:var(--emerald-dark);">{{ $stats['rate'] }}%</strong><span class="kpi-sub">{{ $stats['completed_display'] }} Selesai</span></div>
         <div class="kpi-box"><span class="kpi-lbl">ANTREAN AKTIF</span><strong class="kpi-val" style="color:var(--rose-dark);">{{ $stats['active_display'] }}</strong><span class="kpi-sub">{{ $stats['unread_display'] }} Belum Dibaca</span></div>
         <div class="kpi-box"><span class="kpi-lbl">DOMINAN</span><strong class="kpi-val" style="color:var(--blue-dark);">{{ $dominantCategory['pct'] ?? 0 }}%</strong><span class="kpi-sub">{{ $dominantCategory['label'] ?? 'Belum ada data' }}</span></div>

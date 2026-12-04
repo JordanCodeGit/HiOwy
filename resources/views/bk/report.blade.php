@@ -175,7 +175,7 @@
     $rawPhone = preg_replace('/[^0-9]/', '', $report->reporter_contact);
     $waNumber = str_starts_with($rawPhone, '0') ? '62' . substr($rawPhone, 1) : $rawPhone;
 @endphp
-<a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-colors" href="https://wa.me/{{ $waNumber }}" target="_blank" rel="noopener noreferrer">
+<a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#16A34A] hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-colors" href="https://wa.me/{{ $waNumber }}" target="_blank" rel="noopener noreferrer">
 <span class="material-symbols-outlined text-[16px]">chat</span>Hubungi Siswa (WA)</a>
 @endif
 </div>
@@ -383,7 +383,7 @@ Laporan yang ditandai iseng akan dipindahkan dari antrean aktif ke arsip tanpa n
 <button @click="closeModal()" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer" id="cancelModalBtn" type="button">
 Batal
 </button>
-<button @click="confirmMarkIseng()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-amber-600 hover:bg-amber-700 text-white transition-colors shadow-xs cursor-pointer" id="confirmModalBtn" type="button">
+<button @click="confirmMarkIseng()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-amber-100 hover:bg-amber-200 text-amber-800 transition-colors shadow-xs cursor-pointer" id="confirmModalBtn" type="button">
 Ya, Tandai Iseng
 </button>
 </div>

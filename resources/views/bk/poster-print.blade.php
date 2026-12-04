@@ -20,8 +20,8 @@
         }
 
         body {
-            background-color: #f1f5f9;
-            color: #0f172a;
+            background-color: #f3efef;
+            color: #1a1d21;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -60,20 +60,20 @@
         }
 
         .btn-primary {
-            background: #006398;
+            background: #c81623;
             color: #ffffff;
         }
         .btn-primary:hover {
-            background: #004c75;
+            background: #99101c;
         }
 
         .btn-outline {
-            background: #f8fafc;
-            color: #334155;
-            border: 1px solid #cbd5e1;
+            background: #faf8f8;
+            color: #454952;
+            border: 1px solid #d6cfd1;
         }
         .btn-outline:hover {
-            background: #e2e8f0;
+            background: #e8e2e3;
         }
 
         /* A4 Portrait Page Container (210mm x 297mm) */
@@ -96,7 +96,7 @@
             left: 0;
             right: 0;
             height: 6mm;
-            background: linear-gradient(90deg, #006398 0%, #38bdf8 100%);
+            background: linear-gradient(90deg, #c81623 0%, #e31e2d 100%);
         }
 
         .header {
@@ -104,7 +104,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            border-bottom: 2px solid #e2e8f0;
+            border-bottom: 2px solid #e8e2e3;
             padding-bottom: 12px;
             margin-top: 2mm;
         }
@@ -119,8 +119,8 @@
         .school-icon {
             width: 48px;
             height: 48px;
-            background: #e0f2fe;
-            color: #006398;
+            background: #fce4e6;
+            color: #c81623;
             border-radius: 12px;
             display: flex;
             align-items: center;
@@ -133,21 +133,21 @@
         .school-title {
             font-size: 18px;
             font-weight: 800;
-            color: #0f172a;
+            color: #1a1d21;
             line-height: 1.2;
         }
 
         .school-subtitle {
             font-size: 11px;
             font-weight: 600;
-            color: #64748b;
+            color: #686d76;
             text-transform: uppercase;
             letter-spacing: 0.4px;
             margin-top: 2px;
         }
 
         .portal-badge {
-            background: #006398;
+            background: #c81623;
             color: #ffffff;
             padding: 6px 14px;
             border-radius: 999px;
@@ -174,8 +174,8 @@
             align-items: center;
             justify-content: space-between;
             gap: 16px;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
+            background: #faf8f8;
+            border: 1px solid #e8e2e3;
             border-radius: 16px;
             padding: 14px 18px;
         }
@@ -187,8 +187,8 @@
 
         .headline-badge {
             display: inline-block;
-            background: #fef3c7;
-            color: #92400e;
+            background: #fff8eb;
+            color: #b45309;
             font-size: 11px;
             font-weight: 700;
             padding: 4px 12px;
@@ -201,14 +201,14 @@
         .headline-title {
             font-size: 23px;
             font-weight: 800;
-            color: #0f172a;
+            color: #1a1d21;
             line-height: 1.2;
             margin-bottom: 6px;
         }
 
         .headline-desc {
             font-size: 12.5px;
-            color: #475569;
+            color: #454952;
             line-height: 1.45;
         }
 
@@ -225,8 +225,8 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
-            border: 2.5px dashed #38bdf8;
+            background: linear-gradient(180deg, #fdf2f2 0%, #faf8f8 100%);
+            border: 2.5px dashed #e31e2d;
             border-radius: 22px;
             padding: 22px 20px 18px 20px;
             text-align: center;
@@ -236,7 +236,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: #006398;
+            background: #c81623;
             color: #ffffff;
             font-size: 12px;
             font-weight: 700;
@@ -251,8 +251,8 @@
             background: #ffffff;
             padding: 16px;
             border-radius: 18px;
-            box-shadow: 0 8px 24px rgba(0, 99, 152, 0.12);
-            border: 2px solid #bae6fd;
+            box-shadow: 0 8px 24px rgba(200, 22, 35, 0.12);
+            border: 2px solid #f8c7cc;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -268,18 +268,18 @@
             margin-top: 12px;
             font-size: 13px;
             font-weight: 700;
-            color: #0f172a;
+            color: #1a1d21;
         }
 
         .url-link-text {
             margin-top: 4px;
             font-size: 12px;
-            color: #475569;
+            color: #454952;
             word-break: break-all;
         }
 
         .url-link-text strong {
-            color: #006398;
+            color: #c81623;
             font-weight: 700;
         }
 
@@ -294,7 +294,7 @@
             text-align: center;
             font-size: 12px;
             font-weight: 800;
-            color: #006398;
+            color: #c81623;
             text-transform: uppercase;
             letter-spacing: 0.8px;
         }
@@ -307,7 +307,7 @@
 
         .step-item {
             background: #ffffff;
-            border: 1.5px solid #e2e8f0;
+            border: 1.5px solid #e8e2e3;
             border-radius: 14px;
             padding: 14px 12px;
             text-align: center;
@@ -319,7 +319,7 @@
         .step-num {
             width: 32px;
             height: 32px;
-            background: #006398;
+            background: #c81623;
             color: #ffffff;
             border-radius: 50%;
             display: flex;
@@ -333,13 +333,13 @@
         .step-title {
             font-size: 13.5px;
             font-weight: 800;
-            color: #0f172a;
+            color: #1a1d21;
             margin-bottom: 4px;
         }
 
         .step-desc {
             font-size: 11px;
-            color: #64748b;
+            color: #686d76;
             line-height: 1.4;
         }
 
@@ -347,8 +347,8 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            background: #f0fdf4;
-            border: 1px solid #bbf7d0;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
             border-radius: 12px;
             padding: 10px 14px;
         }
@@ -361,18 +361,18 @@
 
         .guarantee-text {
             font-size: 11.5px;
-            color: #166534;
+            color: #047857;
             line-height: 1.4;
         }
 
         .footer {
-            border-top: 1px solid #e2e8f0;
+            border-top: 1px solid #e8e2e3;
             padding-top: 8px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             font-size: 10.5px;
-            color: #94a3b8;
+            color: #989ca5;
         }
 
         @media screen and (max-width: 1023px) {
@@ -433,7 +433,7 @@
                 <span class="material-symbols-outlined">arrow_back</span>
                 {{ $resolvedBackLabel }}
             </a>
-            <span style="font-size: 13px; color: #64748b;">Format A4 Portrait Siap Cetak (300 DPI)</span>
+            <span style="font-size: 13px; color: #686d76;">Format A4 Portrait Siap Cetak (300 DPI)</span>
         </div>
         <button onclick="window.print()" class="btn btn-primary">
             <span class="material-symbols-outlined">print</span>
@@ -473,7 +473,7 @@
                         Laporkan perundungan, intimidasi, pemalakan, atau curhat secara aman bersama Owy &amp; Guru BK. Jam baca layanan BK: <strong>{{ $schoolConfig['reading_hours'] ?? 'Senin–Jumat, 07.00–15.00 WIB' }}</strong>.
                     </p>
                 </div>
-                <img src="{{ asset('maskot_owy/maskot_6.png') }}" alt="Maskot Owy" class="mascot-img">
+                <img src="{{ asset('maskot_owy/red/maskot_6.png') }}" alt="Maskot Owy" class="mascot-img">
             </div>
 
             <!-- QR Code Besar di Tengah -->

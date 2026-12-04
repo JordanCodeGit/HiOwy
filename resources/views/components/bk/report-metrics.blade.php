@@ -10,9 +10,9 @@
             @if($loop->first)
             <div class="hero-kpi">
         <div>
-          <div style="font-size:10px;font-weight:800;color:#DBEAFE;">BELUM DIBACA</div>
+          <div style="font-size:10px;font-weight:800;color:#FCE4E6;">BELUM DIBACA</div>
           <div class="row-gap" style="margin:3px 0;"><strong style="font-size:27px;line-height:1;">{{ $count }}</strong><span class="pill" style="background:rgba(255,255,255,0.18);color:#FFF;">Laporan Baru</span></div>
-          <div style="font-size:10.5px;color:#E0E7FF;">Menunggu telaah awal konselor</div>
+          <div style="font-size:10.5px;color:#FCE4E6;">Menunggu telaah awal konselor</div>
         </div>
         <div style="width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;font-size:20px;">&#9993;</div>
       </div>

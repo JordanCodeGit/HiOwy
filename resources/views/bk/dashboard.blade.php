@@ -284,7 +284,7 @@
 <button @click="closeModal()" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors" id="cancelModalBtn" type="button">
             Batal
           </button>
-<button @click="submitBulkIseng()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-amber-600 hover:bg-amber-700 text-white transition-colors shadow-xs" id="confirmModalBtn" type="button">
+<button @click="submitBulkIseng()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-amber-100 hover:bg-amber-200 text-amber-800 transition-colors shadow-xs" id="confirmModalBtn" type="button">
             Ya, Tandai Iseng
           </button>
 </div>

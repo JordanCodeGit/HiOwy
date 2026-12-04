@@ -1,4 +1,4 @@
-<x-layouts.auth title="Pengaturan 2FA" headline="Yuk! Aktifkan Verifikasi 2 Langkah" pose="6" :two-factor="true">
+<x-layouts.auth title="Pengaturan 2FA" headline="Yuk! Verifikasi 2 Langkah" pose="6" :two-factor="true">
     <div x-data="{ itModal: false }" @keydown.escape.window="itModal = false">
         <form method="POST" action="{{ route('two-factor.setup.confirm') }}" id="setup-2fa-form" class="max-w-2xl mx-auto w-full source-space-y-8" x-data="otpEntry">
             @csrf
@@ -7,7 +7,7 @@
             <!-- Header Banner & Instructions -->
             <div class="source-space-y-2">
                 <div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">Tahap Konfigurasi</span><span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant bg-surface-container-high px-2.5 py-1 rounded-full"><span class="material-symbols-outlined text-sm">timer</span> Sesi: 1 Jam</span></div>
-                <h2 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">Aktifkan Verifikasi 2 Langkah</h2>
+                <h2 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">Verifikasi 2 Langkah</h2>
                 <p class="font-body-md text-body-md text-on-surface-variant">Ikuti langkah mudah ini untuk amankan akunmu.</p></div>
 
             {{-- Error Alert --}}
@@ -45,7 +45,7 @@
             <section class="bg-surface-container-lowest p-6 sm:p-7 rounded-2xl shadow-xs source-space-y-4">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-label-sm text-label-sm font-bold">2</span>
-                        <h3 class="font-title-lg text-title-lg text-on-surface font-bold"><span class="setup-desktop-label">Cek Kode Pertama</span><span class="setup-mobile-label hidden">Cek Kode 6 Digit Pertama</span></h3>
+                        <h3 class="font-title-lg text-title-lg text-on-surface font-bold"><span class="setup-desktop-label">Cek Kode</span><span class="setup-mobile-label hidden">Cek Kode 6 Digit Pertama</span></h3>
                     </div>
                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm transition-colors"
                           x-bind:class="{

@@ -5,6 +5,7 @@ import { setupStaffMobile } from './staff-mobile';
 
 window.QRCode = QRCode;
 
+const desktopViewport = window.matchMedia('(min-width: 1024px)');
 let navigationPending = false;
 
 function navigateTo(destination) {
@@ -14,8 +15,7 @@ function navigateTo(destination) {
         return;
     }
 
-    // Keep BK content visible until the next document is ready; its layout owns the entry animation.
-    if (document.body.classList.contains('bk-shell') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (desktopViewport.matches || document.body.classList.contains('bk-shell') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         navigationPending = true;
         window.location.assign(url.href);
         return;
@@ -27,7 +27,7 @@ function navigateTo(destination) {
 }
 
 document.addEventListener('click', (event) => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+    if (desktopViewport.matches || document.body.matches('.student-portal, .student-learning-page') || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
         return;
     }
 
@@ -46,6 +46,16 @@ document.addEventListener('click', (event) => {
 
     event.preventDefault();
     navigateTo(url.href);
+});
+
+// Mutually exclusive panels share a layout slot. Retire the old desktop panel as the new one enters.
+Alpine.bind('panelTransition', {
+    'x-transition:enter': 'transition-opacity ease-out duration-150',
+    'x-transition:enter-start': 'opacity-0',
+    'x-transition:enter-end': 'opacity-100',
+    'x-transition:leave': 'transition-opacity ease-in duration-75 lg:hidden!',
+    'x-transition:leave-start': 'opacity-100',
+    'x-transition:leave-end': 'opacity-0',
 });
 
 window.addEventListener('pageshow', () => {

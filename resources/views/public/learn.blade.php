@@ -12,6 +12,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <style media="screen and (max-width: 1023px) and (prefers-reduced-motion: no-preference)">
+        @view-transition { navigation: auto; }
+        ::view-transition-group(root) { animation-duration: 150ms; }
+    </style>
 </head>
 <body class="student-learning-page bg-background text-on-surface font-body-md min-h-screen">
     <header class="border-b border-slate-200/80 bg-white/95 backdrop-blur sticky top-0 z-30">
@@ -19,6 +23,8 @@
             <div class="flex items-center gap-3">
                 @if(!empty($schoolConfig['school_logo_url']))
                     <img src="{{ $schoolConfig['school_logo_url'] }}" alt="{{ $schoolName ?? 'Sekolah' }}" class="w-8 h-8 rounded-lg object-contain border border-slate-200">
+                @else
+                    <x-brand-logo class="size-8" />
                 @endif
                 <x-brand />
             </div>

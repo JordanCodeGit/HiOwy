@@ -14,7 +14,7 @@
     <style>
         @media print {
             .no-print { display: none !important; }
-            body { background: white !important; color: black !important; padding: 0 !important; }
+            body { background: white !important; color: #1a1d21 !important; padding: 0 !important; }
             .print-page { box-shadow: none !important; border: none !important; padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
         }
     </style>
