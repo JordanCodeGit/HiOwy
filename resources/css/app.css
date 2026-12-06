@@ -451,8 +451,12 @@ html.is-leaving .auth-page-content {
 
 @media screen and (min-width: 1024px) {
     .auth-page-content, .bk-content { animation: none; }
+}
 
+@media screen {
     select:where(:not([multiple], [size])) {
+        min-inline-size: 0;
+        text-overflow: ellipsis;
         max-inline-size: 100%;
         transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
     }
@@ -483,8 +487,8 @@ html.is-leaving .auth-page-content {
                 appearance: base-select;
                 @apply rounded-xl border border-slate-200 p-1 text-slate-800;
                 background-color: var(--ui-surface);
-                inline-size: max-content;
-                min-inline-size: anchor-size(width);
+                inline-size: anchor-size(width);
+                min-inline-size: 0;
                 max-inline-size: min(32rem, calc(100vw - 2rem));
                 max-block-size: min(20rem, 55dvh);
                 margin-block: .25rem;
@@ -1016,7 +1020,7 @@ input[type="password"]::-webkit-textfield-decoration-container {
     #setup-2fa-form > .source-space-y-2:first-of-type, #setup-2fa-form > div:has(> h2) { display:none; }
     .auth-panel #setup-2fa-form .setup-mobile-title { display:block; margin:0; padding:0 16px; text-align:center; }
     .setup-mobile-title h2 { font-size:19px; font-weight:800; }
-    .setup-mobile-title b, #setup-2fa-form section h3:first-of-type + b { display:inline-grid; place-items:center; width:23px; height:23px; border-radius:50%; background:var(--ui-ruby); color:white; font-size:12px; }
+    .setup-mobile-title b, #setup-2fa-form section .rounded-full:has(+ h3) { display:inline-grid; place-items:center; width:23px; height:23px; border-radius:50%; background:var(--ui-ruby); color:white; font-size:12px; }
     .setup-mobile-title p { font-size:11.5px; color:var(--ui-muted); }
     .auth-screen .auth-panel #setup-2fa-form > section { border:0; box-shadow:none; margin:0; padding:14px; }
     #setup-2fa-form section:first-of-type > :first-child, #setup-2fa-form section:first-of-type .flex-1, #setup-2fa-form div:has(> [data-otp]) > span, #setup-2fa-form .setup-desktop-label { display:none; }
@@ -1050,4 +1054,100 @@ input[type="password"]::-webkit-textfield-decoration-container {
     .bk-shell[data-staff-page=manage] .bk-modal label, #bk-content .announcement-dialog label { font-size:11px; font-weight:700; }
     .bk-shell[data-staff-page=manage] .bk-modal :is(input:not([type=checkbox]),select,textarea), #bk-content .announcement-dialog :is(input,textarea,select) { background-color:var(--ui-soft); border:1px solid var(--ui-border); border-radius:11px; min-height:38px; font-size:12px !important; }
     #bk-content .announcement-dialog form { gap:12px; }
+}
+
+/* User-entered names and narratives may be a single uninterrupted word. */
+.student-main, .student-learning-page main, .staff-workspace, .case-workspace,
+#mobile-case, .staff-web-footer, .student-portal footer { overflow-wrap: anywhere; }
+.student-main :is(.grid, .flex) > :not(.material-symbols-outlined),
+.case-workspace :is(.flex, .grid) > :not(.material-symbols-outlined),
+.staff-workspace :is(.flex, .grid) > :not(.material-symbols-outlined),
+.student-learning-page main .flex > * { min-inline-size: 0; }
+.student-main .material-symbols-outlined, .case-workspace .material-symbols-outlined {
+    flex-shrink: 0;
+    overflow-wrap: normal;
+}
+.student-main [x-show="submitted"] > * { min-width: 0; }
+.case-chat .rounded-2xl,
+.school-qr-layout .self-start, .manage-school-unit, .manage-school-unit > div { max-inline-size: 100%; }
+.student-wizard-body input[type=checkbox] { width: 1rem; height: 1rem; min-width: 1rem; flex: none; }
+.student-main .ticket-copy-row > button { margin-inline-start: auto; }
+.student-portal:has([data-privacy-modal]:not([x-cloak], [style*="display: none"])) .student-companion img,
+.auth-screen:has(.help-dialog[open]) :is(.auth-companion .owy-mascot, .ref-auth-only img) { visibility: hidden; }
+.student-portal [data-privacy-modal] > div, .help-dialog {
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+.help-dialog { margin: auto; width: min(28rem, calc(100% - 2rem)); padding: 0; border: 0; border-radius: 1rem; }
+.help-dialog::backdrop { background: rgb(12 13 16 / 62%); }
+html:has(dialog:modal, [data-privacy-modal]:not([x-cloak], [style*="display: none"])),
+body:has(dialog:modal, [data-privacy-modal]:not([x-cloak], [style*="display: none"])) {
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+.auth-panel [data-otp]:focus::placeholder { opacity: 0; }
+
+.inline-choice { @apply grid min-w-0 gap-1 text-xs; }
+.inline-choice .mobile-choice-label { @apply text-left font-bold; }
+.inline-choice > button { @apply flex w-full items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-left; }
+.inline-choice .mobile-choice-options { @apply grid max-h-48 gap-1 overflow-y-auto overscroll-contain rounded-xl border border-slate-200 bg-white p-1; }
+.inline-choice .mobile-choice-options button { @apply rounded-lg px-3 py-2 text-left hover:bg-slate-100; }
+.inline-choice .mobile-choice-options button[aria-pressed=true] { @apply bg-blue-50 font-bold text-blue-700; }
+.inline-choice > button, .inline-choice .mobile-choice-options { background-color: var(--ui-surface); }
+.inline-choice .material-symbols-outlined { font-size: 18px; }
+
+.applied-filters { display: flex; flex-wrap: wrap; gap: .375rem; min-width: 0; }
+.applied-filters .filter-chip { max-width: 100%; height: auto; text-align: start; overflow-wrap: anywhere; }
+.applied-filters .filter-chip > :last-child { flex: none; }
+.filter-fields select, .case-status select, .archive-tools select {
+    min-width: 0; max-width: 100%; width: 100%;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+@supports (appearance: base-select) {
+    :is(.filter-fields, .case-status, .archive-tools) select > button {
+        display: block; flex: 1; min-width: 0; padding: 0; background: transparent;
+        border: 0; color: inherit; font: inherit; text-align: start;
+    }
+    :is(.filter-fields, .case-status, .archive-tools) selectedcontent {
+        display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    }
+    :is(.filter-fields, .case-status, .archive-tools) select::picker(select) {
+        white-space: normal; overflow-y: auto;
+    }
+}
+.archive-date-range { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.archive-date-range label { display: grid; gap: .25rem; font-size: .75rem; font-weight: 600; }
+.archive-date-range input { width: 100%; min-width: 0; min-height: 38px; padding: .5rem; border: 1px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-ink); }
+.case-workspace textarea { resize: vertical; min-height: 5.5rem; line-height: 1.55; }
+.case-workspace .case-notes textarea { min-height: 4.75rem; }
+.case-chat .rounded-2xl > p, .case-notes .overflow-y-auto > div { white-space: pre-line; overflow-wrap: anywhere; }
+@media (min-width: 1024px) {
+    .manage-heading .manage-school-unit { max-width: 48%; }
+    .bk-content .report-stepper { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 0; }
+    .report-step:not(:last-child) .step-track { padding-inline-end: .5rem; }
+    .report-step:last-child .step-track { justify-content: end; gap: .5rem; }
+    .report-step:last-child .step-track::before { content: ''; height: 3px; flex: 1; background: var(--ui-border); border-radius: 8px; }
+    .report-step:last-child { text-align: end; }
+    .case-chat textarea, .case-notes textarea { max-height: 24rem; }
+}
+@media (max-width: 1023px) {
+    #bk-content .queue-mobile-tools .applied-filters { grid-column: 1 / -1; }
+    #bk-content .applied-filters .filter-chip { width: auto; min-width: 0; min-height: 30px; padding: .3rem .65rem; gap: .4rem; font-size: .72rem; }
+    #bk-content .mobile-reference .record-heading { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; }
+    #bk-content .record-heading > .row-gap { align-content: start; }
+    #bk-content .record-heading .pill { max-width: 100%; }
+    #bk-content .staff-filter-sheet .audit-native-field { display: none; }
+    #bk-content .staff-filter-sheet .audit-choices { display: grid; gap: .375rem; max-height: 48dvh; overflow-y: auto; overscroll-behavior: contain; }
+    .audit-choices legend { margin-bottom: .5rem; font-size: .75rem; font-weight: 700; }
+    .audit-choice { display: flex; align-items: center; gap: .65rem; padding: .55rem .75rem; font-size: .8125rem; border: 1px solid var(--ui-border); border-radius: .65rem; }
+    .audit-choice:has(:checked) { border-color: var(--ui-ruby-ring); background: var(--ui-ruby-soft); }
+    .bk-shell #bk-content .audit-choice input { width: 1rem; height: 1rem; min-height: 0; accent-color: var(--ui-ruby); }
+    .bk-shell #bk-content .staff-filter-sheet .staff-sheet-heading button { height: 30px; line-height: 1; }
+}
+@media (max-width: 380px) {
+    .student-main .ticket-copy-row { justify-content: center; }
+    .student-main .ticket-copy-row > button { margin: 0; }
+    .student-main [x-show="submitted"] { padding: .875rem; }
+    .student-main [x-show="submitted"] > .max-w-md { padding-inline: .75rem; }
 }

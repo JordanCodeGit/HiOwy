@@ -172,11 +172,5 @@
 </header>
 <div class="staff-web-context hidden">
     @include('components.bk.mobile-academic-year')
-    @if($portal === 'bk' && request()->routeIs('bk.dashboard'))
-        <nav class="staff-data-modes" aria-label="Sumber data laporan">
-            <a href="{{ route('bk.dashboard') }}" @if(request('mode') !== 'latihan') aria-current="page" @endif>Data Asli</a>
-            <a href="{{ route('bk.dashboard', ['mode' => 'latihan']) }}" @if(request('mode') === 'latihan') aria-current="page" @endif>Latihan</a>
-        </nav>
-    @endif
 </div>
 

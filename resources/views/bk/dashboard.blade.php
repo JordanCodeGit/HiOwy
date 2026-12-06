@@ -4,11 +4,6 @@
     <h1>Antrean Laporan</h1>
     <p>Tinjau laporan masuk dan tentukan tindak lanjut pendampingan siswa.</p>
 </header>
-@if (!empty($isTrainingView))
-    <p class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-        Mode Latihan (Simulasi): hanya laporan simulasi yang ditampilkan.
-    </p>
-@endif
 <x-bk.report-metrics :unread="$unreadCount" :urgent="$urgentUnreadCount" :overdue="$staleCount" />
 <section class="staff-record-feed bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
 <div class="px-6 pt-5 pb-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-4">
@@ -43,7 +38,7 @@
 </div>
 <x-bk.report-filters>
     <label>Jenis kejadian
-        <select x-model="draft.type">
+        <select x-model="draft.type"><button type="button"><selectedcontent></selectedcontent></button>
             <option value="">Jenis: Semua</option>
             @if(isset($categories) && $categories->isNotEmpty())
             @foreach($categories as $cat)

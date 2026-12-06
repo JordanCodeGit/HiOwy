@@ -33,8 +33,8 @@
     reportId: {{ $report->id }},
     urgency: '{{ $urgencyLabel }}',
     caseStatus: '{{ $caseStatusNormalized }}',
-    categoryChoice: '{{ addslashes($report->category) }}',
-    caseHandler: '{{ addslashes($report->assigned_counselor ?: '') }}',
+    categoryChoice: @js($report->category),
+    caseHandler: @js($report->assigned_counselor ?: ''),
     firstWalasId: '{{ $waliKelasList[0]['id'] ?? '' }}'
 })" class="p-8 max-w-[1580px] w-full mx-auto source-space-y-6">
 <div class="case-desktop flex flex-col gap-6 w-full">
@@ -94,7 +94,7 @@
 </div>
 </div>
 @php
-    $currentStep = match ($caseStatusNormalized) {
+    $currentStep = $report->is_archived ? 4 : match ($caseStatusNormalized) {
         'selesai' => 4,
         'ditindaklanjuti' => 3,
         'dibaca' => 2,
@@ -183,7 +183,7 @@
 <div>
 <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5">Deskripsi Peristiwa</span>
 <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 text-xs leading-relaxed text-slate-800">
-<p>“{{ $report->story }}”</p>
+<p class="whitespace-pre-line">“{{ $report->story }}”</p>
 </div>
 </div>
 </section>
@@ -246,7 +246,7 @@
 </div>
 <div class="pt-2 flex flex-col gap-2.5">
 <label class="text-xs font-bold text-slate-700" for="counselorReply">Balasan Cepat Konselor</label>
-<textarea x-model="counselorReply" class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all" id="counselorReply" placeholder="Tulis respons yang menenangkan untuk siswa..." rows="2"></textarea>
+<textarea x-model="counselorReply" maxlength="2000" class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all" id="counselorReply" placeholder="Tulis respons yang menenangkan untuk siswa..." rows="2"></textarea>
 <div class="flex items-center justify-between">
 <span class="text-[11px] text-slate-400">Balasan dapat dilihat siswa pada menu Lacak Aduan.</span>
 <button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer" type="button" @click="sendReply()" :disabled="loading">
@@ -279,8 +279,8 @@
 <div class="flex flex-col gap-1.5">
 <label class="text-xs font-semibold text-slate-700" for="caseCategory">Koreksi Jenis Kejadian</label>
 <div class="flex items-center gap-2">
-<div class="relative flex-1">
-<select x-model="categoryChoice" class="w-full appearance-none p-2.5 pr-8 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:bg-white cursor-pointer" id="caseCategory">
+<div class="relative min-w-0 flex-1">
+<select x-model="categoryChoice" class="w-full appearance-none p-2.5 pr-8 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:bg-white cursor-pointer" id="caseCategory"><button type="button"><selectedcontent></selectedcontent></button>
 @foreach($categories as $cat)
 <option value="{{ $cat->label }}">{{ $cat->label }}</option>
 @endforeach
@@ -354,7 +354,7 @@
 </div>
 @endif
 <div class="flex flex-col gap-2">
-<textarea x-model="internalNote" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:bg-white focus:outline-none transition-all" placeholder="Tambah catatan rahasia antar konselor..." rows="2"></textarea>
+<textarea x-model="internalNote" maxlength="2000" aria-label="Catatan rahasia BK" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:bg-white focus:outline-none transition-all" placeholder="Tambah catatan rahasia antar konselor..." rows="2"></textarea>
 <button class="self-end px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition-colors cursor-pointer" type="button" @click="saveInternalNote()" :disabled="loading">Simpan Catatan</button>
 </div>
 </section>

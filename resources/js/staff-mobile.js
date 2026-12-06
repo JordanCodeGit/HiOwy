@@ -113,7 +113,8 @@ function enhanceFilters(main, Alpine) {
     if (!/bkTable|kesiswaanTable|bkStatistics/.test(state) && document.body.dataset.staffPage !== 'access-log') return;
     const controls = [...main.querySelectorAll('select')].filter(select => !select.options[0]?.textContent.includes('/ halaman'));
     if (!controls.length) return;
-    const filterSheet = sheet(main, 'Filter');
+    const audit = document.body.dataset.staffPage === 'access-log';
+    const filterSheet = sheet(main, audit ? 'Filter log akses' : 'Filter');
     filterSheet.dialog.classList.add('staff-filter-sheet');
     const groups = controls.map(select => {
         let group = select.closest('label') || select.parentElement;
@@ -121,6 +122,30 @@ function enhanceFilters(main, Alpine) {
         group.classList.add('staff-filter-field');
         return group;
     });
+    // In the audit dialog, keep the choices inside its scrollable content.
+    const auditOptions = [];
+    if (audit) {
+        controls.forEach((select, index) => {
+            groups[index].classList.add('audit-native-field');
+            const field = node('fieldset', 'audit-choices');
+            field.append(node('legend', '', select.id === 'roleFilter' ? 'Peran pengguna' : 'Pengguna'));
+            for (const option of select.options) {
+                const label = node('label', 'audit-choice');
+                const radio = node('input');
+                radio.type = 'radio';
+                radio.name = 'audit-choice-' + index;
+                radio.checked = option.selected;
+                radio.addEventListener('change', () => {
+                    select.value = option.value;
+                    select.dispatchEvent(new Event('change', { bubbles: true }));
+                });
+                label.append(radio, node('span', '', option.textContent.trim()));
+                field.append(label);
+                auditOptions.push({ radio, option });
+            }
+            filterSheet.content.append(field);
+        });
+    }
     const dates = [...main.querySelectorAll('input[type="date"]')];
     main.querySelectorAll('button').forEach(element => {
         if ((element.getAttribute('@click') || '').includes('dateFilterOpen')) element.classList.add('staff-desktop-only');
@@ -155,6 +180,7 @@ function enhanceFilters(main, Alpine) {
         control.dispatchEvent(new Event('change', { bubbles: true }));
     };
     const refresh = () => {
+        for (const { radio, option } of auditOptions) radio.checked = option.selected;
         chips.replaceChildren();
         const active = [...controls, ...dates].filter(control => control.tagName === 'SELECT' ? control.selectedIndex > 0 : !!control.value);
         show.textContent = active.length ? `Filter · ${active.length}` : 'Filter';

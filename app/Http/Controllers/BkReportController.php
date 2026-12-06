@@ -6,7 +6,6 @@ use App\Models\AccessLog;
 use App\Models\Forward;
 use App\Models\IncidentCategory;
 use App\Models\ReportMessage;
-use App\Models\SchoolSetting;
 use App\Models\StaffMember;
 use App\Models\StudentReport;
 use App\Models\User;
@@ -30,15 +29,12 @@ class BkReportController extends Controller
     /**
      * Dashboard Utama Laporan BK (/bk).
      */
-    public function dashboard(Request $request): View
+    public function dashboard(): View
     {
         Gate::authorize('viewAnyBk', StudentReport::class);
 
-        $isTrainingView = $request->query('mode') === 'latihan';
-        $trainingSettingActive = SchoolSetting::get('training_mode', '0') === '1';
-
         $baseQuery = fn () => AcademicYearService::applyToReports(
-            StudentReport::active()->where('is_training', $isTrainingView)
+            StudentReport::active()->production()
         );
 
         $reports = $baseQuery()
@@ -78,8 +74,6 @@ class BkReportController extends Controller
             'tabBelumDibaca',
             'tabSedangDitangani',
             'tabSelesai',
-            'isTrainingView',
-            'trainingSettingActive',
             'categories'
         ));
     }
@@ -545,6 +539,8 @@ class BkReportController extends Controller
         $archivedReports = AcademicYearService::applyToReports(
             StudentReport::archived()->production()
         )->orderByDesc('id')->get();
+        $archiveCategories = IncidentCategory::where('active', true)->orderBy('order_index')->pluck('label')
+            ->concat($archivedReports->pluck('category'))->filter()->unique()->values();
         $totalArchived = $archivedReports->count();
         $resolvedCount = $archivedReports->where('archive_reason', 'selesai')->count();
         $isengCount = $archivedReports->where('archive_reason', 'iseng')->count();
@@ -554,6 +550,7 @@ class BkReportController extends Controller
 
         return view('bk.archive', compact(
             'archivedReports',
+            'archiveCategories',
             'totalArchived',
             'resolvedCount',
             'isengCount',

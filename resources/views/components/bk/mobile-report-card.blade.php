@@ -13,7 +13,7 @@
 @else
 <div class="card" style="gap:7px;">
           <button type="button" class="sr-only focus:not-sr-only" data-select-report>Pilih laporan {{ $ticket }}</button>
-          <div class="row-between"><div class="row-gap"><strong style="font-size:13.5px;">#{{ $ticket }}</strong><span class="pill soft">{{ $reporterLabel ?? $roleLabel }}</span></div><span class="pill {{ $urgency === 'Darurat' ? 'rose' : ($urgency === 'Sedang' ? 'amber' : 'emerald') }}">{{ $urgency }}</span></div>
+          <div class="row-between record-heading"><div class="row-gap"><strong style="font-size:13.5px;">#{{ $ticket }}</strong><span class="pill soft">{{ $reporterLabel ?? $roleLabel }}</span></div><span class="pill {{ $urgency === 'Darurat' ? 'rose' : ($urgency === 'Sedang' ? 'amber' : 'emerald') }}">{{ $urgency }}</span></div>
           <div style="font-size:13.5px;font-weight:800;">{{ $category }}</div>
           <div style="font-size:11.5px;color:var(--muted);">{{ $snippet }}</div>
           <div class="row-between" style="padding-top:4px;">

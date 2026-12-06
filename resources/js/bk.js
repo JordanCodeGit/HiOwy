@@ -748,6 +748,7 @@ export function registerBk(Alpine, navigateTo) {
                 status: row.dataset.status || 'unread',
                 urgency: row.dataset.urgency || '',
                 category: row.dataset.category || '',
+                reason: row.dataset.reason || '',
                 categoryLabel: (row.dataset.categoryLabel || '').toLowerCase(),
                 role: row.dataset.role || '',
                 contact: row.dataset.contact || '',
@@ -798,7 +799,7 @@ export function registerBk(Alpine, navigateTo) {
                 // Legacy filters fallback for archive / other pages
                 if (this.kind !== 'dashboard') {
                     if (this.kind === 'archive' && !this.matchesRange(row.cells[5])) return false;
-                    if (!Object.entries(this.filters).every(([key, filter]) => this.matchesFilter(row, Number(key), filter))) return false;
+                    if (!Object.entries(this.filters).every(([key, filter]) => this.matchesFilter(row, key, filter))) return false;
                 }
 
                 return true;
@@ -831,7 +832,7 @@ export function registerBk(Alpine, navigateTo) {
             if (!row) return false;
             const query = normalize(this.query).replace(/^#/, '').replace(/sr-\d{4}-/g, 'sr-');
             if (!row.text.includes(query)) return false;
-            return Object.entries(this.filters).every(([key, filter]) => this.matchesFilter(row, Number(key), filter));
+            return Object.entries(this.filters).every(([key, filter]) => this.matchesFilter(row, key, filter));
         },
         pageSizeChanged(event) {
             this.pageSize = Number.parseInt(event.target.value, 10) || 10;
@@ -888,19 +889,18 @@ export function registerBk(Alpine, navigateTo) {
                 this.pageSize = Number.parseInt(select.selectedOptions[0].textContent, 10) || 10;
                 this.currentPage = 1;
             } else {
-                const index = [...this.$root.querySelectorAll('select')].indexOf(select);
+                const index = this.kind === 'archive' ? select.id : [...this.$root.querySelectorAll('select')].indexOf(select);
                 this.filters[index] = { value: select.value, label: normalize(select.selectedOptions[0].textContent) };
             }
             this.selected = [];
         },
         matchesFilter(row, index, { value, label }) {
-            if (!value || value === 'all' || label.includes('semua')) return true;
+            if (!value || value === 'all') return true;
             if (this.kind === 'archive') {
-                if (index === 0) return row.cells[4].includes(label);
-                return row.cells[2].includes(label);
+                return index === 'filterReason' ? row.reason === value : row.category === value;
             }
-            if (index === 0) return row.cells[1].includes(label.replace('staf ', '').replace('admin it & otomasi', 'otomasi'));
-            if (index === 1) return this.matchesDate(row.cells[0], value, label);
+            if (Number(index) === 0) return row.cells[1].includes(label.replace('staf ', '').replace('admin it & otomasi', 'otomasi'));
+            if (Number(index) === 1) return this.matchesDate(row.cells[0], value, label);
             return true;
         },
         matchesDate(text, value, label = '') {

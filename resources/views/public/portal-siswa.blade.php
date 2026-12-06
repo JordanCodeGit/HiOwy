@@ -34,7 +34,7 @@
     @include('public.portal-siswa-mobile')
 
     <!-- Top Navigation Header -->
-    <header class="w-full bg-surface-container-lowest border-b border-surface-container/80 py-3.5 px-4 sm:px-6 sticky top-0 z-30 shadow-xs backdrop-blur-md bg-white/95">
+    <header :inert="privacyModalOpen" class="w-full bg-surface-container-lowest border-b border-surface-container/80 py-3.5 px-4 sm:px-6 sticky top-0 z-30 shadow-xs backdrop-blur-md bg-white/95">
         <div class="max-w-4xl mx-auto flex items-center justify-between gap-2.5">
             <div class="flex items-center gap-3 min-w-0">
                 <div class="w-10 h-10 rounded-xl bg-secondary-fixed text-secondary flex items-center justify-center font-bold text-lg shadow-xs shrink-0 overflow-hidden">
@@ -46,7 +46,7 @@
                 </div>
                 <div class="min-w-0">
                     <div class="flex items-center gap-2">
-                        <h1 class="font-bold text-on-surface text-sm sm:text-base leading-tight truncate">{{ $schoolName }}</h1>
+                        <h1 class="font-bold text-on-surface text-sm sm:text-base leading-tight wrap-anywhere">{{ $schoolName }}</h1>
                         @if(!empty($trainingMode))
                         <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-extrabold uppercase tracking-wide shrink-0">Mode Latihan</span>
                         @endif
@@ -78,11 +78,11 @@
     </header>
 
     <!-- Pop-up Pemberitahuan Privasi Owy -->
-    <div x-cloak x-show="privacyModalOpen" x-transition.opacity class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="owy-privacy-title">
+    <div data-privacy-modal x-cloak x-show="privacyModalOpen" x-transition.opacity class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4" role="dialog" aria-modal="true" aria-labelledby="owy-privacy-title">
         <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
             <div class="bg-primary-container text-on-primary px-6 py-5 flex items-center gap-4">
                 <div class="w-16 h-16 shrink-0 flex items-center justify-center">
-                    <x-auth.mascot pose="1" :srcset="asset('maskot_owy/red/maskot_1-512.webp')" class="w-full h-full object-contain drop-shadow-lg" />
+                    <img src="{{ asset('maskot_owy/red/maskot_1-512.webp') }}" alt="" class="size-full object-contain">
                 </div>
                 <div>
                     <div class="flex flex-wrap items-center gap-2">
@@ -135,7 +135,7 @@
     </div>
 
     <!-- Main Container -->
-    <main class="student-main">
+    <main class="student-main" :inert="privacyModalOpen">
         @if(!empty($trainingMode))
         <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-xs flex items-center gap-2.5 shadow-xs">
             <span class="material-symbols-outlined text-lg text-amber-700 shrink-0">science</span>
@@ -208,7 +208,7 @@
                                 <span>Tersalin</span>
                             </span>
                         </div>
-                        <div class="flex items-center justify-between gap-3 bg-white px-4 py-3 rounded-xl border-2 transition-colors" :class="ticketCopied ? 'border-emerald-400' : 'border-blue-300'">
+                        <div class="ticket-copy-row flex flex-wrap items-center justify-between gap-2 bg-white px-3 py-3 rounded-xl border-2 transition-colors" :class="ticketCopied ? 'border-emerald-400' : 'border-blue-300'">
                             <span class="font-mono font-extrabold text-lg sm:text-xl tracking-widest text-blue-700 select-all" x-text="ticketCode"></span>
                             <button type="button" @click="copyTicketCode()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer shrink-0" :class="ticketCopied ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-blue-600 hover:bg-blue-700 text-white animate-pulse'">
                                 <span class="material-symbols-outlined text-[16px]" x-text="ticketCopied ? 'check' : 'content_copy'">content_copy</span>
@@ -275,11 +275,11 @@
                     <div class="grid grid-cols-2 gap-2.5 text-xs">
                         <div>
                             <span class="text-slate-400 block">Kategori:</span>
-                            <span class="font-semibold text-slate-800 truncate block" x-text="submittedCategoryLabel || 'Umum'"></span>
+                            <span class="font-semibold text-slate-800 block wrap-anywhere" x-text="submittedCategoryLabel || 'Umum'"></span>
                         </div>
                         <div>
                             <span class="text-slate-400 block">Lokasi:</span>
-                            <span class="font-semibold text-slate-800 truncate block" x-text="submittedLocationLabel || 'Area Sekolah'"></span>
+                            <span class="font-semibold text-slate-800 block wrap-anywhere" x-text="submittedLocationLabel || 'Area Sekolah'"></span>
                         </div>
                         <div>
                             <span class="text-slate-400 block">Jam Baca BK:</span>
@@ -292,7 +292,7 @@
                     </div>
 
                     @if(!empty($schoolConfig['emergency_contact']))
-                    <div class="pt-2.5 border-t border-surface-container/60 flex items-center justify-between gap-2 text-xs">
+                    <div class="pt-2.5 border-t border-surface-container/60 flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span class="text-slate-600 font-medium">Butuh respons darurat langsung?</span>
                         <a href="{{ $schoolConfig['emergency_wa_url'] ?: $schoolConfig['emergency_tel_url'] }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px] transition-colors">
                             <span class="material-symbols-outlined text-[14px]">call</span>
@@ -487,7 +487,7 @@
 
                         <div x-cloak x-show="urgency === 'Darurat'" x-transition class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900">
                             <label class="flex items-start gap-2.5 text-xs cursor-pointer">
-                                <input type="checkbox" x-model="dangerConfirmed" @change="errorMessage = ''" class="mt-0.5 rounded text-rose-600 focus:ring-rose-500 border-rose-300">
+                                <input type="checkbox" x-model="dangerConfirmed" @change="errorMessage = ''" class="size-4 shrink-0 mt-0.5 rounded accent-rose-600 text-rose-600 focus:ring-rose-500 border-rose-300">
                                 <span>
                                     <strong class="font-bold">Konfirmasi Darurat:</strong> Saya menyatakan kejadian ini melibatkan ancaman fisik atau bahaya mendesak yang perlu notifikasi segera ke Guru BK.
                                 </span>
@@ -611,40 +611,24 @@
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                 <div class="flex flex-col gap-1">
                                     <label class="text-[11px] font-bold text-slate-700">Nama Lengkap / Panggilan <span class="text-red-600">*</span></label>
-                                    <input type="text" x-model="reporterName" placeholder="Nama lengkapmu" class="w-full px-3 py-2.5 bg-white rounded-xl text-xs border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                    <input type="text" x-model="reporterName" maxlength="120" placeholder="Nama lengkapmu" class="w-full px-3 py-2.5 bg-white rounded-xl text-xs border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none">
                                 </div>
                                 <div class="flex flex-col gap-1">
-                                    <label class="text-[11px] font-bold text-slate-700">Kelas <span class="text-red-600">*</span></label>
-                                    <div class="relative">
-                                        <select x-model="reporterClass" class="w-full px-3 py-2.5 bg-white rounded-xl text-xs border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none appearance-none pr-8 cursor-pointer text-slate-800">
-                                            <option value="">-- Pilih Kelas --</option>
-                                            <optgroup label="Kelas 7 (Tujuh)">
-                                                @foreach(['7A','7B','7C','7D','7E','7F','7G','7H','7I','7J'] as $cls)
-                                                <option value="{{ $cls }}">Kelas {{ $cls }}</option>
-                                                @endforeach
-                                            </optgroup>
-                                            <optgroup label="Kelas 8 (Delapan)">
-                                                @foreach(['8A','8B','8C','8D','8E','8F','8G','8H','8I','8J'] as $cls)
-                                                <option value="{{ $cls }}">Kelas {{ $cls }}</option>
-                                                @endforeach
-                                            </optgroup>
-                                            <optgroup label="Kelas 9 (Sembilan)">
-                                                @foreach(['9A','9B','9C','9D','9E','9F','9G','9H','9I','9J'] as $cls)
-                                                <option value="{{ $cls }}">Kelas {{ $cls }}</option>
-                                                @endforeach
-                                            </optgroup>
-                                            <optgroup label="Lainnya">
-                                                <option value="Orang Tua">Orang Tua / Wali Siswa</option>
-                                                <option value="Guru / Staf">Guru / Staf</option>
-                                                <option value="Lainnya">Lainnya</option>
-                                            </optgroup>
-                                        </select>
-                                        <span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-[18px]">expand_more</span>
-                                    </div>
+                                    @php
+                                        $classOptions = [];
+                                        foreach ([7, 8, 9] as $grade) {
+                                            foreach (range('A', 'J') as $section) {
+                                                $classOptions[$grade.$section] = 'Kelas '.$grade.$section;
+                                            }
+                                        }
+                                        $classOptions += ['Orang Tua' => 'Orang Tua / Wali Siswa', 'Guru / Staf' => 'Guru / Staf', 'Lainnya' => 'Lainnya'];
+                                    @endphp
+                                    <x-bk.mobile-choice label="Kelas" model="reporterClass" :options="$classOptions"
+                                        placeholder="Pilih kelas" :always-visible="true" />
                                 </div>
                                 <div class="flex flex-col gap-1">
                                     <label class="text-[11px] font-bold text-slate-700">No. WhatsApp <span class="font-normal text-slate-500">(Opsional)</span></label>
-                                    <input type="text" x-model="reporterContact" placeholder="Boleh dikosongkan" class="w-full px-3 py-2.5 bg-white rounded-xl text-xs border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                    <input type="text" x-model="reporterContact" maxlength="64" placeholder="Boleh dikosongkan" class="w-full px-3 py-2.5 bg-white rounded-xl text-xs border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none">
                                 </div>
                             </div>
                         </div>
@@ -655,15 +639,15 @@
                             <div class="grid grid-cols-2 gap-2">
                                 <div>
                                     <span class="text-slate-400 block text-[11px]">Peran:</span>
-                                    <span class="font-semibold text-slate-800 block truncate" x-text="reporterRole"></span>
+                                    <span class="font-semibold text-slate-800 block wrap-anywhere" x-text="reporterRole"></span>
                                 </div>
                                 <div>
                                     <span class="text-slate-400 block text-[11px]">Jenis Kejadian:</span>
-                                    <span class="font-semibold text-slate-800 block truncate" x-text="category || '-'"></span>
+                                    <span class="font-semibold text-slate-800 block wrap-anywhere" x-text="category || '-'"></span>
                                 </div>
                                 <div>
                                     <span class="text-slate-400 block text-[11px]">Lokasi:</span>
-                                    <span class="font-semibold text-slate-800 block truncate" x-text="resolvedLocationDisplay()"></span>
+                                    <span class="font-semibold text-slate-800 block wrap-anywhere" x-text="resolvedLocationDisplay()"></span>
                                 </div>
                                 <div>
                                     <span class="text-slate-400 block text-[11px]">Respons Bantuan:</span>
@@ -1166,6 +1150,10 @@
                             return false;
                         }
                     }
+                    if (step === 7 && this.story.length > {{ $storyMaxLength }}) {
+                        this.errorMessage = 'Panjang cerita maksimal {{ $storyMaxLength }} karakter.';
+                        return false;
+                    }
                     if (step === 7 && this.story.trim().length < 5) {
                         this.errorMessage = 'Tuliskan ceritamu minimal 5 karakter agar Guru BK dapat memahami situasinya.';
                         return false;
@@ -1290,7 +1278,9 @@
                             this.persistDraftState();
                             this.scrollToFormTop();
                         } else {
-                            this.errorMessage = data.message || 'Terjadi kendala saat mengirimkan laporan. Silakan periksa formulir Anda.';
+                            this.errorMessage = response.status >= 500
+                                ? 'Laporan belum terkirim. Silakan coba lagi.'
+                                : Object.values(data.errors || {}).flat()[0] || data.message || 'Periksa kembali isian laporan.';
                         }
                     } catch (error) {
                         console.error('Submission error:', error);

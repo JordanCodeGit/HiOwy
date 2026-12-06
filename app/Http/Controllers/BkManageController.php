@@ -83,7 +83,7 @@ class BkManageController extends Controller
             'reading_day_end' => ['nullable', 'string', 'in:Senin,Selasa,Rabu,Kamis,Jumat,Sabtu,Minggu'],
             'reading_time_start' => ['nullable', 'date_format:H:i'],
             'reading_time_end' => ['nullable', 'date_format:H:i'],
-            'emergency_contact' => ['nullable', 'string', 'max:64'],
+            'emergency_contact' => ['nullable', 'string', 'max:24'],
             'school_website_url' => ['nullable', 'url', 'max:255'],
             'retention_date' => ['nullable', 'date'],
             'story_max_length' => ['nullable', 'integer', 'min:200', 'max:10000'],
@@ -781,6 +781,9 @@ class BkManageController extends Controller
 
         $config = SchoolConfigService::getConfig();
         $storyMax = $config['story_max_length'];
+        if (is_string($request->input('story'))) {
+            $request->merge(['story' => str_replace(["\r\n", "\r"], "\n", $request->input('story'))]);
+        }
         $isAnonymous = filter_var($request->input('is_anonymous', true), FILTER_VALIDATE_BOOLEAN);
 
         $request->validate([

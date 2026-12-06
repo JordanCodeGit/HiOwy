@@ -1,5 +1,13 @@
 <x-layouts.bk title="Detail Laporan Kesiswaan" page="report" mode="dashboard" portal="kesiswaan" :report-count="$summary['unread']">
-@php($statuses = ['belum_dibaca' => 'Belum Dibaca', 'dibaca' => 'Dibaca', 'ditindaklanjuti' => 'Ditindaklanjuti', 'selesai' => 'Selesai', 'iseng' => 'Iseng'])
+@php
+    $statuses = ['belum_dibaca' => 'Belum Dibaca', 'dibaca' => 'Dibaca', 'ditindaklanjuti' => 'Ditindaklanjuti', 'selesai' => 'Selesai', 'iseng' => 'Iseng'];
+    $step = $report['archived'] ? 4 : match ($report['status']) {
+        'dibaca' => 2,
+        'ditindaklanjuti' => 3,
+        'selesai', 'iseng' => 4,
+        default => 1,
+    };
+@endphp
 <main x-data="kesiswaanReport" class="w-full p-4 lg:p-8 space-y-6">
     <nav class="case-desktop flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500"><a href="{{ route($report['archived'] ? 'kesiswaan.archive' : 'kesiswaan.dashboard') }}" class="inline-flex items-center gap-2 hover:text-secondary"><span class="material-symbols-outlined text-base">arrow_back</span>{{ $report['archived'] ? 'Arsip Laporan' : 'Semua Laporan' }}</a><span>Diterima: {{ $report['received'] }}</span></nav>
     <header class="case-desktop bk-hover-card flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
@@ -10,15 +18,7 @@
         <button type="button" @click="openModal('archive-report')" class="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold hover:bg-slate-50 cursor-pointer"><span class="material-symbols-outlined text-lg">archive</span>Arsipkan</button>
         @endif
     </header>
-    @php
-        $step = $report['archived'] ? 4 : match ($report['status']) {
-            'dibaca' => 2,
-            'ditindaklanjuti' => 3,
-            'selesai', 'iseng' => 4,
-            default => 1,
-        };
-    @endphp
-    <div class="case-desktop staff-mobile-only">
+    <div class="case-desktop">
         <section class="report-stepper" aria-label="Progres penanganan kasus">
             @foreach (['Laporan Masuk', 'Dibaca & Aktif', 'Tindak Lanjut', 'Selesai / Arsip'] as $label)
                 <div @class(['report-step', 'done' => $loop->iteration < $step, 'current' => $loop->iteration === $step])>

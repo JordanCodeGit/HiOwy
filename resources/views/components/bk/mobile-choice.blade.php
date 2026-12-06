@@ -1,6 +1,6 @@
-@props(['label', 'model', 'options', 'placeholder' => 'Pilih opsi'])
-<div class="mobile-choice hidden" x-data="{ expanded: false, labels: @js($options) }"
-     x-effect="if (!modal || !mobileViewport) expanded = false"
+@props(['label', 'model', 'options', 'placeholder' => 'Pilih opsi', 'alwaysVisible' => false])
+<div class="mobile-choice {{ $alwaysVisible ? 'inline-choice' : 'hidden' }}" x-data="{ expanded: false, labels: @js($options) }"
+     @unless($alwaysVisible) x-effect="if (!modal || !mobileViewport) expanded = false" @endunless
      @click.outside="expanded = false" @keydown.escape="if (expanded) { $event.stopPropagation(); expanded = false; $refs.trigger.focus() }">
     <span class="mobile-choice-label">{{ $label }}</span>
     <button type="button" x-ref="trigger" @click="expanded = !expanded" :aria-expanded="expanded"

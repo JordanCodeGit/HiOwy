@@ -30,6 +30,9 @@
             print-color-adjust: exact;
         }
 
+        .a4-page { overflow-wrap: anywhere; }
+        .school-info, .school-info > div { min-width: 0; }
+
         .no-print-bar {
             width: 100%;
             max-width: 210mm;

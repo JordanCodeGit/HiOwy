@@ -16,12 +16,12 @@
         <label><span class="sr-only">Jenis kejadian</span><select x-model="filters.type" @change="selected = []" class="rounded-lg border-slate-200 bg-white py-2 text-sm"><option value="">Jenis: Semua</option>@foreach($types as $key => $label)<option value="{{ $key }}">{{ $label }}</option>@endforeach</select></label>
         <label><span class="sr-only">Alasan arsip</span><select x-model="filters.reason" class="rounded-lg border-slate-200 bg-white py-2 text-sm"><option value="">Alasan: Semua</option>@foreach($reports->pluck('reason')->unique() as $reason)<option>{{ $reason }}</option>@endforeach</select></label>
         <label><span class="sr-only">Periode</span><select x-model="period" @change="selected = []" class="rounded-lg border-slate-200 bg-white py-2 text-sm"><option value="">Waktu: Semua</option><option value="{{ now('Asia/Jakarta')->toDateString() }}">Hari Ini</option><option value="{{ now('Asia/Jakarta')->subDays(7)->toDateString() }}">7 Hari Terakhir</option><option value="custom">Rentang tanggal</option></select></label>
-        <div x-cloak x-show="period === 'custom'" class="flex flex-wrap gap-2"><label class="text-xs">Dari <input type="date" x-model="dateFrom" @change="selected = []" class="rounded-lg border-slate-200 text-sm"></label><label class="text-xs">Sampai <input type="date" x-model="dateTo" @change="selected = []" class="rounded-lg border-slate-200 text-sm"></label></div>
+        <div x-cloak x-show="period === 'custom'" class="archive-date-range"><label>Dari tanggal <input type="date" :max="dateTo || null" x-model="dateFrom" @change="selected = []" class="rounded-lg border-slate-200 text-sm"></label><label>Sampai tanggal <input type="date" :min="dateFrom || null" x-model="dateTo" @change="selected = []" class="rounded-lg border-slate-200 text-sm"></label></div>
         <button type="button" @click="resetFilters()" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer"><span class="material-symbols-outlined text-base">restart_alt</span>Reset Filter</button>
         @else
             <x-bk.report-filters default-order="Terbaru">
                 <label>Jenis kejadian
-                    <select x-model="draft.type">
+                    <select x-model="draft.type"><button type="button"><selectedcontent></selectedcontent></button>
                         <option value="">Jenis: Semua</option>@foreach($types as $key => $label)<option value="{{ $key }}">{{ $label }}</option>@endforeach
                     </select>
                 </label>
@@ -60,7 +60,7 @@
                 <tr data-report-row data-danger="{{ $report['danger_flag'] ? 'true' : 'false' }}" data-id="{{ $report['id'] }}" data-type="{{ $report['type'] }}" data-role="{{ $report['role'] }}" data-urgency="{{ $report['urgency'] }}" data-contact="{{ $report['wants_contact'] ? 'ya' : 'tidak' }}" data-status="{{ $report['status'] }}" data-reason="{{ $report['reason'] }}" data-date="{{ $report['date'] }}" x-show="rowVisible({{ $loop->index }})" class="hover:bg-blue-50/40 transition-colors">
                     @unless($archive)<td class="p-4"><input type="checkbox" x-model="selected" value="{{ $report['id'] }}" aria-label="Pilih {{ $report['ticket'] }}"></td>@endunless
                     <td class="px-4 py-5 font-bold whitespace-nowrap text-slate-900">#{{ $report['ticket'] }}</td>
-                    <td class="px-4 py-5">{{ $report['type_label'] }}</td><td class="px-4 py-5"><span class="rounded bg-slate-100 px-2 py-1.5 ">{{ $report['role'] }}</span>
+                    <td class="px-4 py-5">{{ $report['type_label'] }}</td><td class="px-4 py-5"><span class="inline-block max-w-full rounded-lg bg-slate-100 px-2 py-1.5 leading-snug wrap-anywhere">{{ $report['role'] }}</span>
                     </td>
                     @if($archive)
                         <td class="px-4 py-5">{{ $report['reason'] }}</td><td class="px-4 py-5 whitespace-nowrap">{{ $report['received'] }}</td><td class="px-4 py-5 whitespace-nowrap">{{ $report['archived_at'] }}</td>
@@ -91,7 +91,7 @@
         </table>
     </div>
     <p x-cloak x-show="visibleCount === 0" class="p-10 text-center text-sm text-slate-500">Tidak ada laporan yang sesuai dengan filter ini.</p>
-    <div class="staff-desktop-only border-t border-slate-100 px-6 py-4 text-xs text-slate-500">Menampilkan <span x-text="visibleCount">{{ $reports->count() }}</span> dari {{ $reports->count() }} laporan yang dapat Anda akses.</div>
+    <div x-cloak x-show="visibleCount > 0" class="staff-desktop-only border-t border-slate-100 px-6 py-4 text-xs text-slate-500">Menampilkan <span x-text="visibleCount">{{ $reports->count() }}</span> dari {{ $reports->count() }} laporan yang dapat Anda akses.</div>
 </section>
 @unless($archive)
 <template x-teleport="body">

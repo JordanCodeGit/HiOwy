@@ -24,9 +24,11 @@
             </footer>
         </form>
     </dialog>
-    <template x-for="chip in appliedChips" :key="chip.key">
-        <button type="button" class="filter-chip" @click="removeFilter(chip.key)" :aria-label="'Hapus filter ' + chip.label">
-            <span x-text="chip.label"></span><span aria-hidden="true"> ×</span>
-        </button>
-    </template>
+    <div class="applied-filters" x-show="filterCount" x-cloak>
+        <template x-for="chip in appliedChips" :key="chip.key">
+            <button type="button" class="filter-chip" @click="removeFilter(chip.key)" :aria-label="'Hapus filter ' + chip.label">
+                <span x-text="chip.label"></span><span aria-hidden="true"> ×</span>
+            </button>
+        </template>
+    </div>
 </div>

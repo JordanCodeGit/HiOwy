@@ -116,14 +116,14 @@
         </div>
         @endforeach
         <div class="row-gap">
-          <input class="input" x-model="counselorReply" aria-label="Balasan untuk siswa" placeholder="Tulis balasan untuk siswa..." @keydown.enter.prevent="sendReply()" />
+          <input class="input" x-model="counselorReply" maxlength="2000" aria-label="Balasan untuk siswa" placeholder="Tulis balasan untuk siswa..." @keydown.enter.prevent="sendReply()" />
           <button class="btn btn-navy" @click="sendReply()" :disabled="loading">Kirim</button>
         </div>
       </div>
       <div class="card">
         <div class="row-between"><strong style="font-size:14px;">Catatan Rahasia BK</strong><span class="pill rose">&#128274; Hanya BK</span></div>
         @if($report->internal_notes)<div class="soft-item" style="white-space:pre-line">{{ $report->internal_notes }}</div>@endif
-        <textarea class="textarea" x-model="internalNote" aria-label="Catatan rahasia BK" placeholder="Tambah catatan internal..."></textarea>
+        <textarea class="textarea" x-model="internalNote" maxlength="2000" aria-label="Catatan rahasia BK" placeholder="Tambah catatan internal..."></textarea>
         <button class="btn btn-navy btn-full" @click="saveInternalNote()" :disabled="loading">Simpan Catatan Internal</button>
       @else
         <strong>Status &amp; Penanganan</strong>

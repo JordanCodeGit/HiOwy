@@ -32,9 +32,9 @@ Laporan terselesaikan dan ditandai iseng. Riwayat catatan dan audit trail tetap 
 <span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-outline text-base pointer-events-none">expand_more</span>
 </div>
 <div class="relative min-w-[170px] flex-1 sm:flex-initial">
-<select class="w-full appearance-none pl-3 pr-8 py-2.5 bg-surface-container-low rounded-xl font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary/20 transition-all cursor-pointer" id="filterType" @change="filterChanged($event)">
+<select class="w-full appearance-none pl-3 pr-8 py-2.5 bg-surface-container-low rounded-xl font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary/20 transition-all cursor-pointer" id="filterType" @change="filterChanged($event)"><button type="button"><selectedcontent></selectedcontent></button>
 <option value="all">Jenis Kejadian: Semua</option>
-@foreach($archivedReports->pluck('category')->filter()->unique() as $cat)
+@foreach($archiveCategories as $cat)
 <option value="{{ $cat }}">{{ $cat }}</option>
 @endforeach
 </select>
@@ -70,7 +70,7 @@ Laporan terselesaikan dan ditandai iseng. Riwayat catatan dan audit trail tetap 
 </thead>
 <tbody class="font-body-md text-body-md text-on-surface" id="archiveTableBody">
 @foreach($archivedReports as $report)
-<tr class="hover:bg-surface-container-low/40 transition-colors group" data-preview-row="{{ $loop->index }}" data-id="{{ $report->id }}" x-show="rowVisible({{ $loop->index }})">
+<tr class="hover:bg-surface-container-low/40 transition-colors group" data-preview-row="{{ $loop->index }}" data-id="{{ $report->id }}" data-category="{{ $report->category }}" data-reason="{{ $report->archive_reason === 'iseng' ? 'spam' : 'resolved' }}" x-show="rowVisible({{ $loop->index }})">
 <td class="py-4 pl-6 pr-3">
 <input x-model="selected" value="{{ $report->id }}" aria-label="Pilih laporan #{{ $report->case_label }}" class="row-checkbox w-4 h-4 rounded text-secondary bg-surface-container-lowest focus:ring-secondary/20 transition cursor-pointer" type="checkbox">
 </td>
@@ -143,7 +143,7 @@ Buka Laporan
 </tbody>
 </table>
 </div>
-<div class="px-6 py-4 bg-surface-container-lowest flex items-center justify-between gap-4 border-t border-surface-container-low">
+<div x-cloak x-show="visibleCount > 0" class="staff-desktop-only px-6 py-4 bg-surface-container-lowest flex items-center justify-between gap-4 border-t border-surface-container-low">
 <div class="font-body-sm text-body-sm text-on-surface-variant">
 Menampilkan <span x-text="visibleCount">{{ $totalArchived }}</span> dari {{ $totalArchived }} kasus terarsip
 </div>

@@ -131,7 +131,7 @@
 </div>
 </td>
 <td class="mobile-reference ref-cell hidden"><div class="soft-item">
-          <div class="row-between"><div class="row-gap"><span class="pill blue"><span x-text="item.id"></span></span><strong style="font-size:12px;" x-text="item.label"></strong></div><span class="pill emerald" x-text="'Terdaftar'"></span></div>
+          <div class="row-between record-heading"><div class="row-gap"><span class="pill blue"><span x-text="item.id"></span></span><strong style="font-size:12px;" x-text="item.label"></strong></div><span class="pill emerald" x-text="'Terdaftar'"></span></div>
           <div class="row-between"><span class="pill blue" x-text="item.visible_to_kesiswaan ? 'Terlihat Tim Kesiswaan' : 'Khusus BK'"></span><div class="row-gap"><button type="button" class="btn btn-white btn-sm" @click="openCategory(item)">Ubah</button>
 <button type="button" class="btn btn-rose btn-sm" :disabled="item.permanent" @click="openDeleteCategory(item)">Hapus</button></div></div>
         </div></td>
@@ -198,7 +198,7 @@
 </div>
 </td>
 <td class="mobile-reference ref-cell hidden"><div class="soft-item">
-          <div class="row-between"><div class="row-gap"><span class="pill blue"><span x-text="item.id"></span></span><strong style="font-size:12px;" x-text="item.label"></strong></div><button type="button" @click="toggleLocation(item)" class="pill" :class="item.active ? 'emerald' : 'soft'" x-text="item.active ? 'Aktif' : 'Nonaktif'"></button></div>
+          <div class="row-between record-heading"><div class="row-gap"><span class="pill blue"><span x-text="item.id"></span></span><strong style="font-size:12px;" x-text="item.label"></strong></div><button type="button" @click="toggleLocation(item)" class="pill" :class="item.active ? 'emerald' : 'soft'" x-text="item.active ? 'Aktif' : 'Nonaktif'"></button></div>
           <div class="row-between"><span class="pill blue" x-text="'Lokasi kejadian'"></span><div class="row-gap"><button type="button" class="btn btn-white btn-sm" @click="openLocation(item)">Ubah</button>
 <button type="button" class="btn btn-rose btn-sm" :disabled="item.permanent" @click="openDeleteLocation(item)">Hapus</button></div></div>
         </div></td>
@@ -463,7 +463,7 @@
 </div>
 </td>
 <td class="mobile-reference ref-cell hidden"><div class="soft-item">
-          <div class="row-between"><div class="row-gap"><span class="pill blue"><span x-text="item.id"></span></span><strong style="font-size:12px;" x-text="item.name"></strong></div><span class="pill" :class="item.status === 'aktif' ? 'emerald' : (item.status === 'pending' ? 'blue' : 'soft')" x-text="item.status === 'aktif' ? 'Aktif' : (item.status === 'pending' ? 'Menunggu Penerimaan' : 'Nonaktif')"></span></div>
+          <div class="row-between record-heading"><div class="row-gap"><span class="pill blue"><span x-text="item.id"></span></span><strong style="font-size:12px;" x-text="item.name"></strong></div><span class="pill" :class="item.status === 'aktif' ? 'emerald' : (item.status === 'pending' ? 'blue' : 'soft')" x-text="item.status === 'aktif' ? 'Aktif' : (item.status === 'pending' ? 'Menunggu Penerimaan' : 'Nonaktif')"></span></div>
           <span class="kpi-sub" x-text="item.email"></span><span class="kpi-sub" x-text="item.invited_fmt"></span><div class="row-between"><span class="pill blue" x-text="item.role === 'walikelas' ? 'Wali Kelas '+(item.class_name || '') : item.role"></span><div class="row-gap"><button type="button" class="btn btn-white btn-sm" x-show="item.status === 'pending'" @click="resendInvite(item)">Kirim ulang</button>
 <button type="button" class="btn btn-white btn-sm" x-show="item.status === 'aktif'" @click="resetStaffAccess(item)">Reset akses</button>
 <button type="button" class="btn btn-white btn-sm" @click="openEditStaff(item)">Ubah</button>
@@ -493,12 +493,12 @@
 </div>
 <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
 <div class="flex flex-col gap-1.5">
-<label for="cfg-school-name" class="text-xs font-semibold text-on-surface">Nama Sekolah</label>
+<label for="cfg-school-name" class="text-xs font-semibold text-on-surface">Nama Sekolah <small>(maks. 120 karakter)</small></label>
 <input id="cfg-school-name" name="school_name" type="text" required maxlength="120" value="{{ old('school_name', $schoolConfig['school_name']) }}" class="w-full px-3.5 py-2.5 bg-surface-container-low rounded-xl border border-outline-variant/40 text-sm">
 </div>
 <div class="flex flex-col gap-1.5">
-<label for="cfg-emergency" class="text-xs font-semibold text-on-surface">Kontak Darurat BK (Telepon / WhatsApp)</label>
-<input id="cfg-emergency" name="emergency_contact" type="text" maxlength="64" placeholder="Contoh: 081234567890" value="{{ old('emergency_contact', $schoolConfig['emergency_contact']) }}" class="w-full px-3.5 py-2.5 bg-surface-container-low rounded-xl border border-outline-variant/40 text-sm">
+<label for="cfg-emergency" class="text-xs font-semibold text-on-surface">Kontak Darurat BK (Telepon / WhatsApp) <small>(maks. 24 karakter)</small></label>
+<input id="cfg-emergency" name="emergency_contact" type="tel" maxlength="24" placeholder="Contoh: 081234567890" value="{{ old('emergency_contact', $schoolConfig['emergency_contact']) }}" class="w-full px-3.5 py-2.5 bg-surface-container-low rounded-xl border border-outline-variant/40 text-sm">
 <span class="text-[11px] text-on-surface-variant">Ditautkan ke WhatsApp/Telepon BK pada halaman Lapor, Sukses Kirim, dan Lacak Aduan.</span>
 </div>
 @php($daysOfWeek = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'])

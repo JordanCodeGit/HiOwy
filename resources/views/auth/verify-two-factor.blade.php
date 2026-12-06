@@ -109,8 +109,8 @@
             Sesi keluar otomatis setelah 1 jam tidak aktif
         </div>
         <!-- MODAL: Bantuan IT BK -->
-        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs" x-cloak x-show="itModal" role="dialog" aria-label="Bantuan IT BK" aria-modal="true" x-transition.opacity>
-            <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl shadow-2xl p-6 border border-outline-variant/30 text-on-surface relative" x-on:click.outside="itModal = false">
+        <dialog class="help-dialog" aria-label="Bantuan IT BK" x-effect="if (itModal && !$el.open) $el.showModal(); else if (!itModal && $el.open) $el.close()" @close="itModal = false" @click.self="itModal = false">
+            <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl shadow-2xl p-6 border border-outline-variant/30 text-on-surface relative">
                 <div class="flex items-center justify-between pb-3 border-b border-outline-variant/20">
                     <div class="flex items-center gap-2.5">
                         <span class="w-9 h-9 rounded-xl bg-secondary/15 text-secondary flex items-center justify-center">
@@ -150,6 +150,6 @@
                     </button>
                 </div>
             </div>
-        </div>
+        </dialog>
     </div>
 </x-layouts.auth>

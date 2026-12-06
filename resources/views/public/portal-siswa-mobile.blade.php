@@ -1,4 +1,4 @@
-<div class="student-mobile-shell">
+<div class="student-mobile-shell" :inert="privacyModalOpen">
     <header class="m-header">
         <div class="m-hdr-left">
             <x-brand-logo class="size-7" />
