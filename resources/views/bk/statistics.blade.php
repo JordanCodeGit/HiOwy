@@ -16,7 +16,7 @@ Data agregat {{ $schoolConfig['school_name'] ?? 'SMP Telkom Purwokerto' }} tanpa
 </div>
 <div class="flex flex-wrap items-center gap-2.5">
 <form method="GET" action="{{ route('bk.statistics') }}" class="flex items-center gap-2">
-<select name="month" onchange="this.form.submit()" aria-label="Filter bulan statistik" class="px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/40 text-xs font-semibold text-on-surface cursor-pointer">
+<select name="month" onchange="this.form.submit()" aria-label="Filter bulan statistik" class="compact-filter-select px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/40 text-xs font-semibold text-on-surface cursor-pointer">
 <option value="">Semua Bulan</option>
 @foreach($stats['available_months'] as $mKey => $mLabel)
 <option value="{{ $mKey }}" @selected($selectedMonth === $mKey)>{{ $mLabel }}</option>

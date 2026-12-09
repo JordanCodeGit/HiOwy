@@ -120,20 +120,22 @@
 </td>
 <td class="py-4 px-6 text-right">
 <div class="inline-flex items-center gap-2 justify-end">
-<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg hover:bg-surface-container text-secondary font-label-md text-label-md font-semibold transition-colors cursor-pointer" type="button" @click="openCategory(item)">
-<span class="material-symbols-outlined text-[16px]">edit</span>
-<span>Ubah</span>
+<button class="manage-icon-action text-secondary hover:bg-surface-container" type="button" @click="openCategory(item)" title="Ubah jenis kejadian" :aria-label="'Ubah jenis kejadian ' + item.label">
+<span class="material-symbols-outlined" aria-hidden="true">edit</span>
 </button>
-<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg hover:bg-error-container text-error font-label-md text-label-md font-semibold transition-colors cursor-pointer" type="button" :disabled="item.permanent" @click="openDeleteCategory(item)" :class="{ 'opacity-40 cursor-not-allowed': item.permanent }">
-<span class="material-symbols-outlined text-[16px] staff-desktop-only">delete</span>
-<span class="staff-desktop-only">Hapus</span>
+<button class="manage-icon-action text-error hover:bg-error-container" type="button" :disabled="item.permanent" @click="openDeleteCategory(item)" :class="{ 'opacity-40 cursor-not-allowed': item.permanent }" title="Hapus jenis kejadian" :aria-label="'Hapus jenis kejadian ' + item.label">
+<span class="material-symbols-outlined" aria-hidden="true">delete</span>
 </button>
 </div>
 </td>
 <td class="mobile-reference ref-cell hidden"><div class="soft-item">
           <div class="row-between record-heading"><div class="row-gap"><span class="pill blue"><span x-text="item.id"></span></span><strong style="font-size:12px;" x-text="item.label"></strong></div><span class="pill emerald" x-text="'Terdaftar'"></span></div>
-          <div class="row-between"><span class="pill blue" x-text="item.visible_to_kesiswaan ? 'Terlihat Tim Kesiswaan' : 'Khusus BK'"></span><div class="row-gap"><button type="button" class="btn btn-white btn-sm" @click="openCategory(item)">Ubah</button>
-<button type="button" class="btn btn-rose btn-sm" :disabled="item.permanent" @click="openDeleteCategory(item)">Hapus</button></div></div>
+          <div class="row-between"><span class="pill blue" x-text="item.visible_to_kesiswaan ? 'Terlihat Tim Kesiswaan' : 'Khusus BK'"></span><div class="row-gap"><button type="button" class="manage-icon-action text-secondary hover:bg-surface-container" @click="openCategory(item)" title="Ubah jenis kejadian" :aria-label="'Ubah jenis kejadian ' + item.label">
+<span class="material-symbols-outlined" aria-hidden="true">edit</span>
+</button>
+<button type="button" class="manage-icon-action text-error hover:bg-error-container" :disabled="item.permanent" @click="openDeleteCategory(item)" title="Hapus jenis kejadian" :aria-label="'Hapus jenis kejadian ' + item.label">
+<span class="material-symbols-outlined" aria-hidden="true">delete</span>
+</button></div></div>
         </div></td>
 </tr>
 </template>
@@ -187,20 +189,22 @@
 </td>
 <td class="py-4 px-6 text-right">
 <div class="inline-flex items-center gap-2 justify-end">
-<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg hover:bg-surface-container text-secondary font-label-md text-label-md font-semibold transition-colors cursor-pointer" type="button" @click="openLocation(item)">
-<span class="material-symbols-outlined text-[16px]">edit</span>
-<span>Ubah</span>
+<button class="manage-icon-action text-secondary hover:bg-surface-container" type="button" @click="openLocation(item)" title="Ubah lokasi" :aria-label="'Ubah lokasi ' + item.label">
+<span class="material-symbols-outlined" aria-hidden="true">edit</span>
 </button>
-<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg hover:bg-error-container text-error font-label-md text-label-md font-semibold transition-colors cursor-pointer" type="button" :disabled="item.permanent" @click="openDeleteLocation(item)" :class="{ 'opacity-40 cursor-not-allowed': item.permanent }">
-<span class="material-symbols-outlined text-[16px] staff-desktop-only">delete</span>
-<span class="staff-desktop-only">Hapus</span>
+<button class="manage-icon-action text-error hover:bg-error-container" type="button" :disabled="item.permanent" @click="openDeleteLocation(item)" :class="{ 'opacity-40 cursor-not-allowed': item.permanent }" title="Hapus lokasi" :aria-label="'Hapus lokasi ' + item.label">
+<span class="material-symbols-outlined" aria-hidden="true">delete</span>
 </button>
 </div>
 </td>
 <td class="mobile-reference ref-cell hidden"><div class="soft-item">
           <div class="row-between record-heading"><div class="row-gap"><span class="pill blue"><span x-text="item.id"></span></span><strong style="font-size:12px;" x-text="item.label"></strong></div><button type="button" @click="toggleLocation(item)" class="pill" :class="item.active ? 'emerald' : 'soft'" x-text="item.active ? 'Aktif' : 'Nonaktif'"></button></div>
-          <div class="row-between"><span class="pill blue" x-text="'Lokasi kejadian'"></span><div class="row-gap"><button type="button" class="btn btn-white btn-sm" @click="openLocation(item)">Ubah</button>
-<button type="button" class="btn btn-rose btn-sm" :disabled="item.permanent" @click="openDeleteLocation(item)">Hapus</button></div></div>
+          <div class="row-between"><span class="pill blue" x-text="'Lokasi kejadian'"></span><div class="row-gap"><button type="button" class="manage-icon-action text-secondary hover:bg-surface-container" @click="openLocation(item)" title="Ubah lokasi" :aria-label="'Ubah lokasi ' + item.label">
+<span class="material-symbols-outlined" aria-hidden="true">edit</span>
+</button>
+<button type="button" class="manage-icon-action text-error hover:bg-error-container" :disabled="item.permanent" @click="openDeleteLocation(item)" title="Hapus lokasi" :aria-label="'Hapus lokasi ' + item.label">
+<span class="material-symbols-outlined" aria-hidden="true">delete</span>
+</button></div></div>
         </div></td>
 </tr>
 </template>
@@ -379,7 +383,7 @@
 <th class="py-4 px-6 font-semibold">Peran &amp; Hak Akses</th>
 <th class="py-4 px-6 font-semibold">Tanggal Diundang</th>
 <th class="py-4 px-6 font-semibold w-48">Status Undangan / Akun</th>
-<th class="py-4 px-6 font-semibold text-right w-44">Aksi</th>
+<th class="py-4 px-6 font-semibold text-right w-60">Aksi</th>
 </tr>
 </thead>
 <tbody class="divide-y-0" id="staf-table-body">
@@ -443,7 +447,7 @@
 </template>
 </td>
 <td class="py-4 px-6 text-right">
-<div class="inline-flex items-center gap-2 justify-end">
+<div class="inline-flex flex-wrap items-center justify-end gap-2">
 <button x-show="item.status === 'pending'" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg hover:bg-secondary-fixed text-secondary text-xs font-semibold transition-colors cursor-pointer" type="button" @click="resendInvite(item)" title="Kirim ulang email undangan">
 <span class="material-symbols-outlined text-[16px]">forward_to_inbox</span>
 <span>Kirim Ulang</span>
@@ -452,13 +456,11 @@
 <span class="material-symbols-outlined text-[16px]">lock_reset</span>
 <span>Reset Akses</span>
 </button>
-<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg hover:bg-surface-container text-secondary text-xs font-semibold transition-colors cursor-pointer" type="button" @click="openEditStaff(item)">
-<span class="material-symbols-outlined text-[16px]">tune</span>
-<span>Ubah</span>
+<button class="manage-icon-action text-secondary hover:bg-surface-container" type="button" @click="openEditStaff(item)" title="Ubah staf" :aria-label="'Ubah staf ' + item.name">
+<span class="material-symbols-outlined" aria-hidden="true">edit</span>
 </button>
-<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg hover:bg-error-container text-error text-xs font-semibold transition-colors cursor-pointer" type="button" @click="openDeleteStaff(item)">
-<span class="material-symbols-outlined text-[16px]">delete</span>
-<span>Hapus</span>
+<button class="manage-icon-action text-error hover:bg-error-container" type="button" @click="openDeleteStaff(item)" title="Hapus staf" :aria-label="'Hapus staf ' + item.name">
+<span class="material-symbols-outlined" aria-hidden="true">delete</span>
 </button>
 </div>
 </td>
@@ -466,8 +468,12 @@
           <div class="row-between record-heading"><div class="row-gap"><span class="pill blue"><span x-text="item.id"></span></span><strong style="font-size:12px;" x-text="item.name"></strong></div><span class="pill" :class="item.status === 'aktif' ? 'emerald' : (item.status === 'pending' ? 'blue' : 'soft')" x-text="item.status === 'aktif' ? 'Aktif' : (item.status === 'pending' ? 'Menunggu Penerimaan' : 'Nonaktif')"></span></div>
           <span class="kpi-sub" x-text="item.email"></span><span class="kpi-sub" x-text="item.invited_fmt"></span><div class="row-between"><span class="pill blue" x-text="item.role === 'walikelas' ? 'Wali Kelas '+(item.class_name || '') : item.role"></span><div class="row-gap"><button type="button" class="btn btn-white btn-sm" x-show="item.status === 'pending'" @click="resendInvite(item)">Kirim ulang</button>
 <button type="button" class="btn btn-white btn-sm" x-show="item.status === 'aktif'" @click="resetStaffAccess(item)">Reset akses</button>
-<button type="button" class="btn btn-white btn-sm" @click="openEditStaff(item)">Ubah</button>
-<button type="button" class="btn btn-rose btn-sm" @click="openDeleteStaff(item)">Hapus</button></div></div>
+<button type="button" class="manage-icon-action text-secondary hover:bg-surface-container" @click="openEditStaff(item)" title="Ubah staf" :aria-label="'Ubah staf ' + item.name">
+<span class="material-symbols-outlined" aria-hidden="true">edit</span>
+</button>
+<button type="button" class="manage-icon-action text-error hover:bg-error-container" @click="openDeleteStaff(item)" title="Hapus staf" :aria-label="'Hapus staf ' + item.name">
+<span class="material-symbols-outlined" aria-hidden="true">delete</span>
+</button></div></div>
         </div></td>
 </tr>
 </template>

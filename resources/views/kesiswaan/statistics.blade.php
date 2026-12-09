@@ -6,7 +6,7 @@
                 <p class="mt-2 text-sm text-on-surface-variant">Ringkasan agregat dari jenis kejadian yang diizinkan. Kelompok bernilai 1–4 disamarkan sebagai &ldquo;kurang dari 5&rdquo; demi privasi pelapor.</p>
             </div>
             <form method="GET" action="{{ route('kesiswaan.statistics') }}">
-                <select name="month" onchange="this.form.submit()" aria-label="Filter bulan statistik" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer">
+                <select name="month" onchange="this.form.submit()" aria-label="Filter bulan statistik" class="compact-filter-select px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer">
                     <option value="">Semua Bulan</option>
                     @foreach($stats['available_months'] as $mKey => $mLabel)
                     <option value="{{ $mKey }}" @selected($selectedMonth === $mKey)>{{ $mLabel }}</option>

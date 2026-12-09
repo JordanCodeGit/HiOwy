@@ -209,14 +209,14 @@
     <!-- RIGHT COLUMN: Arsip Materi Diterbitkan (7 cols) -->
     <div class="learning-library flex min-w-0 flex-col gap-6">
         <!-- Controls & Filters -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
+        <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-4 pb-2">
             <div class="flex items-center gap-2">
                 <span class="font-title-lg text-title-lg text-on-surface font-bold">Arsip Materi Diterbitkan</span>
                 <span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">{{ $materials->count() }} Tersedia</span>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
                 <!-- Filter Audience -->
-                <select x-model="filterAudience" class="px-3 py-1.5 rounded-xl bg-surface-container-lowest shadow-xs text-xs font-semibold text-on-surface-variant border border-surface-container focus:outline-none focus:border-secondary cursor-pointer">
+                <select x-model="filterAudience" aria-label="Filter kanal materi" class="compact-filter-select px-3 py-1.5 rounded-xl bg-surface-container-lowest shadow-xs text-xs font-semibold text-on-surface-variant border border-surface-container focus:outline-none focus:border-secondary cursor-pointer">
                     <option value="all">Semua Kanal</option>
                     <option value="siswa">Siswa</option>
                     <option value="orang_tua">Orang Tua</option>
@@ -224,7 +224,7 @@
                 </select>
 
                 <!-- Filter Status -->
-                <select x-model="filterStatus" class="px-3 py-1.5 rounded-xl bg-surface-container-lowest shadow-xs text-xs font-semibold text-on-surface-variant border border-surface-container focus:outline-none focus:border-secondary cursor-pointer">
+                <select x-model="filterStatus" aria-label="Filter status materi" class="compact-filter-select px-3 py-1.5 rounded-xl bg-surface-container-lowest shadow-xs text-xs font-semibold text-on-surface-variant border border-surface-container focus:outline-none focus:border-secondary cursor-pointer">
                     <option value="all">Semua Status</option>
                     <option value="active">Portal Aktif</option>
                     <option value="hidden">Disembunyikan</option>

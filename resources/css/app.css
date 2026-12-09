@@ -508,7 +508,26 @@ html.is-leaving .auth-page-content {
             & option:disabled { @apply text-slate-500; }
             & option::checkmark { order: 1; margin-inline-start: auto; color: var(--color-secondary); }
         }
+
+        select.compact-filter-select::picker(select) {
+            inline-size: max-content;
+            min-inline-size: min(max(9rem, anchor-size(width)), calc(100vw - 2rem));
+            position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+        }
+        select.compact-filter-select option {
+            white-space: nowrap;
+            overflow-wrap: normal;
+        }
     }
+}
+
+.manage-icon-action {
+    @apply inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-colors lg:size-9;
+    @apply disabled:cursor-not-allowed disabled:opacity-40;
+}
+.manage-icon-action > .material-symbols-outlined {
+    font-size: 1.125rem;
+    line-height: 1;
 }
 
 @media screen and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
