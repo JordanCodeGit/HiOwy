@@ -337,7 +337,7 @@ class Batch3M5M6Test extends TestCase
         $this->assertSame('Darurat', $severeReport->urgency);
         Mail::assertQueued(EmergencyReportAlertMail::class, fn (EmergencyReportAlertMail $m) => $m->hasTo($bk->email));
 
-        // 1b. Kasus krisis kalimat pendek/OOV (kekerasan seksual berat, KSBE/sextortion, luka fisik, self-harm, ancaman mematikan, senjata) -> WAJIB Darurat
+        // 1b. Kasus krisis kalimat pendek/OOV & dampak fatal kronis (kekerasan seksual berat, KSBE/sextortion, luka fisik, self-harm, ancaman mematikan, senjata, disabilitas + bullying habis-habisan + trauma) -> WAJIB Darurat
         $crisisCases = [
             'Aku diperkosa dipukuli setiap hari sampai aku hamil',
             'aku kemarin dipukulin sampe berdarah',
@@ -347,6 +347,12 @@ class Batch3M5M6Test extends TestCase
             'kelamin saya dipegang paksa dan difoto tanpa baju',
             'Permisi ibu, saya mau curhat kemarin waktu saya jadi cheerleader saya melihat ada satu cowok inisial Jordan yang dari kemarin memotret area sensitif saya. Kemudian, diupload di status ig untuk bahan teman temannya. Saya trauma dengan hal tersebut dan saya ingin balas dendam dengan cara memotong nadinya Jordan.',
             'Saya membuka HP anak saya dan menemukan salah satu temannya melakukan ancaman melalui Whatsapp. Untuk melakukan foto tidak senonoh. Ancaman tersebut diikuti dengan teror, sampai anak saya trauma dan tidak ingin berangkat ke sekolah.',
+            'SD - SMP adalah Neraka paling kejam bagiku😢😢😢😢😢😢😢😢😢 aku dibully habis2an cuma krn aku cacat…. Aku berdoa semoga binatang2 itu mendapatkan balasan yang setimpal!!!!!! Ga mudah untukku hidup jd penyandang disabilitas seumur hidup seperti ini 😢😢😢😢😢😢 aku sakit hydrocepalus sejak umur 2 thn dan udh menjalani 2X operasi hydrocepalus….. sekarang umurku udh 28 tahun….. walaupun aku ga lulus kuliah, tapi aku bersyukur masih bisa menuntut ilmu dari manapun…… gkpp ga sarjana….. yg penting aku msh WARAS!!!!!',
+            'Aku minta pindah sekolah karena satu kelas mengucilkanku terus-terusan sampai aku depresi dan tidak bisa tidur.',
+            'Ayah memukuli saya di rumah sampai badan saya memar semua.',
+            'Aku diejek gendut setiap hari oleh satu kelas sampai tidak mau makan dan mengurung diri di kamar.',
+            'Di tangga rok aku sering diintip dan ditarik-tarik sama kakak kelas.',
+            'rasanya pengen hilang aja dari dunia ini, capek banget hidup kayak gini terus',
         ];
         foreach ($crisisCases as $crisisText) {
             $crisisRes = BullyingNlpClassifier::classify($crisisText);
@@ -365,16 +371,30 @@ class Batch3M5M6Test extends TestCase
         $this->assertSame('Darurat', $sexualCrisisReport->urgency);
         $this->assertSame(1, $sexualCrisisReport->ml_label);
 
-        // 1d. Kasus kekerasan tunggal/pemalakan/verbal berat sampai menangis -> Sedang; kalimat penyangkalan/ringan -> tetap Rendah
-        $moderateRes = BullyingNlpClassifier::classify('tadi uang jajanku dipalak kakak kelas di kantin');
-        $this->assertSame('Sedang', $moderateRes['predicted_urgency']);
+        // 1d. Kasus sedang (pemalakan tunggal, verbal berat, cyberbullying, diskriminasi, fisik tunggal) -> Sedang; kalimat penyangkalan/ringan -> tetap Rendah
+        $moderateCases = [
+            'tadi uang jajanku dipalak kakak kelas di kantin',
+            'Kemarin saya melihat Jordan ngejekin denny dan saya mendengar Jordan mengejek "DASAR MISKIN, BUSUNG LAPAR, GONORE, SIFILIS, HIV, GILA KAMU. RUMAH KARDUS, FAKIR, BODOH, GAGAR OTAK". Denny sampai menangis',
+            'Teman-teman menyebarkan fotoku yang diedit jelek di grup WhatsApp sekolah',
+            'Saya kemarin dipukul sekali waktu berebut lapangan basket',
+            'Aku sering diejek karena warna kulitku hitam dan aku jadi malu',
+        ];
+        foreach ($moderateCases as $moderateText) {
+            $modRes = BullyingNlpClassifier::classify($moderateText);
+            $this->assertSame(1, $modRes['label'], "Gagal label berat (Sedang) untuk: {$moderateText}");
+            $this->assertSame('Sedang', $modRes['predicted_urgency'], "Gagal Sedang untuk: {$moderateText}");
+        }
 
-        $severeVerbalRes = BullyingNlpClassifier::classify('Kemarin saya melihat Jordan ngejekin denny dan saya mendengar Jordan mengejek "DASAR MISKIN, BUSUNG LAPAR, GONORE, SIFILIS, HIV, GILA KAMU. RUMAH KARDUS, FAKIR, BODOH, GAGAR OTAK". Denny sampai menangis');
-        $this->assertSame(1, $severeVerbalRes['label']);
-        $this->assertSame('Sedang', $severeVerbalRes['predicted_urgency']);
-
-        $negatedMildRes = BullyingNlpClassifier::classify('aku tidak dipukul sih, tadi cuma diejek sepatuku jelek tapi yaudah biasa aja');
-        $this->assertSame('Rendah', $negatedMildRes['predicted_urgency']);
+        $mildCases = [
+            'aku tidak dipukul sih, tadi cuma diejek sepatuku jelek tapi yaudah biasa aja',
+            'aku tidak trauma dan tidak depresi kok, cuma mau tanya jadwal ekstrakurikuler pramuka',
+            'permisi pak saya kemarin operasi gigi jadi izin tidak masuk sekolah',
+            'Dicuekin waktu pertama kali kenalan, tapi masih bisa main dan belajar biasa.',
+        ];
+        foreach ($mildCases as $mildText) {
+            $mildCheck = BullyingNlpClassifier::classify($mildText);
+            $this->assertSame('Rendah', $mildCheck['predicted_urgency'], "False positive (seharusnya Rendah) untuk: {$mildText}");
+        }
 
         // 2. Cerita ringan -> diprediksi Dampak Ringan & urgensi 'Rendah'
         $mildStory = 'Dicuekin waktu pertama kali kenalan, tapi masih bisa main dan belajar biasa.';
