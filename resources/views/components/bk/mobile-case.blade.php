@@ -109,12 +109,7 @@
       <div class="card">
         <div class="row-between"><strong style="font-size:14px;">Komunikasi Asinkron</strong><span class="pill emerald">{{ $report->is_anonymous ? 'Token Terenkripsi' : 'Terenkripsi' }}</span></div>
         <div class="msg student"><div class="msg-head">Pelapor • {{ $report->formatted_time }}</div><div>{{ Str::limit($story,260) }}</div></div>
-        @foreach($report->messages as $msg)
-        <div class="msg {{ $msg->sender === 'bk' ? 'bk' : 'student' }}">
-          <div class="msg-head">{{ $msg->sender === 'bk' ? ($msg->user?->name ?: 'Konselor BK') : 'Pelapor' }} • {{ $msg->bk_sent_time ?: $msg->sent_date }}</div>
-          <div>{{ $msg->body }}</div><div class="msg-foot">{{ $msg->read_at ? 'Dibaca '.($msg->sender === 'bk' ? 'pelapor ' : 'BK ').$msg->read_at->timezone('Asia/Jakarta')->format('H:i').' WIB ✓✓' : 'Terkirim' }}</div>
-        </div>
-        @endforeach
+        <div data-mobile-messages class="contents">@include('components.bk.conversation-messages', ['mobile' => true])</div>
         <div class="row-gap">
           <input class="input" x-model="counselorReply" maxlength="2000" aria-label="Balasan untuk siswa" placeholder="Tulis balasan untuk siswa..." @keydown.enter.prevent="sendReply()" />
           <button class="btn btn-navy" @click="sendReply()" :disabled="loading">Kirim</button>

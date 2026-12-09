@@ -52,8 +52,8 @@ Laporan terselesaikan dan ditandai iseng. Riwayat catatan dan audit trail tetap 
 </div>
 
 <div class="overflow-hidden flex flex-col">
-<div class="overflow-x-auto">
-<table class="w-full text-left whitespace-nowrap">
+<div class="archive-table-scroll overflow-x-auto">
+<table class="archive-table w-full text-left">
 <thead>
 <tr class="bg-surface-container-low/70 text-on-surface-variant font-label-md text-label-md select-none">
 <th class="py-3.5 pl-6 pr-3 w-10" scope="col">
@@ -81,7 +81,7 @@ Laporan terselesaikan dan ditandai iseng. Riwayat catatan dan audit trail tetap 
 </td>
 <td class="py-4 px-4">
 <div class="flex items-center gap-2 font-medium">
-<span class="w-2 h-2 rounded-full {{ $report->archive_reason === 'iseng' ? 'bg-outline' : 'bg-secondary' }}"></span>
+<span class="size-2 shrink-0 rounded-full {{ $report->archive_reason === 'iseng' ? 'bg-outline' : 'bg-secondary' }}"></span>
 {{ $report->category }}
 </div>
 </td>
@@ -108,7 +108,7 @@ Selesai Ditangani
 {{ $report->archived_at ? \Carbon\Carbon::parse($report->archived_at)->timezone('Asia/Jakarta')->translatedFormat('d M Y') : '-' }}
 </td>
 <td class="py-4 pl-4 pr-6 text-right">
-<div class="inline-flex items-center gap-2 justify-end">
+<div class="archive-row-actions inline-flex items-center gap-2 justify-end">
 <button type="button" @click="unarchiveSingle({{ $report->id }})" class="inline-flex items-center gap-1 px-3 py-1.5 bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white rounded-lg font-label-sm text-label-sm font-semibold transition-all cursor-pointer" title="Keluarkan laporan dari arsip">
 <span class="material-symbols-outlined text-sm">unarchive</span>
 <span>Pulihkan</span>

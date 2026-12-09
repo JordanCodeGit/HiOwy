@@ -60,7 +60,7 @@
 </div>
 
 @if(session('frontend_notice'))
-<div class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center justify-between gap-3">
+<div x-data="timedNotice" x-show="open" role="status" class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center justify-between gap-3">
     <div class="flex items-center gap-2.5">
         <span class="material-symbols-outlined text-lg text-emerald-600">check_circle</span>
         <span>{{ session('frontend_notice') }}</span>
@@ -508,7 +508,7 @@
 <span class="text-[11px] text-on-surface-variant">Ditautkan ke WhatsApp/Telepon BK pada halaman Lapor, Sukses Kirim, dan Lacak Aduan.</span>
 </div>
 @php($daysOfWeek = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'])
-<div class="md:col-span-2 p-4 rounded-xl bg-surface-container-low/60 border border-surface-container flex flex-col gap-3">
+<div class="reading-hours md:col-span-2 p-4 rounded-xl bg-surface-container-low/60 border border-surface-container flex flex-col gap-3">
 <div class="flex flex-wrap items-center justify-between gap-2">
 <span class="text-xs font-bold text-on-surface">Keterangan Jam Baca Laporan BK</span>
 <span class="text-[11px] font-semibold text-secondary bg-secondary-fixed/60 px-2.5 py-0.5 rounded-full" x-text="'Tampil: ' + formattedReadingHours"></span>
@@ -516,14 +516,14 @@
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 <div class="flex flex-col gap-1.5">
 <label class="text-xs font-semibold text-on-surface">Rentang Hari Kerja Layanan BK</label>
-<div class="grid grid-cols-11 items-center gap-2">
-<select id="cfg-day-start" name="reading_day_start" x-model="readingDayStart" class="col-span-5 px-3 py-2.5 bg-white rounded-xl border border-outline-variant/40 text-sm">
+<div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
+<select id="cfg-day-start" name="reading_day_start" x-model="readingDayStart" class="w-full min-w-0 px-3 py-2.5 bg-white rounded-xl border border-outline-variant/40 text-sm">
 @foreach($daysOfWeek as $day)
 <option value="{{ $day }}">{{ $day }}</option>
 @endforeach
 </select>
-<span class="col-span-1 text-center text-xs font-semibold text-outline">s.d.</span>
-<select id="cfg-day-end" name="reading_day_end" x-model="readingDayEnd" class="col-span-5 px-3 py-2.5 bg-white rounded-xl border border-outline-variant/40 text-sm">
+<span class="text-center text-xs font-semibold text-outline">s.d.</span>
+<select id="cfg-day-end" name="reading_day_end" x-model="readingDayEnd" class="w-full min-w-0 px-3 py-2.5 bg-white rounded-xl border border-outline-variant/40 text-sm">
 @foreach($daysOfWeek as $day)
 <option value="{{ $day }}">{{ $day }}</option>
 @endforeach
@@ -533,10 +533,10 @@
 </div>
 <div class="flex flex-col gap-1.5">
 <label class="text-xs font-semibold text-on-surface">Rentang Jam Kerja Sekolah (WIB)</label>
-<div class="grid grid-cols-11 items-center gap-2">
-<input id="cfg-time-start" name="reading_time_start" type="time" x-model="readingTimeStart" required class="col-span-5 px-3 py-2.5 bg-white rounded-xl border border-outline-variant/40 text-sm">
-<span class="col-span-1 text-center text-xs font-semibold text-outline">s.d.</span>
-<input id="cfg-time-end" name="reading_time_end" type="time" x-model="readingTimeEnd" required class="col-span-5 px-3 py-2.5 bg-white rounded-xl border border-outline-variant/40 text-sm">
+<div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
+<input id="cfg-time-start" name="reading_time_start" type="time" x-model="readingTimeStart" required class="w-full min-w-0 px-3 py-2.5 bg-white rounded-xl border border-outline-variant/40 text-sm">
+<span class="text-center text-xs font-semibold text-outline">s.d.</span>
+<input id="cfg-time-end" name="reading_time_end" type="time" x-model="readingTimeEnd" required class="w-full min-w-0 px-3 py-2.5 bg-white rounded-xl border border-outline-variant/40 text-sm">
 </div>
 <span class="text-[11px] text-on-surface-variant">Jam operasional selama hari sekolah (Waktu Indonesia Barat).</span>
 </div>

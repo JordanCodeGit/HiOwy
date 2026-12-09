@@ -47,7 +47,7 @@
 </div>
 </div>
 @if(session('status'))
-<div class="rounded-lg bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs font-medium text-emerald-800">{{ session('status') }}</div>
+<div x-data="timedNotice" x-show="open" role="status" class="rounded-lg bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs font-medium text-emerald-800">{{ session('status') }}</div>
 @endif
 @if($errors->any())
 <div class="rounded-lg bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-800">{{ $errors->first() }}</div>
@@ -158,7 +158,7 @@
 </div>
 </div>
 </div>
-<div class="p-3 rounded-lg bg-surface-container text-on-surface-variant font-body-sm text-body-sm flex items-center gap-2">
+<div class="password-guidance p-3 rounded-lg bg-surface-container text-on-surface-variant font-body-sm text-body-sm flex items-center gap-2">
 <span class="material-symbols-outlined text-outline text-[18px]">verified</span>
 <span>Kriteria ketat: Minimal 10 karakter kombinasi huruf kapital, kecil, angka, dan simbol khusus.</span>
 </div>

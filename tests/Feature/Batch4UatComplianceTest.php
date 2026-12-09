@@ -129,7 +129,7 @@ class Batch4UatComplianceTest extends TestCase
         $this->assertNull($r2->incident_date);
     }
 
-    public function test_opsi_a_bk_read_hour_and_whatsapp_checkmarks_in_two_way_chat(): void
+    public function test_server_send_time_and_read_receipts_in_two_way_chat(): void
     {
         $this->seedDefaults();
         $bk = User::factory()->bk()->create(['name' => 'Konselor Utama']);
@@ -143,16 +143,22 @@ class Batch4UatComplianceTest extends TestCase
         $code = $submit->json('ticket_code');
         $report = StudentReport::latest('id')->firstOrFail();
 
+        $credentials = ['ticket_code' => $code, 'ticket_password' => 'privat123'];
+        $this->postJson('/s/lapor/ticket-password', $credentials + ['ticket_password_confirmation' => 'privat123'])->assertOk();
+
         // Sebelum dibaca BK: bk_read_at null
-        $trackUnread = $this->getJson('/s/lapor/track?ticket_code='.$code)->assertOk();
+        $trackUnread = $this->postJson('/s/lapor/track', $credentials)->assertOk();
         $this->assertNull($trackUnread->json('ticket.bk_read_time'));
 
-        // Pelapor mengirim pesan lanjutan -> pesan pelapor TIDAK boleh menyimpan jam kirim H:i, read_at masih null (centang 1)
+        // Kedua pihak melihat jam kirim yang sama, termasuk setelah pesan dibaca.
+        $this->freezeTime();
+        $sentTime = now('Asia/Jakarta')->format('H:i').' WIB';
         $this->postJson('/s/lapor/track/reply', [
             'ticket_code' => $code,
-            'body' => 'Pesan tambahan dari pelapor tanpa jam kirim.',
+            'ticket_password' => 'privat123',
+            'body' => 'Pesan tambahan dari pelapor.',
         ])->assertOk()
-            ->assertJsonPath('sent.time', null)
+            ->assertJsonPath('sent.time', $sentTime)
             ->assertJsonPath('sent.is_read', false);
 
         // BK membuka laporan -> bk_read_at tercatat & pesan pelapor menjadi terbaca (centang 2)
@@ -172,11 +178,11 @@ class Batch4UatComplianceTest extends TestCase
         $this->assertNull($bkMsg->read_at);
 
         // Pelapor membuka Lacak Aduan -> tampil bk_read_time, jam pesan BK, dan menandai pesan BK dibaca (centang 2)
-        $trackAfterBk = $this->getJson('/s/lapor/track?ticket_code='.$code)->assertOk();
+        $trackAfterBk = $this->postJson('/s/lapor/track', $credentials)->assertOk();
         $this->assertNotNull($trackAfterBk->json('ticket.bk_read_time'));
         $messages = $trackAfterBk->json('ticket.messages');
         $this->assertCount(2, $messages);
-        $this->assertNull($messages[0]['time']);
+        $this->assertSame($sentTime, $messages[0]['time']);
         $this->assertTrue($messages[0]['is_read']);
         $this->assertNotEmpty($messages[1]['time']);
         $this->assertTrue($messages[1]['is_read']);
@@ -219,6 +225,7 @@ class Batch4UatComplianceTest extends TestCase
 
         $report = StudentReport::create([
             'ticket_hash' => TicketCodeService::hash($plainCode = TicketCodeService::generateCode(10)),
+            'ticket_password_hash' => Hash::make('privat123'),
             'category' => 'Perundungan Fisik & Pemukulan',
             'location' => 'Ruang Kelas',
             'story' => 'Laporan untuk catatan kesiswaan dan uji arsip.',
@@ -244,7 +251,7 @@ class Batch4UatComplianceTest extends TestCase
         $this->assertStringNotContainsString('Koordinasi pembinaan ketertiban kelas.', (string) $report->internal_notes);
 
         // Pelapor TIDAK pernah melihat catatan Kesiswaan
-        $track = $this->getJson('/s/lapor/track?ticket_code='.$plainCode)->assertOk();
+        $track = $this->postJson('/s/lapor/track', ['ticket_code' => $plainCode, 'ticket_password' => 'privat123'])->assertOk();
         $this->assertStringNotContainsString('Koordinasi pembinaan', $track->getContent());
 
         // Bug 1: /bk/archive wajib memiliki data-id="{id}" pada <tr> untuk Select All
@@ -463,9 +470,12 @@ class Batch4UatComplianceTest extends TestCase
         $code = $submit->json('ticket_code');
         $report = StudentReport::latest('id')->firstOrFail();
 
+        $credentials = ['ticket_code' => $code, 'ticket_password' => 'privat123'];
+        $this->postJson('/s/lapor/ticket-password', $credentials + ['ticket_password_confirmation' => 'privat123'])->assertOk();
+
         $expectedHourMin = now('Asia/Jakarta')->format('H:i');
         $this->actingAs($bk)->get("/bk/reports/{$report->id}")->assertOk();
-        $track = $this->getJson('/s/lapor/track?ticket_code='.$code)->assertOk();
+        $track = $this->postJson('/s/lapor/track', $credentials)->assertOk();
         $this->assertStringContainsString($expectedHourMin.' WIB', (string) $track->json('ticket.bk_read_time'));
 
         // 2. Kategori otomatis aktif & otomatis tampil ke Kesiswaan kecuali Masalah Pribadi & Teman Cerita
@@ -591,7 +601,7 @@ class Batch4UatComplianceTest extends TestCase
         $this->assertSame('Lainnya: Saat pulang ekskul basket', $report->incident_time);
     }
 
-    public function test_private_ticket_password_setup_tracking_reply_and_legacy_compatibility(): void
+    public function test_tracking_and_replies_require_a_protected_ticket(): void
     {
         $this->seedDefaults();
 
@@ -637,16 +647,16 @@ class Batch4UatComplianceTest extends TestCase
             'ticket_password_confirmation' => 'hack9999',
         ])->assertStatus(409);
 
-        // Melacak tanpa password atau dengan password salah ditolak 401
+        // Password wajib diisi dan diverifikasi.
         $this->postJson('/s/lapor/track', [
             'ticket_code' => $code,
             'ticket_password' => '',
-        ])->assertStatus(401)->assertJsonPath('password_required', true);
+        ])->assertUnprocessable()->assertJsonValidationErrors('ticket_password');
 
         $this->postJson('/s/lapor/track', [
             'ticket_code' => $code,
             'ticket_password' => 'salah123',
-        ])->assertStatus(401)->assertJsonPath('password_required', true);
+        ])->assertUnauthorized();
 
         // Melacak dengan password benar berhasil & tidak membocorkan hash
         $trackOk = $this->postJson('/s/lapor/track', [
@@ -668,7 +678,7 @@ class Batch4UatComplianceTest extends TestCase
             'body' => 'Balasan sah dengan password benar.',
         ])->assertOk()->assertJsonPath('success', true);
 
-        // Tiket lama tanpa ticket_password_hash tetap bisa dilacak & dibalas tanpa password
+        // Tiket lama tanpa password tidak dapat dibuka atau diklaim berdasarkan kode saja.
         $legacyCode = TicketCodeService::generateCode(10);
         StudentReport::create([
             'ticket_hash' => TicketCodeService::hash($legacyCode),
@@ -684,8 +694,14 @@ class Batch4UatComplianceTest extends TestCase
 
         $this->postJson('/s/lapor/track', [
             'ticket_code' => $legacyCode,
-            'ticket_password' => '',
-        ])->assertOk()->assertJsonPath('success', true);
+            'ticket_password' => 'sembarang',
+        ])->assertUnauthorized();
+        $this->postJson('/s/lapor/track/reply', [
+            'ticket_code' => $legacyCode, 'ticket_password' => 'sembarang', 'body' => 'Pesan',
+        ])->assertUnauthorized();
+        $this->postJson('/s/lapor/ticket-password', [
+            'ticket_code' => $legacyCode, 'ticket_password' => 'sembarang', 'ticket_password_confirmation' => 'sembarang',
+        ])->assertForbidden();
     }
 
     public function test_academic_year_dropdown_switching_and_filtering_for_bk_kesiswaan_and_walas(): void

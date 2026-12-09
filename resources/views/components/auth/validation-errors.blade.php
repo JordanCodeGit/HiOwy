@@ -1,6 +1,6 @@
 @props(['title' => 'Gagal Verifikasi'])
 @if ($errors->any())
-    <div x-data="{ open: true }" x-show="open" role="alert"
+    <div x-data="timedNotice" x-show="open" role="alert"
         class="fixed top-6 right-6 z-50 flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-surface-container-lowest text-on-surface shadow-lg border border-error/20 transition-all duration-200 max-w-sm sm:max-w-md">
         <div class="flex items-center gap-2.5 flex-1 min-w-0">
             <div class="w-8 h-8 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0">

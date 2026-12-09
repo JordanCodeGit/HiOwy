@@ -30,7 +30,7 @@
 </div>
 
 @if (session('status'))
-    <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center gap-3">
+    <div x-data="timedNotice" x-show="open" role="status" class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center gap-3">
         <span class="material-symbols-outlined text-emerald-600 text-xl">check_circle</span>
         <span class="font-medium">{{ session('status') }}</span>
     </div>
@@ -216,7 +216,7 @@
 
 <div class="ref-profile-card bg-surface-container-lowest rounded-xl shadow-xs p-space-xl flex flex-col gap-space-lg">
 
-<div class="flex flex-col gap-space-md pb-space-lg bg-surface-container-low/30 -mx-space-xl -mt-space-xl p-space-xl rounded-t-xl">
+<div class="authenticator-panel flex flex-col gap-space-md pb-space-lg bg-surface-container-low/30 -mx-space-xl -mt-space-xl p-space-xl rounded-t-xl">
 <div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
 <div class="flex items-center gap-space-sm">
 <div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-on-tertiary-container">
@@ -233,7 +233,7 @@
 </div>
 </div>
 
-<div class="ref-profile-card bg-surface-container-lowest p-space-md rounded-lg flex items-start gap-space-sm shadow-xs">
+<div class="profile-icon-row bg-surface-container-lowest p-space-md rounded-lg flex items-start gap-space-sm shadow-xs">
 <span class="material-symbols-outlined text-[20px] text-secondary mt-0.5">policy</span>
 <div class="flex flex-col gap-0.5">
 <span class="font-title-md text-title-md text-on-surface">Kebijakan Keamanan {{ $schoolName ?? 'SMP Telkom Purwokerto' }}</span>
@@ -271,7 +271,7 @@
 </div>
 <div class="flex flex-col">
 <span class="font-title-md text-title-md text-on-surface">Peramban Aktif Saat Ini</span>
-<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<div class="session-metadata flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
 <span>IP {{ request()->ip() }}</span>
 <span>•</span>
 <span>Batas idle otomatis 1 jam</span>

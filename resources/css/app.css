@@ -734,7 +734,7 @@ input[type="password"]::-webkit-textfield-decoration-container {
 
 @media (max-width: 1023px) {
     .bk-shell[data-staff-page='report'] #bk-content main { padding:0; }
-    .bk-shell[data-staff-page='report'] .case-desktop { display:none; }
+    .bk-shell[data-staff-page='report'] #bk-content .case-desktop { display:none; }
     #mobile-case { margin:0; }
     #mobile-case :is(a,button,input,select,textarea) { min-height:0; min-width:0; }
     #mobile-case :is(.input,.select,.textarea) { font-size:12px !important; }
@@ -1165,8 +1165,96 @@ body:has(dialog:modal, [data-privacy-modal]:not([x-cloak], [style*="display: non
     .bk-shell #bk-content .staff-filter-sheet .staff-sheet-heading button { height: 30px; line-height: 1; }
 }
 @media (max-width: 380px) {
-    .student-main .ticket-copy-row { justify-content: center; }
-    .student-main .ticket-copy-row > button { margin: 0; }
     .student-main [x-show="submitted"] { padding: .875rem; }
     .student-main [x-show="submitted"] > .max-w-md { padding-inline: .75rem; }
+}
+
+.stat-distribution-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(50%);
+    align-items: baseline;
+    column-gap: .75rem;
+}
+.stat-distribution-row > :first-child { min-width: 0; overflow-wrap: anywhere; }
+.stat-distribution-row > :last-child { text-align: end; overflow-wrap: normal; font-variant-numeric: tabular-nums; }
+
+@media screen and (min-width: 1024px) {
+    .archive-table-scroll { container-type: inline-size; }
+    .archive-table { table-layout: fixed; }
+    .archive-table :is(th, td) { padding-inline: clamp(.375rem, 1cqi, 1rem); overflow-wrap: anywhere; }
+    .archive-table th:first-child { width: 2.5rem; }
+    .archive-table th:nth-child(2) { width: 11%; }
+    .archive-table th:nth-child(3) { width: 20%; }
+    .archive-table th:last-child { width: 16.5rem; }
+    .archive-row-actions { max-width: 100%; flex-wrap: wrap; }
+    .archive-row-actions > * { white-space: nowrap; justify-content: center; }
+    @container (max-width: 65rem) {
+        .archive-table :is(th, td) { padding-inline: .3rem; }
+        .archive-table th { overflow-wrap: normal; }
+        .archive-table th:first-child { width: 2rem; }
+        .archive-table th:nth-child(2) { width: 6rem; }
+        .archive-table th:nth-child(3) { width: 18%; }
+        .archive-table th:nth-child(5) { width: 6.5rem; }
+        .archive-table td:nth-child(5) > span {
+            max-width: 100%;
+            border-radius: .625rem;
+            padding-inline: .5rem;
+            line-height: 1.35;
+            overflow-wrap: normal;
+        }
+        .archive-table th:last-child { width: 8rem; }
+        .archive-row-actions { display: grid; justify-content: stretch; }
+        .archive-row-actions > :is(a, button) { justify-content: center; padding-inline: .375rem; }
+    }
+    .bk-shell select[data-wide-picker]::picker(select) {
+        inline-size: max-content;
+        min-inline-size: min(18rem, calc(100vw - 2rem));
+        max-inline-size: min(30rem, calc(100vw - 2rem));
+        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    }
+    .bk-shell select[data-wide-picker] option { white-space: normal; word-break: normal; overflow-wrap: anywhere; }
+}
+
+@media screen and (max-width: 1023px) {
+    .ticket-panel { container-type: inline-size; }
+    .student-main .ticket-copy-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        padding: .625rem;
+    }
+    .ticket-copy-row > span { white-space: nowrap; font-size: 1rem; letter-spacing: .08em; }
+    .student-main .ticket-copy-row > button { margin: 0; justify-content: center; padding-inline: .625rem; }
+    @container (max-width: 16rem) {
+        .student-main .ticket-copy-row { grid-template-columns: minmax(0, 1fr); text-align: center; }
+    }
+    .report-card-footer { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .5rem; padding-top: .25rem; }
+    .report-card-footer > a { white-space: nowrap; }
+    body.bk-shell #bk-content .report-filter-dialog .filter-fields select { height: 2.375rem; min-height: 2.375rem; padding-block: 0; }
+    body.bk-shell #bk-content .report-filter-dialog select > button { min-height: 0; height: auto; padding: 0; }
+    #bk-content #panel-sekolah .reading-hours > :first-child { align-items: start; flex-direction: column; }
+    #bk-content #panel-sekolah .reading-hours > :first-child > :last-child { border-radius: .5rem; padding: .25rem .5rem; line-height: 1.4; text-wrap: balance; }
+    #bk-content #panel-sekolah .reading-hours > .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+    #bk-content #panel-sekolah .reading-hours :is(input, select) { width: 100%; height: 2.375rem; min-width: 0; }
+    #bk-content #announcement-form > div:last-child button { min-height: 2.5rem; padding: .5rem .625rem; line-height: 1.25; }
+    #bk-content #announcement-form button[type=submit] .material-symbols-outlined { font-size: 1.125rem; line-height: 1; flex: none; }
+    #bk-content .password-guidance, #bk-content .profile-icon-row {
+        display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: .625rem;
+    }
+    #bk-content .account-settings .material-symbols-outlined { flex-shrink: 0; white-space: nowrap; }
+    #bk-content .authenticator-panel { margin: 0; padding: 0; background: transparent; }
+    #bk-content .authenticator-panel .inline-flex { align-self: start; }
+    #bk-content .authenticator-panel .flex:has(> .material-symbols-outlined + div),
+    #bk-content .authenticator-panel .flex:has(> .w-9 + div) { align-items: start; gap: .625rem; }
+    #bk-content .authenticator-panel .w-9, #bk-content .account-settings .w-10:has(> .material-symbols-outlined) { flex: none; }
+    #bk-content .session-metadata { flex-direction: column; align-items: start; gap: .125rem; overflow-wrap: anywhere; }
+    #bk-content .session-metadata > :nth-child(2) { display: none; }
+}
+
+@media screen and (max-width: 639px) {
+    .summary-print-toolbar { flex-wrap: wrap; gap: .625rem; }
+    .print-page { padding: clamp(1rem, 4vw, 1.5rem); overflow-wrap: anywhere; }
+    .summary-print-header { flex-direction: column; align-items: stretch; gap: .875rem; }
+    .summary-print-header > :first-child { align-items: start; gap: .75rem; }
+    .summary-print-header > :last-child { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; text-align: start; }
+    .summary-print-header > :last-child p { margin: 0; }
 }

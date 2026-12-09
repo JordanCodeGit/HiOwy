@@ -51,7 +51,7 @@
             <section class="bk-hover-card case-status rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
                 <h2 class="mb-5 text-sm font-bold uppercase tracking-wide">Status &amp; Penanganan</h2><p class="text-xs text-slate-500">Ditangani oleh</p><p class="mt-1 mb-5 text-sm font-semibold">{{ $report['assigned'] }}</p>
                 @if(session('status'))
-                <div class="mb-4 rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs font-medium text-emerald-800">{{ session('status') }}</div>
+                <div x-data="timedNotice" x-show="open" role="status" class="mb-4 rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs font-medium text-emerald-800">{{ session('status') }}</div>
                 @endif
                 <form method="POST" action="{{ route('kesiswaan.reports.status', $report['id']) }}" class="space-y-3">@csrf
                     <label for="case-status" class="block text-xs font-semibold">Status Kasus</label><select id="case-status" name="status" class="w-full rounded-xl border-slate-200 bg-slate-50 text-sm">@foreach($statuses as $value => $label)@continue($value === 'iseng')<option value="{{ $value }}" @selected($report['status'] === $value)>{{ $label }}</option>@endforeach @if($report['status'] === 'iseng')<option value="iseng" selected>Iseng</option>@endif</select><button type="submit" class="w-full rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary hover:bg-primary-container">Simpan Status</button>

@@ -56,6 +56,7 @@ export function registerBk(Alpine, navigateTo) {
         sidebarOpen: false,
         mobileViewport: false,
         notificationsOpen: false,
+        notificationTimer: null,
         profileOpen: false,
         notificationsRead: false,
         notificationFilter: 'all',
@@ -64,6 +65,10 @@ export function registerBk(Alpine, navigateTo) {
         viewportListener: null,
 
         init() {
+            this.$watch('notificationsOpen', open => {
+                window.clearTimeout(this.notificationTimer);
+                if (open) this.notificationTimer = window.setTimeout(() => { this.notificationsOpen = false; }, 5000);
+            });
             this.mediaQuery = window.matchMedia('(max-width: 1023px)');
             this.mobileViewport = this.mediaQuery.matches;
             this.viewportListener = event => {
@@ -76,6 +81,7 @@ export function registerBk(Alpine, navigateTo) {
             } catch { /* Preview controls also work without browser storage. */ }
         },
         destroy() {
+            window.clearTimeout(this.notificationTimer);
             this.mediaQuery?.removeEventListener('change', this.viewportListener);
         },
         closeOverlays() {
@@ -1036,6 +1042,7 @@ export function registerBk(Alpine, navigateTo) {
         previewAuthor: '',
         previewDate: '',
         toastMessage: '',
+        toastTimer: null,
         showToast: false,
 
         init() {
@@ -1100,7 +1107,7 @@ export function registerBk(Alpine, navigateTo) {
                     this.notify(data.message);
                 } else {
                     checkbox.checked = originalState;
-                    alert('Gagal memperbarui status tayang materi.');
+                    this.notify('Gagal memperbarui status tayang materi.');
                 }
             } catch (err) {
                 checkbox.checked = originalState;
@@ -1111,7 +1118,8 @@ export function registerBk(Alpine, navigateTo) {
         notify(msg) {
             this.toastMessage = msg;
             this.showToast = true;
-            setTimeout(() => { this.showToast = false; }, 3500);
+            window.clearTimeout(this.toastTimer);
+            this.toastTimer = window.setTimeout(() => { this.showToast = false; }, 5000);
         },
 
         matchesFilter(item) {
@@ -1170,6 +1178,44 @@ export function registerBk(Alpine, navigateTo) {
         internalNote: '',
         archiveReason: 'selesai',
         loading: false,
+
+        conversationTimer: null,
+        refreshingConversation: false,
+        lastDesktopMessages: null,
+        lastMobileMessages: null,
+
+        init() {
+            this.conversationTimer = window.setInterval(() => this.refreshConversation(), 3000);
+        },
+
+        destroy() {
+            window.clearInterval(this.conversationTimer);
+        },
+
+        async refreshConversation() {
+            if (this.refreshingConversation || this.loading || document.hidden) return;
+            this.refreshingConversation = true;
+            try {
+                const res = await fetch(config.conversationUrl, { headers: { Accept: 'application/json' }, cache: 'no-store' });
+                if (!res.ok) {
+                    if ([401, 403, 404].includes(res.status)) window.clearInterval(this.conversationTimer);
+                    return;
+                }
+                const { desktop, mobile } = await res.json();
+                if (desktop !== this.lastDesktopMessages) {
+                    this.$refs.desktopMessages.innerHTML = desktop;
+                    this.lastDesktopMessages = desktop;
+                }
+                if (mobile !== this.lastMobileMessages) {
+                    this.$root.querySelector('[data-mobile-messages]').innerHTML = mobile;
+                    this.lastMobileMessages = mobile;
+                }
+            } catch {
+                // Keep the current conversation visible until the next refresh.
+            } finally {
+                this.refreshingConversation = false;
+            }
+        },
 
         openForward() {
             this.summary = '';

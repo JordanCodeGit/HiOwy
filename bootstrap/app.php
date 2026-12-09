@@ -25,6 +25,7 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        $exceptions->dontFlash(['ticket_password', 'ticket_password_confirmation']);
         $exceptions->render(function (QueryException $exception, Request $request): JsonResponse|RedirectResponse|null {
             if (! $request->routeIs('public.report.store', 'public.training.store')) {
                 return null;

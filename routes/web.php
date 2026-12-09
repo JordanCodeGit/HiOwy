@@ -57,6 +57,7 @@ Route::prefix('bk')->name('bk.')->middleware(['auth', '2fa', 'role:bk'])->group(
     Route::get('/reports/{id}', [BkReportController::class, 'show'])->whereNumber('id')->name('reports.show');
     Route::post('/reports/{id}/status', [BkReportController::class, 'updateStatus'])->whereNumber('id')->name('reports.status');
     Route::post('/reports/{id}/category', [BkReportController::class, 'updateCategory'])->whereNumber('id')->name('reports.category');
+    Route::get('/reports/{id}/conversation', [BkReportController::class, 'conversation'])->whereNumber('id')->name('reports.conversation');
     Route::post('/reports/{id}/reply', [BkReportController::class, 'storeCounselorReply'])->whereNumber('id')->name('reports.reply');
     Route::post('/reports/{id}/note', [BkReportController::class, 'storeInternalNote'])->whereNumber('id')->name('reports.note');
     Route::post('/reports/{id}/forward', [BkReportController::class, 'forwardToWalas'])->whereNumber('id')->name('reports.forward');
@@ -128,7 +129,7 @@ Route::middleware('public.nocache')->group(function () {
     Route::get('/s/lapor', [BkManageController::class, 'showPublicReport'])->name('public.report');
     Route::post('/s/lapor', [BkManageController::class, 'storePublicReport'])->name('public.report.store');
     Route::post('/s/lapor/ticket-password', [BkManageController::class, 'setTicketPassword'])->name('public.report.password');
-    Route::match(['get', 'post'], '/s/lapor/track', [BkManageController::class, 'trackReport'])->name('public.report.track');
+    Route::post('/s/lapor/track', [BkManageController::class, 'trackReport'])->name('public.report.track');
     Route::post('/s/lapor/track/reply', [BkManageController::class, 'replyReport'])->name('public.report.reply');
     Route::get('/latihan', [BkManageController::class, 'showTrainingReport'])->name('public.training');
     Route::post('/latihan', [BkManageController::class, 'storeTrainingReport'])->name('public.training.store');

@@ -54,7 +54,7 @@
                 <div class="mt-5 space-y-4">
                     @forelse($stats['by_category'] as $row)
                     <div>
-                        <div class="flex justify-between gap-4 text-sm">
+                        <div class="stat-distribution-row text-sm">
                             <span>{{ $row['label'] }}</span>
                             <span class="font-semibold">{{ $row['display'] }} <span class="text-xs text-slate-400">({{ $row['pct'] }}%)</span></span>
                         </div>
@@ -71,7 +71,7 @@
             <section class="bk-hover-card rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-3">
                 <h2 class="text-base font-bold">Menurut Peran Pelapor</h2>
                 @forelse($stats['by_role'] as $row)
-                <div class="flex justify-between text-xs p-2.5 rounded-lg bg-slate-50"><span>{{ $row['label'] }}</span><strong>{{ $row['display'] }} ({{ $row['pct'] }}%)</strong></div>
+                <div class="stat-distribution-row text-xs p-2.5 rounded-lg bg-slate-50"><span>{{ $row['label'] }}</span><strong>{{ $row['display'] }} ({{ $row['pct'] }}%)</strong></div>
                 @empty
                 <p class="text-xs text-slate-500">Belum ada data.</p>
                 @endforelse
@@ -79,7 +79,7 @@
             <section class="bk-hover-card rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-3">
                 <h2 class="text-base font-bold">Menurut Tempat Kejadian</h2>
                 @forelse($stats['by_location'] as $row)
-                <div class="flex justify-between text-xs p-2.5 rounded-lg bg-slate-50"><span>{{ $row['label'] }}</span><strong>{{ $row['display'] }} ({{ $row['pct'] }}%)</strong></div>
+                <div class="stat-distribution-row text-xs p-2.5 rounded-lg bg-slate-50"><span>{{ $row['label'] }}</span><strong>{{ $row['display'] }} ({{ $row['pct'] }}%)</strong></div>
                 @empty
                 <p class="text-xs text-slate-500">Belum ada data.</p>
                 @endforelse
@@ -87,7 +87,7 @@
             <section class="bk-hover-card rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-3">
                 <h2 class="text-base font-bold">Menurut Tingkat Urgensi</h2>
                 @foreach($stats['by_urgency'] as $row)
-                <div class="flex justify-between text-xs p-2.5 rounded-lg bg-slate-50"><span>{{ $row['label'] }}</span><strong>{{ $row['display'] }} ({{ $row['pct'] }}%)</strong></div>
+                <div class="stat-distribution-row text-xs p-2.5 rounded-lg bg-slate-50"><span>{{ $row['label'] }}</span><strong>{{ $row['display'] }} ({{ $row['pct'] }}%)</strong></div>
                 @endforeach
             </section>
         </div>

@@ -196,7 +196,7 @@
                 <div class="flex items-center gap-3 pt-2">
                     <button class="flex-1 py-3 px-4 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg font-semibold shadow-md hover:bg-primary-container transition-all flex items-center justify-center gap-2 cursor-pointer" type="submit">
                         <span class="material-symbols-outlined text-lg" x-text="isEditing ? 'edit_note' : 'save'">save</span>
-                        <span x-text="isEditing ? 'Perbarui Pengumuman' : 'Simpan Pengumuman'">Simpan Pengumuman</span>
+                        <span class="hidden lg:inline" x-text="isEditing ? 'Perbarui Pengumuman' : 'Simpan Pengumuman'">Simpan Pengumuman</span><span class="lg:hidden">Simpan</span>
                     </button>
                     <button class="px-5 py-3 rounded-xl bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high font-label-lg text-label-lg transition-all cursor-pointer" type="button" @click="$refs.editor.close()">
                         Batal

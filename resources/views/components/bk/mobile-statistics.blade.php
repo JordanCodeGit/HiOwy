@@ -18,7 +18,7 @@
       <div class="row-between"><strong style="font-size:14px;">{{ $title }}</strong><span class="pill soft">Total {{ $stats['total_display'] }} Kasus</span></div>
       <div style="font-size:11px;color:var(--muted);margin-top:-4px;">{{ $subtitle }}</div>
       @forelse($rows as $row)<div style="display:flex;flex-direction:column;gap:4px;">
-        <div class="row-between" style="font-size:11.5px;"><strong>{{ $row['label'] }}</strong><strong style="color:{{ ['var(--blue)','var(--emerald)','var(--amber)','var(--rose)'][$loop->index % 4] }};">{{ $row['display'] }} ({{ $row['pct'] }}%)</strong></div>
+        <div class="stat-distribution-row" style="font-size:11.5px;"><strong>{{ $row['label'] }}</strong><strong style="color:{{ ['var(--blue)','var(--emerald)','var(--amber)','var(--rose)'][$loop->index % 4] }};">{{ $row['display'] }} ({{ $row['pct'] }}%)</strong></div>
         <div class="bar-track"><div class="bar-fill" style="width:{{ $row['pct'] }}%;background:{{ ['var(--blue)','var(--emerald)','var(--amber)','var(--rose)'][$loop->index % 4] }};"></div></div>
       </div>@empty<p>Belum ada data.</p>@endforelse
     </div>

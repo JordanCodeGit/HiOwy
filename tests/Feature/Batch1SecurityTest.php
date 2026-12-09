@@ -136,7 +136,7 @@ class Batch1SecurityTest extends TestCase
         IncidentCategory::create(['label' => 'Bullying Verbal', 'active' => true, 'visible_to_kesiswaan' => true]);
         IncidentLocation::create(['label' => 'Ruang Kelas', 'active' => true]);
 
-        $res = $this->postJson('/s/lapor', [
+        $payload = [
             'category' => 'Bullying Verbal',
             'location' => 'Ruang Kelas',
             'involved_parties' => 'Teman sekelas',
@@ -147,7 +147,10 @@ class Batch1SecurityTest extends TestCase
             'reporter_name' => 'Budi',
             'reporter_class' => '7B',
             'reporter_contact' => '08123456789',
-        ]);
+        ];
+        $this->postJson('/s/lapor', array_replace($payload, ['reporter_contact' => '08abc123']))
+            ->assertUnprocessable()->assertJsonValidationErrors('reporter_contact');
+        $res = $this->postJson('/s/lapor', $payload);
 
         $res->assertOk()->assertJsonPath('success', true);
         $code = $res->json('ticket_code');
@@ -174,7 +177,9 @@ class Batch1SecurityTest extends TestCase
         $this->assertFileDoesNotExist(storage_path('framework/qr_scans.txt'));
 
         // Valid tracking response must NOT contain urgency, notes, H:i, or fake default text
-        $track = $this->postJson('/s/lapor/track', ['ticket_code' => $code]);
+        $credentials = ['ticket_code' => $code, 'ticket_password' => 'privat123'];
+        $this->postJson('/s/lapor/ticket-password', $credentials + ['ticket_password_confirmation' => 'privat123'])->assertOk();
+        $track = $this->postJson('/s/lapor/track', $credentials);
         $track->assertOk()
             ->assertJsonPath('success', true)
             ->assertJsonPath('ticket.status', 'belum_dibaca')
@@ -184,9 +189,9 @@ class Batch1SecurityTest extends TestCase
 
         // 5 failed attempts trigger rate limit (429) on 6th attempt
         for ($i = 0; $i < 5; $i++) {
-            $this->postJson('/s/lapor/track', ['ticket_code' => '2222222222'])->assertStatus(404);
+            $this->postJson('/s/lapor/track', ['ticket_code' => '2222222222', 'ticket_password' => 'privat123'])->assertUnauthorized();
         }
-        $this->postJson('/s/lapor/track', ['ticket_code' => '2222222222'])->assertStatus(429);
+        $this->postJson('/s/lapor/track', ['ticket_code' => '2222222222', 'ticket_password' => 'privat123'])->assertStatus(429);
     }
 
     public function test_guest_opening_report_does_not_mark_it_read_and_qr_stats_route_removed(): void

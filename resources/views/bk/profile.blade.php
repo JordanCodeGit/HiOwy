@@ -250,7 +250,7 @@
 </div>
 </div>
 
-<div class="p-3 rounded-lg bg-surface-container text-on-surface-variant font-body-sm text-body-sm flex items-center gap-2">
+<div class="password-guidance p-3 rounded-lg bg-surface-container text-on-surface-variant font-body-sm text-body-sm flex items-center gap-2">
 <span class="material-symbols-outlined text-outline text-[18px]">verified</span>
 <span>Kriteria ketat: Minimal 10 karakter kombinasi huruf kapital, kecil, angka, dan simbol khusus.</span>
 </div>

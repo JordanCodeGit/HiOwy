@@ -123,6 +123,20 @@ class BkReportController extends Controller
         return view('bk.report', compact('report', 'counselors', 'categories', 'waliKelasList'));
     }
 
+    public function conversation(int $id): JsonResponse
+    {
+        $report = StudentReport::findOrFail($id);
+        Gate::authorize('viewBk', $report);
+
+        $report->messages()->where('sender', 'reporter')->whereNull('read_at')->update(['read_at' => now()]);
+        $report->load('messages.user');
+
+        return response()->json([
+            'desktop' => view('components.bk.conversation-messages', ['report' => $report, 'mobile' => false])->render(),
+            'mobile' => view('components.bk.conversation-messages', ['report' => $report, 'mobile' => true])->render(),
+        ])->header('Cache-Control', 'private, no-store');
+    }
+
     /**
      * Fallback route untuk /bk/reports/preview.
      */

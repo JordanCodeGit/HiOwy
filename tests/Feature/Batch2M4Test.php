@@ -33,6 +33,7 @@ class Batch2M4Test extends TestCase
         $plainCode = TicketCodeService::generateCode(10);
         $report = StudentReport::create([
             'ticket_hash' => TicketCodeService::hash($plainCode),
+            'ticket_password_hash' => Hash::make('privat123'),
             'category' => 'Bullying Fisik',
             'location' => 'Kantin',
             'urgency' => 'Sedang',
@@ -62,13 +63,14 @@ class Batch2M4Test extends TestCase
         // 3. Pelapor membalas via /s/lapor/track/reply memakai kode tiket asli
         $this->postJson('/s/lapor/track/reply', [
             'ticket_code' => $plainCode,
+            'ticket_password' => 'privat123',
             'body' => 'Baik bu, saya ingin konsultasi besok.',
         ])->assertOk()
             ->assertJson(['success' => true])
             ->assertJsonCount(2, 'messages');
 
         // 4. Endpoint tracking publik hanya mengembalikan status & pesan (tanpa urgency/notes/hash)
-        $trackRes = $this->getJson('/s/lapor/track?ticket_code='.$plainCode)
+        $trackRes = $this->postJson('/s/lapor/track', ['ticket_code' => $plainCode, 'ticket_password' => 'privat123'])
             ->assertOk()
             ->assertJsonPath('success', true)
             ->assertJsonCount(2, 'ticket.messages');

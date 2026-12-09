@@ -99,6 +99,7 @@
                     <strong class="text-emerald-900">Data yang disimpan</strong>
                     <ul class="mt-1 list-disc pl-4">
                         <li>Jenis, tempat, tanggal, dan bagian hari kejadian.</li>
+                        <li>Jam kirim pesan lanjutan di percakapan dengan BK (WIB).</li>
                         <li>Peranmu dan ceritamu. Isi cerita dienkripsi.</li>
                         <li>Nama, kelas, dan kontak hanya jika kamu ingin dihubungi BK.</li>
                     </ul>
@@ -185,7 +186,7 @@
 
             <!-- Layar Sukses Setelah Pengiriman (Wajib Salin Kode Terlebih Dahulu) -->
             <div x-cloak x-show="submitted" class="bg-surface-container-lowest rounded-3xl border border-surface-container p-6 sm:p-8 text-center flex flex-col items-center gap-4 shadow-sm animate-in fade-in zoom-in-95 duration-200">
-                <div class="w-24 h-24 rounded-3xl bg-emerald-50 border border-emerald-200 flex items-center justify-center p-2 shadow-xs">
+                <div class="size-24">
                     <img src="{{ asset('maskot_owy/red/maskot_5-512.webp') }}" loading="lazy" alt="Owy merayakan aduan berhasil terkirim" class="w-full h-full object-contain owy-float">
                 </div>
                 <div class="flex flex-col gap-1">
@@ -199,7 +200,7 @@
                 </div>
 
                 <!-- Kotak Kode Tiket + Wajib Salin & Buat Password Private -->
-                <div class="w-full max-w-md p-5 bg-surface-container-low rounded-2xl border border-surface-container flex flex-col gap-3.5 my-1 text-left">
+                <div class="ticket-panel w-full max-w-md p-5 bg-surface-container-low rounded-2xl border border-surface-container flex flex-col gap-3.5 my-1 text-left">
                     <div class="flex flex-col gap-2.5 pb-3.5 border-b border-surface-container/80">
                         <div class="flex items-center justify-between gap-2">
                             <span class="text-xs font-semibold text-on-surface-variant">1. Kode Laporan Kamu</span>
@@ -240,13 +241,13 @@
                                 Lindungi kode tiketmu dengan password (minimal 4 karakter, bebas berupa PIN atau kata yang mudah diingat). Password ini tidak diketahui siapa pun termasuk Guru BK.
                             </p>
                             <div class="relative">
-                                <input :type="showTicketPassword ? 'text' : 'password'" x-model="ticketPassword" @input="ticketPasswordError = ''" minlength="4" maxlength="64" autocomplete="new-password" placeholder="Buat password tiket (min. 4 karakter)" class="w-full pl-3.5 pr-10 py-2.5 bg-white text-slate-800 rounded-xl text-xs border border-blue-200 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <input :type="showTicketPassword ? 'text' : 'password'" x-model="ticketPassword" required @input="ticketPasswordError = ''" minlength="4" maxlength="64" autocomplete="new-password" placeholder="Buat password tiket (min. 4 karakter)" class="w-full pl-3.5 pr-10 py-2.5 bg-white text-slate-800 rounded-xl text-xs border border-blue-200 focus:ring-2 focus:ring-blue-500 focus:outline-none">
                                 <button type="button" @click="showTicketPassword = !showTicketPassword" aria-label="Tampilkan atau sembunyikan password" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
                                     <span class="material-symbols-outlined text-[18px]" x-text="showTicketPassword ? 'visibility_off' : 'visibility'">visibility</span>
                                 </button>
                             </div>
                             <div class="relative">
-                                <input :type="showTicketPasswordConfirm ? 'text' : 'password'" x-model="ticketPasswordConfirm" @input="ticketPasswordError = ''" minlength="4" maxlength="64" autocomplete="new-password" placeholder="Ulangi password tiket" class="w-full pl-3.5 pr-10 py-2.5 bg-white text-slate-800 rounded-xl text-xs border border-blue-200 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <input :type="showTicketPasswordConfirm ? 'text' : 'password'" x-model="ticketPasswordConfirm" required @input="ticketPasswordError = ''" minlength="4" maxlength="64" autocomplete="new-password" placeholder="Ulangi password tiket" class="w-full pl-3.5 pr-10 py-2.5 bg-white text-slate-800 rounded-xl text-xs border border-blue-200 focus:ring-2 focus:ring-blue-500 focus:outline-none">
                                 <button type="button" @click="showTicketPasswordConfirm = !showTicketPasswordConfirm" aria-label="Tampilkan atau sembunyikan konfirmasi password" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
                                     <span class="material-symbols-outlined text-[18px]" x-text="showTicketPasswordConfirm ? 'visibility_off' : 'visibility'">visibility</span>
                                 </button>
@@ -628,7 +629,7 @@
                                 </div>
                                 <div class="flex flex-col gap-1">
                                     <label class="text-[11px] font-bold text-slate-700">No. WhatsApp <span class="font-normal text-slate-500">(Opsional)</span></label>
-                                    <input type="text" x-model="reporterContact" maxlength="64" placeholder="Boleh dikosongkan" class="w-full px-3 py-2.5 bg-white rounded-xl text-xs border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                    <input type="tel" inputmode="numeric" pattern="[0-9]*" :value="reporterContact" @input="reporterContact = $event.target.value = $event.target.value.replace(/[^0-9]/g, '')" maxlength="64" placeholder="Boleh dikosongkan" class="w-full px-3 py-2.5 bg-white rounded-xl text-xs border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none">
                                 </div>
                             </div>
                         </div>
@@ -711,11 +712,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div class="relative">
                         <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg">tag</span>
-                        <input type="text" x-model="searchCode" @input="ticketData = null; hasTrackedTicket = false; trackError = ''" required maxlength="16" aria-label="Kode laporan" placeholder="Kode laporan 10 karakter" class="w-full pl-10 pr-4 py-3 bg-surface-container-low text-slate-800 rounded-xl text-xs sm:text-sm border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none uppercase font-mono tracking-wider">
+                        <input type="text" x-model="searchCode" @input="ticketData = null; trackError = ''" required maxlength="16" aria-label="Kode laporan" placeholder="Kode laporan 10 karakter" class="w-full pl-10 pr-4 py-3 bg-surface-container-low text-slate-800 rounded-xl text-xs sm:text-sm border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none uppercase font-mono tracking-wider">
                     </div>
                     <div class="relative">
                         <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg">lock</span>
-                        <input :type="showSearchPassword ? 'text' : 'password'" x-model="searchPassword" @input="ticketData = null; hasTrackedTicket = false; trackError = ''" maxlength="64" autocomplete="off" aria-label="Password tiket" placeholder="Password tiket (kosongkan jika tiket lama)" class="w-full pl-10 pr-10 py-3 bg-surface-container-low text-slate-800 rounded-xl text-xs sm:text-sm border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        <input :type="showSearchPassword ? 'text' : 'password'" x-ref="trackPassword" x-model="searchPassword" @input="ticketData = null; trackError = ''" maxlength="64" autocomplete="off" aria-label="Password tiket" placeholder="Masukkan password tiket" required class="w-full pl-10 pr-10 py-3 bg-surface-container-low text-slate-800 rounded-xl text-xs sm:text-sm border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none">
                         <button type="button" @click="showSearchPassword = !showSearchPassword" aria-label="Tampilkan atau sembunyikan password tiket" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
                             <span class="material-symbols-outlined text-[18px]" x-text="showSearchPassword ? 'visibility_off' : 'visibility'">visibility</span>
                         </button>
@@ -815,7 +816,7 @@
                             </div>
                             <p class="text-xs text-slate-700 leading-relaxed whitespace-pre-line" x-text="msg.body"></p>
                             <div class="flex items-center justify-end gap-1.5 text-[10px] text-slate-500">
-                                <template x-if="msg.sender === 'bk' && msg.time">
+                                <template x-if="msg.time">
                                     <span x-text="msg.time"></span>
                                 </template>
                                 <template x-if="msg.sender === 'reporter' && msg.is_read && msg.read_time">
@@ -933,6 +934,9 @@
                 showPrivacy = true;
             }
 
+            const receipt = saved.receipt;
+            const hasReceipt = typeof receipt?.code === 'string' && /^[A-Z0-9]{10}$/.test(receipt.code);
+
             const restoredStep = Math.min(8, Math.max(1, Number(saved.currentStep) || 1));
 
             return {
@@ -941,23 +945,23 @@
                 currentStep: restoredStep,
                 maxReachedStep: Math.min(8, Math.max(restoredStep, Number(saved.maxReachedStep) || 1)),
                 totalSteps: 8,
-                submitted: false,
-                ticketCopied: false,
+                submitted: hasReceipt,
+                ticketCopied: hasReceipt && receipt.copied === true,
                 ticketPassword: '',
                 ticketPasswordConfirm: '',
                 showTicketPassword: false,
                 showTicketPasswordConfirm: false,
                 savingTicketPassword: false,
-                ticketPasswordSaved: false,
+                ticketPasswordSaved: hasReceipt && receipt.protected === true,
                 ticketPasswordError: '',
                 submitting: false,
                 tracking: false,
                 errorMessage: '',
                 trackError: '',
-                ticketCode: '',
-                submittedCategoryLabel: '',
-                submittedLocationLabel: '',
-                submittedAnonymous: true,
+                ticketCode: hasReceipt ? receipt.code : '',
+                submittedCategoryLabel: hasReceipt ? receipt.category : '',
+                submittedLocationLabel: hasReceipt ? receipt.location : '',
+                submittedAnonymous: hasReceipt ? receipt.anonymous : true,
 
                 // Form fields (dipulihkan dari sessionStorage saat refresh)
                 category: typeof saved.category === 'string' ? saved.category : '',
@@ -976,13 +980,16 @@
                 isAnonymous: typeof saved.isAnonymous === 'boolean' ? saved.isAnonymous : true,
                 reporterName: typeof saved.reporterName === 'string' ? saved.reporterName : '',
                 reporterClass: typeof saved.reporterClass === 'string' ? saved.reporterClass : '',
-                reporterContact: typeof saved.reporterContact === 'string' ? saved.reporterContact : '',
+                reporterContact: typeof saved.reporterContact === 'string' ? saved.reporterContact.replace(/[^0-9]/g, '') : '',
 
                 // Tracking tab (dipulihkan saat refresh)
                 searchCode: typeof saved.searchCode === 'string' ? saved.searchCode : '',
-                searchPassword: typeof saved.searchPassword === 'string' ? saved.searchPassword : '',
+                searchPassword: '',
                 showSearchPassword: false,
-                hasTrackedTicket: Boolean(saved.hasTrackedTicket),
+                refreshTimer: null,
+                refreshingTicket: false,
+                replyVersion: 0,
+                replyNoticeTimer: null,
                 ticketData: null,
                 get ticketStep() {
                     if (this.ticketData?.archived) return 4;
@@ -1004,7 +1011,7 @@
                         'urgency', 'dangerConfirmed', 'reporterRole',
                         'incidentDate', 'incidentDateUnknown', 'incidentTime', 'customIncidentTime',
                         'story', 'isAnonymous', 'reporterName', 'reporterClass', 'reporterContact',
-                        'searchCode', 'searchPassword', 'replyBody', 'hasTrackedTicket'
+                        'searchCode', 'replyBody', 'ticketCopied', 'ticketPasswordSaved', 'submitted'
                     ];
                     persistedKeys.forEach((key) => {
                         this.$watch(key, () => this.persistDraftState());
@@ -1012,15 +1019,23 @@
 
                     window.addEventListener('beforeunload', () => this.persistDraftState());
 
-                    if (this.activeTab === 'track' && this.hasTrackedTicket && this.searchCode.trim().length >= 10) {
-                        this.searchTicket();
-                    }
+                    this.persistDraftState();
+                    this.refreshTimer = window.setInterval(() => {
+                        if (!document.hidden && this.activeTab === 'track' && this.ticketData && !this.replying) {
+                            this.searchTicket(true);
+                        }
+                    }, 3000);
                     const preloadNextPose = step => {
                         const next = stepMetaMap[step + 1];
                         if (next) new Image().src = next.image;
                     };
                     if (this.activeTab === 'form') preloadNextPose(this.currentStep);
                     this.$watch('currentStep', preloadNextPose);
+                },
+
+                destroy() {
+                    window.clearInterval(this.refreshTimer);
+                    window.clearTimeout(this.replyNoticeTimer);
                 },
 
                 persistDraftState() {
@@ -1046,9 +1061,12 @@
                             reporterClass: this.reporterClass,
                             reporterContact: this.reporterContact,
                             searchCode: this.searchCode,
-                            searchPassword: this.searchPassword,
+                            receipt: this.submitted ? {
+                                code: this.ticketCode, copied: this.ticketCopied, protected: this.ticketPasswordSaved,
+                                category: this.submittedCategoryLabel, location: this.submittedLocationLabel,
+                                anonymous: this.submittedAnonymous,
+                            } : null,
                             replyBody: this.replyBody,
-                            hasTrackedTicket: this.hasTrackedTicket,
                         }));
                     } catch (e) {}
                 },
@@ -1061,6 +1079,10 @@
 
                 switchTab(tab) {
                     if (this.activeTab === tab) return;
+                    if (tab !== 'track') {
+                        this.searchPassword = '';
+                        this.ticketData = null;
+                    }
                     this.activeTab = tab;
                     this.errorMessage = '';
                     this.persistDraftState();
@@ -1080,6 +1102,9 @@
                 },
 
                 quickExit() {
+                    this.submitted = false;
+                    this.ticketCode = '';
+                    this.ticketData = null;
                     this.wipeClientState();
                     this.searchCode = '';
                     this.searchPassword = '';
@@ -1323,6 +1348,8 @@
                         const data = await response.json();
                         if (response.ok && data.success) {
                             this.ticketPasswordSaved = true;
+                            this.ticketPassword = '';
+                            this.ticketPasswordConfirm = '';
                             this.ticketPasswordError = '';
                         } else {
                             const firstErr = data.errors ? Object.values(data.errors).flat()[0] : null;
@@ -1377,12 +1404,12 @@
                 goToTrack(code) {
                     if (!this.ticketCopied || !this.ticketPasswordSaved) return;
                     this.searchCode = code;
-                    this.searchPassword = this.ticketPassword;
+                    this.searchPassword = '';
                     this.ticketPassword = '';
                     this.ticketPasswordConfirm = '';
                     this.switchTab('track');
                     this.submitted = false;
-                    this.searchTicket();
+                    this.$nextTick(() => this.$refs.trackPassword?.focus());
                 },
 
                 resetForm() {
@@ -1400,12 +1427,17 @@
                     this.scrollToFormTop();
                 },
 
-                async searchTicket() {
-                    if (!this.searchCode || this.tracking) return;
+                async searchTicket(background = false) {
+                    if (!this.searchCode || !this.searchPassword || this.tracking || this.refreshingTicket) return;
                     const requestedCode = this.searchCode;
-                    this.tracking = true;
-                    this.trackError = '';
-                    this.ticketData = null;
+                    const requestedPassword = this.searchPassword;
+                    const version = this.replyVersion;
+                    this.refreshingTicket = true;
+                    if (!background) {
+                        this.tracking = true;
+                        this.trackError = '';
+                        this.ticketData = null;
+                    }
 
                     try {
                         const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
@@ -1424,26 +1456,31 @@
 
                         const data = await response.json();
 
-                        if (requestedCode !== this.searchCode) return;
+                        if (requestedCode !== this.searchCode || requestedPassword !== this.searchPassword ||
+                            version !== this.replyVersion || this.activeTab !== 'track') return;
 
                         if (response.ok && data.success) {
                             this.ticketData = data.ticket;
-                            this.hasTrackedTicket = true;
-                            this.persistDraftState();
+                            if (!background) this.persistDraftState();
                         } else {
-                            this.hasTrackedTicket = false;
+                            if (background && response.status >= 500) return;
+                            this.ticketData = null;
                             this.trackError = data.message || 'Nomor tiket tidak ditemukan.';
                         }
                     } catch (error) {
                         console.error('Tracking error:', error);
-                        this.trackError = 'Gagal melacak tiket. Periksa koneksi jaringan Anda.';
+                        if (!background) this.trackError = 'Gagal melacak tiket. Periksa koneksi jaringan Anda.';
                     } finally {
                         this.tracking = false;
+                        this.refreshingTicket = false;
                     }
                 },
 
                 async sendReporterReply() {
                     if (!this.searchCode || !this.replyBody.trim() || this.replying) return;
+                    const requestedTicket = this.searchCode;
+                    const requestedPassword = this.searchPassword;
+                    this.replyVersion++;
                     this.replying = true;
                     this.replyError = '';
                     this.replySuccess = '';
@@ -1465,8 +1502,11 @@
                         });
 
                         const data = await response.json();
+                        if (requestedTicket !== this.searchCode || requestedPassword !== this.searchPassword || !this.ticketData) return;
                         if (response.ok && data.success) {
                             this.replyBody = '';
+                            window.clearTimeout(this.replyNoticeTimer);
+                            this.replyNoticeTimer = window.setTimeout(() => { this.replySuccess = ''; }, 5000);
                             this.replySuccess = data.message || 'Balasan terkirim ke Guru BK.';
                             this.persistDraftState();
                             if (data.messages && this.ticketData) {

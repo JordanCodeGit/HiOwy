@@ -21,7 +21,7 @@
 </head>
 <body class="bg-slate-100 text-slate-800 font-body-md min-h-screen py-8 px-4 antialiased">
     <!-- Top Action Bar -->
-    <div class="no-print max-w-4xl mx-auto mb-6 flex items-center justify-between gap-4 bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+    <div class="summary-print-toolbar no-print max-w-4xl mx-auto mb-6 flex items-center justify-between gap-4 bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
         <a href="{{ route('walas.summary', $summary['id']) }}" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-blue-600 transition-colors">
             <span class="material-symbols-outlined text-[18px]">arrow_back</span>
             <span>Kembali ke Ringkasan</span>
@@ -37,9 +37,9 @@
     <!-- Printable Sheet -->
     <div class="print-page max-w-4xl mx-auto bg-white rounded-2xl shadow-lg border border-slate-200 p-8 sm:p-12">
         <!-- Header -->
-        <div class="border-b-2 border-slate-900 pb-6 mb-6 flex items-center justify-between gap-4">
+        <div class="summary-print-header border-b-2 border-slate-900 pb-6 mb-6 flex items-center justify-between gap-4">
             <div class="flex items-center gap-4">
-                <div class="w-14 h-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-bold text-2xl tracking-tighter shadow-sm">
+                <div class="w-14 h-14 shrink-0 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-bold text-2xl tracking-tighter shadow-sm">
                     Hi!
                 </div>
                 <div>

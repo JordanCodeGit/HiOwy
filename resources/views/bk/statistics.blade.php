@@ -125,7 +125,7 @@ Data agregat {{ $schoolConfig['school_name'] ?? 'SMP Telkom Purwokerto' }} tanpa
 <div class="flex flex-col gap-3">
 @forelse($stats['by_category'] as $row)
 <div class="flex flex-col gap-1.5 p-3 rounded-xl bg-surface-container-low/40">
-<div class="flex items-center justify-between text-xs font-semibold text-on-surface">
+<div class="stat-distribution-row text-xs font-semibold text-on-surface">
 <span>{{ $row['label'] }}</span>
 <span>{{ $row['display'] }} ({{ $row['pct'] }}%)</span>
 </div>
@@ -181,7 +181,7 @@ Data agregat {{ $schoolConfig['school_name'] ?? 'SMP Telkom Purwokerto' }} tanpa
 </div>
 <div class="flex flex-col gap-2.5">
 @forelse($stats['by_role'] as $row)
-<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low/50 text-xs">
+<div class="stat-distribution-row p-2.5 rounded-lg bg-surface-container-low/50 text-xs">
 <span class="font-semibold text-on-surface">{{ $row['label'] }}</span>
 <span class="font-bold text-secondary">{{ $row['display'] }} ({{ $row['pct'] }}%)</span>
 </div>
@@ -198,7 +198,7 @@ Data agregat {{ $schoolConfig['school_name'] ?? 'SMP Telkom Purwokerto' }} tanpa
 </div>
 <div class="flex flex-col gap-2.5">
 @forelse($stats['by_location'] as $row)
-<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low/50 text-xs">
+<div class="stat-distribution-row p-2.5 rounded-lg bg-surface-container-low/50 text-xs">
 <span class="font-semibold text-on-surface">{{ $row['label'] }}</span>
 <span class="font-bold text-secondary">{{ $row['display'] }} ({{ $row['pct'] }}%)</span>
 </div>
@@ -215,7 +215,7 @@ Data agregat {{ $schoolConfig['school_name'] ?? 'SMP Telkom Purwokerto' }} tanpa
 </div>
 <div class="flex flex-col gap-2.5">
 @foreach($stats['by_urgency'] as $row)
-<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low/50 text-xs">
+<div class="stat-distribution-row p-2.5 rounded-lg bg-surface-container-low/50 text-xs">
 <span class="font-semibold text-on-surface">{{ $row['label'] }}</span>
 <span class="font-bold text-secondary">{{ $row['display'] }} ({{ $row['pct'] }}%)</span>
 </div>

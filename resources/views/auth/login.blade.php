@@ -20,7 +20,7 @@
         @endif
 
         @if (session('status'))
-            <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center gap-3 text-body-sm shadow-xs">
+            <div x-data="timedNotice" x-show="open" role="status" class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center gap-3 text-body-sm shadow-xs">
                 <span class="material-symbols-outlined text-title-md shrink-0">check_circle</span>
                 <div class="flex-1 font-medium">
                     {{ session('status') }}

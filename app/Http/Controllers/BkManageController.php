@@ -802,7 +802,7 @@ class BkManageController extends Controller
             'is_training' => ['nullable'],
             'reporter_name' => [$isAnonymous ? 'nullable' : 'required', 'string', 'max:120'],
             'reporter_class' => [$isAnonymous ? 'nullable' : 'required', 'string', 'max:32'],
-            'reporter_contact' => ['nullable', 'string', 'max:64'],
+            'reporter_contact' => ['nullable', 'string', 'max:64', 'regex:/\A[0-9]+\z/'],
         ], [
             'category.required' => 'Pilih jenis kejadian yang terjadi.',
             'location.required' => 'Pilih titik lokasi kejadian.',
@@ -810,6 +810,7 @@ class BkManageController extends Controller
             'story.min' => 'Ceritakan kejadian dengan sedikit lebih rinci (minimal 5 karakter).',
             'story.max' => "Panjang cerita maksimal {$storyMax} karakter.",
             'reporter_name.required' => 'Jika ingin dihubungi Guru BK, nama wajib diisi.',
+            'reporter_contact.regex' => 'Nomor WhatsApp hanya boleh berisi angka.',
             'reporter_class.required' => 'Jika ingin dihubungi Guru BK, kelas wajib dipilih.',
             'incident_date.before_or_equal' => 'Tanggal kejadian tidak boleh melebihi hari ini.',
         ]);
@@ -941,6 +942,8 @@ class BkManageController extends Controller
             ? 'Aduan simulasi (Mode Latihan) tersimpan terpisah dari data asli.'
             : 'Aduanmu telah berhasil dikirimkan ke Guru BK. Simpan kode laporanmu baik-baik.';
 
+        $request->session()->put('pending_tickets.'.$ticketHash, true);
+
         $cookie = cookie('hiowy_device_id', $deviceId, 60 * 24 * 365, '/', null, null, true);
 
         if ($request->expectsJson() || $request->ajax()) {
@@ -1014,15 +1017,25 @@ class BkManageController extends Controller
             ], 404);
         }
 
-        if ($report->ticket_password_hash !== null) {
+        $pendingKey = 'pending_tickets.'.$report->ticket_hash;
+        if (! $request->session()->has($pendingKey)) {
             return response()->json([
                 'success' => false,
-                'message' => 'Password untuk kode laporan ini sudah diatur sebelumnya dan tidak dapat diubah.',
-            ], 409);
+                'message' => 'Atur password dari halaman tiket di sesi yang digunakan saat mengirim aduan.',
+            ], 403);
         }
 
-        $report->ticket_password_hash = Hash::make($validated['ticket_password']);
-        $report->save();
+        $saved = StudentReport::whereKey($report->id)->whereNull('ticket_password_hash')
+            ->update(['ticket_password_hash' => Hash::make($validated['ticket_password'])]);
+
+        if (! $saved && ! Hash::check($validated['ticket_password'], $report->fresh()?->ticket_password_hash)) {
+            RateLimiter::hit($rateKey, 900);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Password tiket sudah tersimpan. Gunakan kode dan password untuk melacak aduan.',
+            ], 409);
+        }
 
         RateLimiter::clear($rateKey);
 
@@ -1048,8 +1061,13 @@ class BkManageController extends Controller
             ], 429);
         }
 
-        $rawCode = (string) $request->input('ticket_code', '');
-        $normalized = TicketCodeService::normalize($rawCode);
+        $validated = $request->validate([
+            'ticket_code' => ['required', 'string', 'max:64'],
+            'ticket_password' => ['required', 'string', 'max:64'],
+        ], [
+            'ticket_password.required' => 'Masukkan password tiket untuk melacak aduan.',
+        ]);
+        $normalized = TicketCodeService::normalize($validated['ticket_code']);
 
         if (strlen($normalized) !== 10) {
             RateLimiter::hit($rateKey, 900);
@@ -1063,31 +1081,18 @@ class BkManageController extends Controller
         $ticketHash = TicketCodeService::hash($normalized);
         $report = StudentReport::where('ticket_hash', $ticketHash)->first();
 
-        if (! $report) {
+        if (! $report || ! $report->ticket_password_hash || ! Hash::check($validated['ticket_password'], $report->ticket_password_hash)) {
             RateLimiter::hit($rateKey, 900);
 
             return response()->json([
                 'success' => false,
-                'message' => 'Kode laporan tidak ditemukan. Periksa kembali kode laporanmu.',
-            ], 404);
-        }
-
-        if ($report->ticket_password_hash !== null) {
-            $providedPassword = (string) $request->input('ticket_password', '');
-            if ($providedPassword === '' || ! Hash::check($providedPassword, $report->ticket_password_hash)) {
-                RateLimiter::hit($rateKey, 900);
-
-                return response()->json([
-                    'success' => false,
-                    'password_required' => true,
-                    'message' => $providedPassword === ''
-                        ? 'Tiket ini bersifat private. Masukkan password tiket yang telah kamu buat.'
-                        : 'Password tiket tidak sesuai. Periksa kembali password yang kamu buat.',
-                ], 401);
-            }
+                'message' => 'Kode atau password tiket tidak sesuai, atau password belum dibuat.',
+            ], 401);
         }
 
         RateLimiter::clear($rateKey);
+
+        $request->session()->forget('pending_tickets.'.$ticketHash);
 
         $publicStatus = match ($report->status) {
             'belum_dibaca', 'unread' => 'belum_dibaca',
@@ -1155,7 +1160,7 @@ class BkManageController extends Controller
 
         $validated = $request->validate([
             'ticket_code' => ['required', 'string', 'max:64'],
-            'ticket_password' => ['nullable', 'string', 'max:64'],
+            'ticket_password' => ['required', 'string', 'max:64'],
             'body' => ['required', 'string', 'min:2', 'max:2000'],
         ], [
             'body.required' => 'Tulis pesan balasan terlebih dahulu.',
@@ -1174,26 +1179,13 @@ class BkManageController extends Controller
 
         $report = StudentReport::where('ticket_hash', TicketCodeService::hash($normalized))->first();
 
-        if (! $report) {
+        if (! $report || ! $report->ticket_password_hash || ! Hash::check($validated['ticket_password'], $report->ticket_password_hash)) {
             RateLimiter::hit($rateKey, 900);
 
             return response()->json([
                 'success' => false,
-                'message' => 'Kode laporan tidak ditemukan.',
-            ], 404);
-        }
-
-        if ($report->ticket_password_hash !== null) {
-            $providedPassword = (string) ($validated['ticket_password'] ?? '');
-            if ($providedPassword === '' || ! Hash::check($providedPassword, $report->ticket_password_hash)) {
-                RateLimiter::hit($rateKey, 900);
-
-                return response()->json([
-                    'success' => false,
-                    'password_required' => true,
-                    'message' => 'Password tiket tidak valid untuk mengirim balasan.',
-                ], 401);
-            }
+                'message' => 'Kode atau password tiket tidak sesuai, atau password belum dibuat.',
+            ], 401);
         }
 
         RateLimiter::clear($rateKey);
@@ -1205,19 +1197,19 @@ class BkManageController extends Controller
             ], 422);
         }
 
-        $today = now('Asia/Jakarta')->toDateString();
+        $sentAt = now('Asia/Jakarta');
 
-        // Pesan dari pelapor sengaja TIDAK menyimpan jam-menit H:i demi privasi FR-14 (Opsi A)
         $msg = ReportMessage::create([
             'student_report_id' => $report->id,
             'sender' => 'reporter',
             'user_id' => null,
             'body' => trim($validated['body']),
-            'sent_date' => $today,
+            'sent_date' => $sentAt->toDateString(),
+            'bk_sent_time' => $sentAt->format('H:i').' WIB',
         ]);
 
         $report->update([
-            'status_updated_date' => $today,
+            'status_updated_date' => $sentAt->toDateString(),
         ]);
 
         $messages = $report->messages()->get()
@@ -1234,7 +1226,7 @@ class BkManageController extends Controller
     }
 
     /**
-     * Format DTO pesan dua arah sesuai Opsi A: jam H:i hanya dicatat/ditampilkan pada aksi Guru BK (FR-14).
+     * Waktu kirim pesan lama dapat kosong jika hanya tanggal yang tercatat.
      *
      * @return array<string, mixed>
      */
@@ -1250,7 +1242,7 @@ class BkManageController extends Controller
             'sender_label' => $isBk ? 'Guru BK' : 'Kamu (Pelapor)',
             'body' => $msg->body,
             'date' => $msg->sent_date ? $msg->sent_date->translatedFormat('d M Y') : '-',
-            'time' => $isBk ? ($msg->bk_sent_time ?: null) : null,
+            'time' => $msg->bk_sent_time,
             'is_read' => $msg->read_at !== null,
             'read_time' => $bkReadTime,
         ];

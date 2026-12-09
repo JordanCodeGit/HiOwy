@@ -16,7 +16,7 @@
           <div class="row-between record-heading"><div class="row-gap"><strong style="font-size:13.5px;">#{{ $ticket }}</strong><span class="pill soft">{{ $reporterLabel ?? $roleLabel }}</span></div><span class="pill {{ $urgency === 'Darurat' ? 'rose' : ($urgency === 'Sedang' ? 'amber' : 'emerald') }}">{{ $urgency }}</span></div>
           <div style="font-size:13.5px;font-weight:800;">{{ $category }}</div>
           <div style="font-size:11.5px;color:var(--muted);">{{ $snippet }}</div>
-          <div class="row-between" style="padding-top:4px;">
+          <div class="report-card-footer">
               <span style="font-size:10.5px;font-weight:700;color:var(--muted);">@isset($reporterLabel){{ $roleLabel }} • @endisset{{ $received }}</span>
               <a class="btn btn-navy btn-sm" href="{{ $url }}" aria-label="Buka laporan {{ $ticket }}">Buka &rarr;</a>
           </div>

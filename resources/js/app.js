@@ -148,8 +148,20 @@ Alpine.data('authPage', () => ({
     },
 }));
 
+Alpine.data('timedNotice', () => ({
+    open: true,
+    timer: null,
+    init() {
+        this.timer = window.setTimeout(() => { this.open = false; }, 5000);
+    },
+    destroy() {
+        window.clearTimeout(this.timer);
+    },
+}));
+
 Alpine.data('authNotice', () => ({
     visible: false,
+    dismissTimer: null,
     title: 'Pratinjau antarmuka',
     message: '',
     nextUrl: '',
@@ -165,6 +177,8 @@ Alpine.data('authNotice', () => ({
         this.message = message;
         this.nextUrl = nextUrl;
         this.visible = true;
+        window.clearTimeout(this.dismissTimer);
+        this.dismissTimer = window.setTimeout(() => { this.visible = false; }, 5000);
     },
 }));
 
