@@ -1,4 +1,4 @@
-@props(['title', 'page', 'mode' => '', 'portal' => 'bk', 'reportCount' => 0, 'notifications' => []])
+@props(['title', 'page', 'mode' => '', 'portal' => 'bk', 'reportCount' => null, 'notifications' => []])
 
 <!DOCTYPE html>
 <html lang="id" class="bg-background">
@@ -18,7 +18,13 @@
 </head>
 <body class="bk-shell min-h-screen bg-background text-on-surface antialiased font-body-md" data-staff-portal="{{ $portal }}" data-staff-page="{{ $page }}" data-staff-login="{{ route('login') }}" x-data="bkShell" @keydown.escape.window="closeOverlays()">
     <a class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:p-3" href="#bk-content">Lewati navigasi</a>
-    @php($schoolName = \App\Models\SchoolSetting::get('school_name', 'SMP Telkom Purwokerto'))
+    @php
+        $schoolName = \App\Models\SchoolSetting::get('school_name', 'SMP Telkom Purwokerto');
+        $reportCount ??= $portal === 'bk'
+            ? \App\Support\AcademicYearService::applyToReports(\App\Models\StudentReport::active()->production())
+                ->where('status', 'belum_dibaca')->count()
+            : 0;
+    @endphp
     <x-bk.sidebar :school-name="$schoolName" :page="$page" :portal="$portal" :report-count="$reportCount" />
     <div class="min-w-0 lg:pl-64">
         <x-bk.header :school-name="$schoolName" :portal="$portal" :notifications="$notifications" :report-count="$reportCount">{{ $toolbar ?? '' }}</x-bk.header>

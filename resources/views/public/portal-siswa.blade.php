@@ -23,6 +23,23 @@
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-4px); }
         }
+        .receipt-mascot {
+            width: clamp(72px, 22vw, 96px);
+            height: auto;
+            display: block;
+            margin-inline: auto;
+        }
+        .student-main input.ticket-field {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            min-width: 0;
+            height: 44px;
+            padding-block: 0;
+            line-height: normal;
+            -webkit-appearance: none;
+            appearance: none;
+        }
         .owy-float {
             animation: owyFloat 3.2s ease-in-out infinite;
         }
@@ -186,8 +203,8 @@
 
             <!-- Layar Sukses Setelah Pengiriman (Wajib Salin Kode Terlebih Dahulu) -->
             <div x-cloak x-show="submitted" class="bg-surface-container-lowest rounded-3xl border border-surface-container p-6 sm:p-8 text-center flex flex-col items-center gap-4 shadow-sm animate-in fade-in zoom-in-95 duration-200">
-                <div class="size-24">
-                    <img src="{{ asset('maskot_owy/red/maskot_5-512.webp') }}" loading="lazy" alt="Owy merayakan aduan berhasil terkirim" class="w-full h-full object-contain owy-float">
+                <div>
+                    <img src="{{ asset('maskot_owy/red/maskot_5-512.webp') }}" loading="lazy" alt="Owy merayakan aduan berhasil terkirim" width="96" height="96" class="receipt-mascot object-contain owy-float">
                 </div>
                 <div class="flex flex-col gap-1">
                     @if(!empty($trainingMode))
@@ -241,13 +258,13 @@
                                 Lindungi kode tiketmu dengan password (minimal 4 karakter, bebas berupa PIN atau kata yang mudah diingat). Password ini tidak diketahui siapa pun termasuk Guru BK.
                             </p>
                             <div class="relative">
-                                <input :type="showTicketPassword ? 'text' : 'password'" x-model="ticketPassword" required @input="ticketPasswordError = ''" minlength="4" maxlength="64" autocomplete="new-password" placeholder="Buat password tiket (min. 4 karakter)" class="w-full pl-3.5 pr-10 py-2.5 bg-white text-slate-800 rounded-xl text-xs border border-blue-200 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <input :type="showTicketPassword ? 'text' : 'password'" x-model="ticketPassword" required @input="ticketPasswordError = ''" minlength="4" maxlength="64" autocomplete="new-password" placeholder="Buat password tiket (min. 4 karakter)" class="ticket-field w-full pl-3.5 pr-10 py-2.5 bg-white text-slate-800 rounded-xl text-xs border border-blue-200 focus:ring-2 focus:ring-blue-500 focus:outline-none">
                                 <button type="button" @click="showTicketPassword = !showTicketPassword" aria-label="Tampilkan atau sembunyikan password" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
                                     <span class="material-symbols-outlined text-[18px]" x-text="showTicketPassword ? 'visibility_off' : 'visibility'">visibility</span>
                                 </button>
                             </div>
                             <div class="relative">
-                                <input :type="showTicketPasswordConfirm ? 'text' : 'password'" x-model="ticketPasswordConfirm" required @input="ticketPasswordError = ''" minlength="4" maxlength="64" autocomplete="new-password" placeholder="Ulangi password tiket" class="w-full pl-3.5 pr-10 py-2.5 bg-white text-slate-800 rounded-xl text-xs border border-blue-200 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <input :type="showTicketPasswordConfirm ? 'text' : 'password'" x-model="ticketPasswordConfirm" required @input="ticketPasswordError = ''" minlength="4" maxlength="64" autocomplete="new-password" placeholder="Ulangi password tiket" class="ticket-field w-full pl-3.5 pr-10 py-2.5 bg-white text-slate-800 rounded-xl text-xs border border-blue-200 focus:ring-2 focus:ring-blue-500 focus:outline-none">
                                 <button type="button" @click="showTicketPasswordConfirm = !showTicketPasswordConfirm" aria-label="Tampilkan atau sembunyikan konfirmasi password" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
                                     <span class="material-symbols-outlined text-[18px]" x-text="showTicketPasswordConfirm ? 'visibility_off' : 'visibility'">visibility</span>
                                 </button>
@@ -712,11 +729,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div class="relative">
                         <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg">tag</span>
-                        <input type="text" x-model="searchCode" @input="ticketData = null; trackError = ''" required maxlength="16" aria-label="Kode laporan" placeholder="Kode laporan 10 karakter" class="w-full pl-10 pr-4 py-3 bg-surface-container-low text-slate-800 rounded-xl text-xs sm:text-sm border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none uppercase font-mono tracking-wider">
+                        <input type="text" x-model="searchCode" @input="ticketData = null; trackError = ''" required maxlength="16" aria-label="Kode laporan" placeholder="Kode laporan 10 karakter" class="ticket-field w-full pl-10 pr-4 py-3 bg-surface-container-low text-slate-800 rounded-xl text-xs sm:text-sm border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none uppercase font-mono tracking-wider">
                     </div>
                     <div class="relative">
                         <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg">lock</span>
-                        <input :type="showSearchPassword ? 'text' : 'password'" x-ref="trackPassword" x-model="searchPassword" @input="ticketData = null; trackError = ''" maxlength="64" autocomplete="off" aria-label="Password tiket" placeholder="Masukkan password tiket" required class="w-full pl-10 pr-10 py-3 bg-surface-container-low text-slate-800 rounded-xl text-xs sm:text-sm border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        <input :type="showSearchPassword ? 'text' : 'password'" x-ref="trackPassword" x-model="searchPassword" @input="ticketData = null; trackError = ''" maxlength="64" autocomplete="off" aria-label="Password tiket" placeholder="Masukkan password tiket" required class="ticket-field w-full pl-10 pr-10 py-3 bg-surface-container-low text-slate-800 rounded-xl text-xs sm:text-sm border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none">
                         <button type="button" @click="showSearchPassword = !showSearchPassword" aria-label="Tampilkan atau sembunyikan password tiket" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
                             <span class="material-symbols-outlined text-[18px]" x-text="showSearchPassword ? 'visibility_off' : 'visibility'">visibility</span>
                         </button>
